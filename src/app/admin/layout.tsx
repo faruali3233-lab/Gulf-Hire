@@ -87,23 +87,23 @@ const UserNav = ({ currentPath }: { currentPath: string }) => {
             <CollapsibleContent>
                 <SidebarMenuSub>
                     <SidebarMenuSubItem>
-                        <Link href="/admin/users/job-seekers" className="w-full">
-                            <SidebarMenuSubButton isActive={currentPath === '/admin/users/job-seekers'}>Job Seekers</SidebarMenuSubButton>
+                        <Link href="/admin/users/job-seekers" className="w-full" passHref>
+                            <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/job-seekers'}>Job Seekers</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                        <Link href="/admin/users/agents" className="w-full">
-                           <SidebarMenuSubButton isActive={currentPath === '/admin/users/agents'}>Agents</SidebarMenuSubButton>
+                        <Link href="/admin/users/agents" className="w-full" passHref>
+                           <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/agents'}>Agents</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                         <Link href="/admin/users/sub-agents" className="w-full">
-                            <SidebarMenuSubButton isActive={currentPath === '/admin/users/sub-agents'}>Sub-Agents</SidebarMenuSubButton>
+                         <Link href="/admin/users/sub-agents" className="w-full" passHref>
+                            <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/sub-agents'}>Sub-Agents</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                         <Link href="/admin/users/recruiters" className="w-full">
-                           <SidebarMenuSubButton isActive={currentPath === '/admin/users/recruiters'}>Recruiters</SidebarMenuSubButton>
+                         <Link href="/admin/users/recruiters" className="w-full" passHref>
+                           <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/recruiters'}>Recruiters</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                 </SidebarMenuSub>
@@ -130,23 +130,23 @@ const MaintenanceNav = ({ currentPath }: { currentPath: string }) => {
             <CollapsibleContent>
                 <SidebarMenuSub>
                     <SidebarMenuSubItem>
-                        <Link href="/admin/maintenance/job-seekers" className="w-full">
-                            <SidebarMenuSubButton isActive={currentPath === '/admin/maintenance/job-seekers'}>Job Seekers</SidebarMenuSubButton>
+                        <Link href="/admin/maintenance/job-seekers" className="w-full" passHref>
+                            <SidebarMenuSubButton asChild isActive={currentPath === '/admin/maintenance/job-seekers'}>Job Seekers</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                        <Link href="/admin/maintenance/agents" className="w-full">
-                           <SidebarMenuSubButton isActive={currentPath === '/admin/maintenance/agents'}>Agents</SidebarMenuSubButton>
+                        <Link href="/admin/maintenance/agents" className="w-full" passHref>
+                           <SidebarMenuSubButton asChild isActive={currentPath === '/admin/maintenance/agents'}>Agents</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                         <Link href="/admin/maintenance/sub-agents" className="w-full">
-                            <SidebarMenuSubButton isActive={currentPath === '/admin/maintenance/sub-agents'}>Sub-Agents</SidebarMenuSubButton>
+                         <Link href="/admin/maintenance/sub-agents" className="w-full" passHref>
+                            <SidebarMenuSubButton asChild isActive={currentPath === '/admin/maintenance/sub-agents'}>Sub-Agents</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
-                         <Link href="/admin/maintenance/recruiters" className="w-full">
-                           <SidebarMenuSubButton isActive={currentPath === '/admin/maintenance/recruiters'}>Recruiters</SidebarMenuSubButton>
+                         <Link href="/admin/maintenance/recruiters" className="w-full" passHref>
+                           <SidebarMenuSubButton asChild isActive={currentPath === '/admin/maintenance/recruiters'}>Recruiters</SidebarMenuSubButton>
                         </Link>
                     </SidebarMenuSubItem>
                 </SidebarMenuSub>
