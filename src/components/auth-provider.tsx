@@ -63,6 +63,21 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
             setUser(mockUser);
             setSeekerProfile(mockProfile);
             setProfileComplete(true);
+        } else if (userData.id === 'recruiter' && userData.password === 'password') {
+             const mockUser: User = { ...userData, role: 'recruiter' };
+             const mockProfile: RecruiterProfile = {
+                yourName: 'Alia Hassan',
+                yourEmail: 'alia.hassan@recruiter.com',
+                yourCountry: 'ae',
+                yourCity: 'Dubai',
+                companyName: 'Al-Futtaim Logistics',
+                companyWebsite: 'https://www.al-futtaim.com',
+                companyDescription: 'A leading logistics company in the Middle East.',
+                profilePhotoUrl: 'https://placehold.co/100x100.png',
+            };
+            setUser(mockUser);
+            setRecruiterProfile(mockProfile);
+            setProfileComplete(true);
         } else if (userData.id === 'agent' && userData.password === 'password') {
              const mockUser: User = { ...userData, role: 'agent' };
              const mockProfile: AgentProfile = {
