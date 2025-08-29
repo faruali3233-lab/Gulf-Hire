@@ -16,7 +16,7 @@ const KpiCard = ({ title, value, icon, href, router }: { title: string, value: s
       onClick={() => router.push(href)}
       className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-2 flex items-center justify-start gap-2"
     >
-      <div className="text-primary bg-primary/10 p-1.5 rounded-md">
+      <div className="text-primary bg-primary/10 p-1 rounded-md">
         {React.cloneElement(icon as React.ReactElement, { className: 'h-4 w-4' })}
       </div>
       <div>
