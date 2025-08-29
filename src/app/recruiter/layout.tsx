@@ -76,7 +76,7 @@ const LanguageSwitcher = () => {
 };
 
 export default function RecruiterDashboardLayout({ children }: { children: ReactNode }) {
-  const { user, logout, recruiterProfile, isProfileComplete } = useAuth();
+  const { user, logout, recruiterProfile, isProfileComplete, language } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const { t } = useTranslation();
@@ -111,9 +111,12 @@ export default function RecruiterDashboardLayout({ children }: { children: React
   if (!isProfileComplete && (pathname === '/recruiter/welcome' || pathname === '/recruiter/profile')) {
       return (
          <div className="min-h-screen flex flex-col bg-white">
-            <header className="p-4 border-b flex justify-end items-center gap-4">
-                <LanguageSwitcher />
-                <Button variant="ghost" onClick={() => { logout(); router.push('/'); }}>Logout</Button>
+            <header className="p-4 border-b flex justify-between items-center gap-4">
+                <div />
+                <div className="flex items-center gap-4">
+                    <LanguageSwitcher />
+                    <Button variant="ghost" onClick={() => { logout(); router.push('/'); }}>Logout</Button>
+                </div>
             </header>
             <main className="flex-1 bg-gray-50/50">
                 {children}
@@ -126,7 +129,7 @@ export default function RecruiterDashboardLayout({ children }: { children: React
 
   return (
     <SidebarProvider>
-        <Sidebar>
+        <Sidebar side={language === 'ar' ? 'right' : 'left'}>
             <SidebarHeader>
                  <div className="flex items-center gap-2 p-2">
                     <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -170,7 +173,7 @@ export default function RecruiterDashboardLayout({ children }: { children: React
                 </div>
                 <div className="flex items-center gap-2">
                     <LanguageSwitcher />
-                    <Button onClick={() => router.push('/recruiter/jobs/new')}>{t('recruiter_dashboard_post_job_button' as any)}</Button>
+                    <Button onClick={() => router.push('/recruiter/jobs/new')} size="sm">{t('recruiter_dashboard_post_job_button' as any)}</Button>
                 </div>
             </header>
             <main className="flex-1 p-6 bg-gray-50/50">
