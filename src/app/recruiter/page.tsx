@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,19 +12,19 @@ import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
-  <div
-    onClick={() => router.push(href)}
-    className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-2.5 flex items-center justify-start gap-3"
-  >
-    <div className="text-primary bg-primary/10 p-2 rounded-md">
-      {React.cloneElement(icon as React.ReactElement, { className: 'h-5 w-5' })}
+    <div
+      onClick={() => router.push(href)}
+      className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-2 flex items-center justify-start gap-2"
+    >
+      <div className="text-primary bg-primary/10 p-1.5 rounded-md">
+        {React.cloneElement(icon as React.ReactElement, { className: 'h-4 w-4' })}
+      </div>
+      <div>
+        <div className="text-lg font-bold text-gray-800">{value}</div>
+        <div className="text-xs text-gray-600 -mt-1">{title}</div>
+      </div>
     </div>
-    <div>
-       <div className="text-2xl font-bold text-gray-800">{value}</div>
-       <div className="text-xs text-gray-600 -mt-1">{title}</div>
-    </div>
-  </div>
-);
+  );
 
 
 const mockJobs = [
