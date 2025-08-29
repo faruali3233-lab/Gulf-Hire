@@ -45,8 +45,9 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
     </Card>
 );
 
-export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
+export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
     const router = useRouter();
+    const { jobId } = params;
     const jobTitle = "Heavy Duty Driver"; // Mock data, replace with actual job title based on jobId
     const [activeTab, setActiveTab] = useState<CandidateStatus>('applied');
     const candidatesToShow = mockCandidates[activeTab];
@@ -94,4 +95,3 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
         </div>
     );
 }
-
