@@ -61,7 +61,7 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 );
 
 
-const CandidateDetail = ({ candidate }: { candidate: any | null }) => {
+const CandidateDetail = ({ candidate, jobId }: { candidate: any | null, jobId: string }) => {
     if (!candidate) {
         return (
             <div className="h-full flex items-center justify-center text-muted-foreground">
@@ -117,7 +117,11 @@ const CandidateDetail = ({ candidate }: { candidate: any | null }) => {
                         <AccordionContent>List of uploaded documents will appear here.</AccordionContent>
                     </AccordionItem>
                 </Accordion>
-                <Button className="mt-6 w-full" variant="outline"><Eye className="mr-2 h-4 w-4"/> View Full Profile</Button>
+                <Button className="mt-6 w-full" variant="outline" asChild>
+                    <Link href={`/recruiter/jobs/${jobId}/profile?candidateId=${candidate.id}`}>
+                        <Eye className="mr-2 h-4 w-4"/> View Full Profile
+                    </Link>
+                </Button>
             </CardContent>
         </Card>
     );
@@ -132,7 +136,7 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
             <header className="p-6 border-b flex-shrink-0">
                 <div className="flex items-center justify-between">
                      <div className="flex items-center gap-4">
-                        <Link href="/recruiter">
+                        <Link href="/recruiter/jobs">
                             <Button variant="outline" size="icon"><ArrowLeft className="h-4 w-4" /></Button>
                         </Link>
                         <h1 className="text-2xl font-bold">{jobTitle} - Candidates</h1>
@@ -183,7 +187,7 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
 
                 {/* Right Panel */}
                 <div className="md:col-span-7 lg:col-span-8 xl:col-span-9 overflow-y-auto p-4">
-                   <CandidateDetail candidate={selectedCandidate} />
+                   <CandidateDetail candidate={selectedCandidate} jobId={params.jobId} />
                 </div>
             </div>
         </div>
