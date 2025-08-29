@@ -14,12 +14,14 @@ import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => router.push(href)}>
-    <CardHeader className="flex flex-row items-center justify-between p-2 pb-0 text-right rtl:text-left">
-      <CardTitle className="text-[11px] font-medium tracking-tighter">{title}</CardTitle>
-      <div className="text-muted-foreground">{icon}</div>
-    </CardHeader>
-    <CardContent className="p-2 pt-0 text-right rtl:text-left">
-      <div className="text-base font-bold">{value}</div>
+    <CardContent className="p-3 flex items-center gap-4">
+       <div className="bg-primary/10 text-primary p-2 rounded-lg">
+          {icon}
+        </div>
+      <div>
+        <div className="text-2xl font-bold">{value}</div>
+        <p className="text-xs text-muted-foreground">{title}</p>
+      </div>
     </CardContent>
   </Card>
 );

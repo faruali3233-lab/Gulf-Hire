@@ -173,7 +173,9 @@ export default function RecruiterDashboardLayout({ children }: { children: React
                 </div>
                 <div className="flex items-center gap-2">
                     <LanguageSwitcher />
-                    <Button onClick={() => router.push('/recruiter/jobs/new')} className="h-8 py-1.5 px-3 text-xs">{t('recruiter_dashboard_post_job_button' as any)}</Button>
+                    <Button onClick={() => router.push('/recruiter/jobs/new')} className="h-9">
+                        {t('recruiter_dashboard_post_job_button' as any)}
+                    </Button>
                 </div>
             </header>
             <main className="flex-1 p-6 bg-gray-50/50">
