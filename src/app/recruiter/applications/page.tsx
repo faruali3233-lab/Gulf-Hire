@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +19,7 @@ export default function RecruiterApplicationsPage() {
       <div className="p-6">
         <CardHeader className="p-0 mb-4">
             <CardTitle className="flex items-center gap-2 text-3xl">
-                Applications Pipeline
+                Applications
             </CardTitle>
             <CardDescription>
                 Manage all candidates who have applied to your jobs.
