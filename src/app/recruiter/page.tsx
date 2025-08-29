@@ -12,25 +12,25 @@ import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
-    <div
-      onClick={() => router.push(href)}
-      className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-2 flex items-center justify-start gap-2"
-    >
-      <div className="text-primary bg-primary/10 p-1 rounded-md">
-        {React.cloneElement(icon as React.ReactElement, { className: 'h-4 w-4' })}
-      </div>
-      <div>
-        <div className="text-lg font-bold text-gray-800">{value}</div>
-        <div className="text-xs text-gray-600 -mt-1">{title}</div>
-      </div>
+  <div
+    onClick={() => router.push(href)}
+    className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-2 flex items-center justify-start gap-2"
+  >
+    <div className="text-primary bg-primary/10 p-1 rounded-md">
+      {React.cloneElement(icon as React.ReactElement, { className: 'h-4 w-4' })}
     </div>
-  );
+    <div>
+      <div className="text-lg font-bold text-gray-800">{value}</div>
+      <div className="text-xs text-gray-600 -mt-1">{title}</div>
+    </div>
+  </div>
+);
 
 
 const mockJobs = [
-    { title: 'Heavy Duty Driver', title_ar: 'سائق شاحنة ثقيلة', applied: 12, shortlisted: 4, selected: 1 },
-    { title: 'Construction Painter', title_ar: 'دهان بناء', applied: 8, shortlisted: 2, selected: 0 },
-    { title: 'Household Cook', title_ar: 'طباخ منزلي', applied: 23, shortlisted: 8, selected: 2 },
+    { id: 1, title: 'Heavy Duty Driver', title_ar: 'سائق شاحنة ثقيلة', applied: 12, shortlisted: 4, selected: 1 },
+    { id: 2, title: 'Construction Painter', title_ar: 'دهان بناء', applied: 8, shortlisted: 2, selected: 0 },
+    { id: 3, title: 'Household Cook', title_ar: 'طباخ منزلي', applied: 23, shortlisted: 8, selected: 2 },
 ];
 
 const mockActionItems = [
@@ -97,7 +97,7 @@ export default function RecruiterDashboard() {
                     <Card key={i} className="p-4">
                         <div className="flex justify-between items-start">
                             <h4 className="font-semibold">{language === 'ar' ? job.title_ar : job.title}</h4>
-                             <Button variant="outline" size="sm" onClick={() => router.push('/recruiter/jobs/1')}>{t('recruiter_dashboard_view_button' as any)}</Button>
+                             <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${job.id}`)}>{t('recruiter_dashboard_view_button' as any)}</Button>
                         </div>
                         <div className="flex gap-4 text-sm text-muted-foreground mt-2">
                              <Link href="/recruiter/applications?job=1&stage=applied" className="hover:underline">{t('recruiter_dashboard_job_applied' as any)}: <span className="font-bold text-foreground">{job.applied}</span></Link>
