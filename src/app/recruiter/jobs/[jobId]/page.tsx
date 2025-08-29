@@ -127,8 +127,7 @@ const CandidateDetail = ({ candidate, jobId }: { candidate: any | null, jobId: s
     );
 }
 
-export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
-    const { jobId } = params;
+export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
