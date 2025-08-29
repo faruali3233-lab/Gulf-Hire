@@ -16,6 +16,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '@/compon
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useRouter } from 'next/navigation';
 
 const mockCandidates = {
   applied: [
@@ -30,26 +31,30 @@ const mockCandidates = {
   ],
 };
 
-const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onSelect: () => void, isSelected: boolean }) => (
-    <div
-        className={`flex items-center gap-4 p-3 border-b cursor-pointer hover:bg-muted/50 ${isSelected ? 'bg-muted' : ''}`}
-        onClick={onSelect}
-    >
-        <Checkbox checked={isSelected} className="hidden md:flex" />
-        <Avatar className="h-10 w-10">
-            <AvatarFallback>{candidate.name.charAt(0)}</AvatarFallback>
-        </Avatar>
-        <div className="flex-1">
-            <p className="font-semibold">{candidate.name} <span className="text-xs text-muted-foreground">({candidate.nationality})</span></p>
-            <p className="text-xs text-muted-foreground">{candidate.experience} • {candidate.match}% Match • {candidate.city}</p>
+const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onSelect: () => void, isSelected: boolean }) => {
+    const router = useRouter();
+    return (
+        <div
+            className={`flex items-center gap-4 p-3 border-b cursor-pointer hover:bg-muted/50 ${isSelected ? 'bg-muted' : ''}`}
+        >
+            <div className="flex-1 flex items-center gap-4" onClick={onSelect}>
+                <Checkbox checked={isSelected} className="hidden md:flex" />
+                <Avatar className="h-10 w-10">
+                    <AvatarFallback>{candidate.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1">
+                    <p className="font-semibold">{candidate.name} <span className="text-xs text-muted-foreground">({candidate.nationality})</span></p>
+                    <p className="text-xs text-muted-foreground">{candidate.experience} • {candidate.match}% Match • {candidate.city}</p>
+                </div>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${candidate.id}/profile`)}>View Full Profile</Button>
+            <Badge variant="outline" className="hidden md:inline-flex">{candidate.status}</Badge>
         </div>
-        <Badge variant="outline" className="hidden md:inline-flex">{candidate.status}</Badge>
-    </div>
-);
+    )
+};
 
 
-export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
-    const { jobId } = params;
+export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
@@ -109,4 +114,3 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
         </div>
     );
 }
-
