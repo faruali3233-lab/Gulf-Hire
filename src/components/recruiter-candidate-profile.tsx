@@ -2,52 +2,97 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle, Download, FileText, Briefcase, Calendar, DollarSign, Flag, Home, Mail, MapPin, MessageSquare, Phone, Star, ThumbsDown, ThumbsUp, User, UserCheck, UserX, UserRound, X, ChevronRight, HardHat, ShieldCheck, Languages, Building } from "lucide-react";
+import { ArrowLeft, CheckCircle, Download, FileText, Briefcase, User, Star, ThumbsDown, ThumbsUp, UserCheck, UserX, MessageSquare, ShieldCheck, Languages, Building, Cake, UserRound, MapPin, BadgePercent, Calendar, Wallet } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "./ui/card";
-import { Separator } from "./ui/separator";
+import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
+import { formatDistanceToNow } from "date-fns";
 
 const mockCandidate = {
   id: 3,
   name: 'Ravi Kumar',
-  experience: '5+ years',
-  match: 92,
-  skills: ['GCC License', 'Logistics', 'Safety First', 'Route Planning', 'Vehicle Maintenance'],
-  updated: '1d ago',
-  nationality: 'IN',
-  city: 'Mumbai',
+  profession: 'Heavy Duty Driver',
   status: 'Shortlisted',
-  jobTitle: "Heavy Duty Driver",
-  expectedSalary: "AED 3,500/mo",
-  availability: "1 month",
-  employmentType: "Full-time",
-  bio: "A highly motivated and experienced heavy-duty driver with over 5 years of experience in the GCC region. Possesses a clean driving record, extensive knowledge of routes across the UAE, and a strong commitment to safety and timely delivery. Fluent in English, Hindi, and basic Arabic.",
-  workHistory: [
-    { employer: "Al-Futtaim Logistics", country: "UAE", role: "Heavy Duty Driver", dates: "2019 - Present", duties: ["Operated 40-ton trucks for long-haul deliveries.", "Maintained 99.8% on-time delivery rate.", "Conducted daily vehicle inspections."] },
-    { employer: "ABC Transport", country: "India", role: "Truck Driver", dates: "2017 - 2019", duties: ["Transported goods across western India.", "Assisted with loading and unloading."] }
-  ],
-  education: [{ degree: "High School Diploma", school: "Mumbai Central School" }, { degree: "Heavy Vehicle Driving License", school: "GCC Certified Training Center" }],
-  documents: [{ name: "Passport", status: "Verified", expiry: "2028-10-15" }, { name: "Resume/CV", status: "Verified" }, { name: "Photo", status: "Verified" }],
-  compliance: [{ name: "Medical (GAMCA)", status: "Done" }, { name: "Police Clearance", status: "Pending" }, { name: "Visa Stamping", status: "Required" }],
-  languages: [{ lang: "English", level: "Fluent" }, { lang: "Hindi", level: "Native" }, { lang: "Arabic", level: "Basic" }],
+  lastUpdated: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+  match: 92,
+  
+  // Personal Details
   age: 32,
+  religion: "Hinduism",
   maritalStatus: "Married",
+  nationality: 'IN',
+  currentCity: 'Mumbai',
+
+  // Professional Details
+  gulfExperience: 'experienced',
+  yearsInGulf: 5,
+  countriesWorked: ["UAE", "Saudi Arabia"],
+  educationExperience: "High School Diploma | 10+ years total experience in driving.",
+  skills: ['GCC License', 'Logistics', 'Safety First', 'Route Planning', 'Vehicle Maintenance'],
+  languages: [{ lang: "English", level: "Fluent" }, { lang: "Hindi", level: "Native" }, { lang: "Arabic", level: "Basic" }],
+
+  // Documents
+  profilePhotoUrl: "https://placehold.co/100x100.png",
+  passportStatus: "Verified",
+  passportExpiry: "2028-10-15",
+  aadhaarStatus: "Verified",
+  fullPhotoStatus: "Available",
+  workVideoStatus: "Not Available",
+  
+  // Recruiter specific
+  expectedSalary: "AED 3,500/mo",
+  availability: "1 month notice",
 };
 
-const StickyHeader = () => {
+const InfoCard = ({ title, icon, children, className }: { title: string, icon?: React.ReactNode, children: React.ReactNode, className?: string }) => (
+    <Card className={className}>
+        <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2 text-muted-foreground font-semibold">{icon}{title}</CardTitle>
+        </CardHeader>
+        <CardContent>{children}</CardContent>
+    </Card>
+)
+
+const DetailRow = ({ label, value, children }: { label: string, value?: React.ReactNode, children?: React.ReactNode }) => (
+    <div className="flex justify-between py-2 border-b last:border-0">
+        <span className="text-sm text-muted-foreground">{label}</span>
+        {value && <span className="text-sm font-medium text-foreground text-right">{value}</span>}
+        {children && <div className="text-right">{children}</div>}
+    </div>
+);
+
+const DocumentRow = ({ label, status, expiry }: { label: string, status: string, expiry?: string}) => {
+    const isVerified = status === 'Verified' || status === 'Available';
+    return (
+        <div className="flex items-center justify-between p-3 border rounded-md">
+            <p className="font-medium text-sm">{label}</p>
+            <div className="flex items-center gap-2">
+                {expiry && <p className="text-xs text-muted-foreground">Exp: {expiry}</p>}
+                <Badge variant={isVerified ? 'default' : 'secondary'} className={`gap-1 ${isVerified ? 'bg-green-100 text-green-800' : ''}`}>
+                    {isVerified && <CheckCircle className="h-3 w-3" />}
+                    {status}
+                </Badge>
+            </div>
+        </div>
+    );
+};
+
+
+export function RecruiterCandidateProfileContent() {
     const router = useRouter();
 
     return (
-        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b">
-            <div className="container mx-auto px-6 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                    <Button variant="outline" size="icon" onClick={() => router.back()}>
-                        <ArrowLeft className="h-4 w-4" />
-                    </Button>
+        <div className="min-h-screen">
+            {/* Sticky Header */}
+            <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b">
+                <div className="container mx-auto px-6 py-3 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <Avatar>
+                        <Button variant="outline" size="icon" onClick={() => router.back()}>
+                            <ArrowLeft className="h-4 w-4" />
+                        </Button>
+                        <Avatar className="h-10 w-10">
+                            <AvatarImage src={mockCandidate.profilePhotoUrl} />
                             <AvatarFallback>{mockCandidate.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div>
@@ -55,54 +100,42 @@ const StickyHeader = () => {
                                 <h1 className="text-xl font-bold">{mockCandidate.name}</h1>
                                 <Badge variant={mockCandidate.status === 'Shortlisted' ? "default" : "secondary"}>{mockCandidate.status}</Badge>
                             </div>
-                            <p className="text-sm text-muted-foreground">Applied for {mockCandidate.jobTitle}</p>
+                            <p className="text-sm text-muted-foreground">Applied for {mockCandidate.profession}</p>
                         </div>
                     </div>
-                </div>
-                <div className="hidden md:flex items-center gap-2">
-                    <Button variant="outline" size="sm"><ThumbsDown className="mr-2 h-4 w-4" /> Reject</Button>
-                    <Button variant="outline" size="sm"><UserX className="mr-2 h-4 w-4" /> Remove from Shortlist</Button>
-                    <Button size="sm"><UserCheck className="mr-2 h-4 w-4" /> Select for Job</Button>
-                    <Button variant="outline" size="icon"><MessageSquare className="h-4 w-4" /></Button>
-                    <Button variant="outline" size="icon"><Download className="h-4 w-4" /></Button>
+                    <div className="hidden md:flex items-center gap-2">
+                        <Button variant="outline" size="sm"><ThumbsDown className="mr-2 h-4 w-4" /> Reject</Button>
+                        <Button variant="outline" size="sm"><UserX className="mr-2 h-4 w-4" /> Un-shortlist</Button>
+                        <Button size="sm"><UserCheck className="mr-2 h-4 w-4" /> Select for Job</Button>
+                        <Button variant="outline" size="icon"><MessageSquare className="h-4 w-4" /></Button>
+                        <Button variant="outline" size="icon"><Download className="h-4 w-4" /></Button>
+                    </div>
                 </div>
             </div>
-        </div>
-    )
-}
 
-const InfoCard = ({ title, icon, children }: { title: string, icon?: React.ReactNode, children: React.ReactNode }) => (
-    <Card>
-        <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">{icon}{title}</CardTitle>
-        </CardHeader>
-        <CardContent>{children}</CardContent>
-    </Card>
-)
-
-export function RecruiterCandidateProfileContent() {
-    const searchParams = useSearchParams();
-    const candidateId = searchParams.get('candidateId');
-
-    // In a real app, you would fetch candidate data based on the ID.
-    // For now, we'll use the mock data.
-
-    return (
-        <div className="min-h-screen bg-muted/40">
-            <StickyHeader />
             <main className="container mx-auto px-6 py-8">
-                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    {/* Left/Main Column */}
+                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    {/* Main Column */}
                     <div className="lg:col-span-8 space-y-6">
-                        <Card>
-                            <CardContent className="p-6">
-                                <p className="text-muted-foreground">{mockCandidate.bio}</p>
-                                <div className="flex flex-wrap gap-2 mt-4">
-                                    <Badge variant="secondary">GCC Experience</Badge>
-                                    <Badge variant="secondary">Heavy Vehicle License</Badge>
-                                </div>
-                            </CardContent>
-                        </Card>
+
+                        <InfoCard title="Professional Details" icon={<Briefcase />}>
+                            <div className="space-y-4">
+                                <DetailRow label="Profession" value={mockCandidate.profession} />
+                                <DetailRow label="Gulf Experience">
+                                    <Badge variant={mockCandidate.gulfExperience === 'experienced' ? 'secondary' : 'outline'}>
+                                        {mockCandidate.gulfExperience === 'experienced' ? `Experienced (${mockCandidate.yearsInGulf} years)` : 'Fresher'}
+                                    </Badge>
+                                </DetailRow>
+                                {mockCandidate.gulfExperience === 'experienced' && (
+                                     <DetailRow label="Countries Worked">
+                                        <div className="flex flex-wrap gap-1 justify-end">
+                                            {mockCandidate.countriesWorked.map(c => <Badge key={c} variant="outline">{c}</Badge>)}
+                                        </div>
+                                    </DetailRow>
+                                )}
+                                <DetailRow label="Education & Experience Summary" value={mockCandidate.educationExperience} />
+                            </div>
+                        </InfoCard>
 
                         <InfoCard title="Skills" icon={<Star />}>
                              <div className="flex flex-wrap gap-2">
@@ -110,89 +143,45 @@ export function RecruiterCandidateProfileContent() {
                             </div>
                         </InfoCard>
 
-                        <InfoCard title="Work History" icon={<Briefcase />}>
-                            <div className="space-y-4">
-                            {mockCandidate.workHistory.map((job, i) => (
-                                <div key={i}>
-                                    <p className="font-semibold">{job.role} at {job.employer}, {job.country}</p>
-                                    <p className="text-sm text-muted-foreground">{job.dates}</p>
-                                    <ul className="list-disc pl-5 mt-1 text-sm text-muted-foreground">
-                                        {job.duties.map((duty, j) => <li key={j}>{duty}</li>)}
-                                    </ul>
-                                </div>
-                            ))}
-                            </div>
-                        </InfoCard>
-
-                         <InfoCard title="Documents" icon={<FileText />}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                {mockCandidate.documents.map(doc => (
-                                    <div key={doc.name} className="flex items-center justify-between p-3 border rounded-md">
-                                        <p className="font-medium">{doc.name}</p>
-                                        <Badge variant={doc.status === 'Verified' ? 'default' : 'secondary'} className="gap-1">
-                                            {doc.status === 'Verified' && <CheckCircle className="h-3 w-3" />}
-                                            {doc.status}
-                                        </Badge>
-                                    </div>
+                        <InfoCard title="Languages" icon={<Languages />}>
+                           <div className="space-y-2">
+                                {mockCandidate.languages.map(lang => (
+                                     <DetailRow key={lang.lang} label={lang.lang} value={lang.level} />
                                 ))}
                             </div>
                         </InfoCard>
 
-                         <InfoCard title="Compliance & Visa Readiness" icon={<ShieldCheck />}>
-                             <div className="space-y-2">
-                                {mockCandidate.compliance.map(item => (
-                                     <div key={item.name} className="flex items-center gap-3 text-sm">
-                                        <CheckCircle className={item.status === "Done" ? "text-green-500" : "text-muted-foreground"} />
-                                        <span>{item.name}</span>
-                                        <Badge variant="outline" className="ml-auto">{item.status}</Badge>
-                                    </div>
-                                ))}
-                             </div>
-                         </InfoCard>
+                         <InfoCard title="Identity Documents" icon={<FileText />}>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <DocumentRow label="Passport" status={mockCandidate.passportStatus} expiry={mockCandidate.passportExpiry} />
+                                <DocumentRow label="Aadhaar" status={mockCandidate.aadhaarStatus} />
+                                <DocumentRow label="Full-length Photo" status={mockCandidate.fullPhotoStatus} />
+                                <DocumentRow label="Work Video" status={mockCandidate.workVideoStatus} />
+                            </div>
+                        </InfoCard>
 
                     </div>
 
-                    {/* Right Column */}
-                    <div className="lg:col-span-4 space-y-6">
-                        <Card>
-                            <CardHeader><CardTitle className="text-base">Contact</CardTitle></CardHeader>
-                            <CardContent className="space-y-3">
-                                <Button className="w-full justify-start gap-3" variant="outline"><Phone /> +XX XXXXXXX (Reveal)</Button>
-                                <Button className="w-full justify-start gap-3" variant="outline"><Mail /> xxxx@xxxx.com (Reveal)</Button>
-                            </CardContent>
-                        </Card>
-
-                        <InfoCard title="Candidate Details">
-                           <div className="space-y-2 text-sm text-muted-foreground">
-                             <div className="flex justify-between"><span>Age:</span> <span className="font-medium text-foreground">{mockCandidate.age}</span></div>
-                             <div className="flex justify-between"><span>Marital Status:</span> <span className="font-medium text-foreground">{mockCandidate.maritalStatus}</span></div>
-                             <div className="flex justify-between"><span>Nationality:</span> <span className="font-medium text-foreground">Indian</span></div>
-                             <div className="flex justify-between"><span>Current City:</span> <span className="font-medium text-foreground">{mockCandidate.city}</span></div>
+                    {/* Sidebar Column */}
+                    <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+                        <InfoCard title="Personal Details" icon={<User />}>
+                           <div className="space-y-2 text-sm">
+                             <DetailRow label="Age" value={mockCandidate.age} />
+                             <DetailRow label="Religion" value={mockCandidate.religion} />
+                             <DetailRow label="Marital Status" value={mockCandidate.maritalStatus} />
+                             <DetailRow label="Nationality" value="Indian" />
+                             <DetailRow label="Current City" value={mockCandidate.currentCity} />
                            </div>
                         </InfoCard>
                         
-                         <InfoCard title="Languages" icon={<Languages />}>
+                         <InfoCard title="Recruiter Info" icon={<Building />}>
                              <div className="space-y-2 text-sm">
-                                {mockCandidate.languages.map(lang => (
-                                     <div key={lang.lang} className="flex justify-between">
-                                        <span>{lang.lang}</span>
-                                        <span className="font-medium text-foreground">{lang.level}</span>
-                                    </div>
-                                ))}
+                                <DetailRow label="Match Score" value={<span className="font-bold text-green-600">{mockCandidate.match}%</span>} />
+                                <DetailRow label="Expected Salary" value={mockCandidate.expectedSalary} />
+                                <DetailRow label="Availability" value={mockCandidate.availability} />
+                                <DetailRow label="Last Updated" value={formatDistanceToNow(mockCandidate.lastUpdated, { addSuffix: true })} />
                              </div>
                          </InfoCard>
-
-                          <Card>
-                            <CardHeader><CardTitle className="text-base">Recruiter Checklist</CardTitle></CardHeader>
-                            <CardContent className="space-y-3">
-                                {["Wakala", "Medical", "Offer Letter", "Visa", "Ticket"].map(item => (
-                                    <div key={item} className="flex items-center justify-between text-sm">
-                                        <p>{item}</p>
-                                        <Button size="sm" variant="ghost">Set Status</Button>
-                                    </div>
-                                ))}
-                            </CardContent>
-                        </Card>
                     </div>
                  </div>
             </main>

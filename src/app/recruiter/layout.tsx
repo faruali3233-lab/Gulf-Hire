@@ -41,6 +41,7 @@ const getPageTitle = (pathname: string, t: (key: any) => string) => {
     if (pathname === '/recruiter') return t('recruiter_dashboard_title' as any);
     const routeName = pathname.split('/').pop()?.replace(/-/g, ' ') || 'dashboard';
     if (routeName === 'new') return t('recruiter_jobs_new_title' as any);
+    if (pathname.includes('/recruiter/jobs/')) return 'Candidate Pipeline';
     if (routeName === 'dashboard') return t('recruiter_dashboard_title' as any);
     if (routeName === 'jobs') return t('recruiter_jobs_title' as any);
     if (routeName === 'applications') return t('recruiter_applications_title' as any);
@@ -98,6 +99,11 @@ export default function RecruiterDashboardLayout({ children }: { children: React
         }
     }
   }, [user, isProfileComplete, router, pathname]);
+
+  // Full screen layout for the profile page
+  if (pathname.includes('/recruiter/jobs/') && !pathname.endsWith('/jobs')) {
+      return <div className="bg-muted/40">{children}</div>;
+  }
 
   if (!user || user.role !== 'recruiter') {
       return (
