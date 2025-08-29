@@ -28,9 +28,9 @@ const KpiCard = ({ title, value, icon, href, router }: { title: string, value: s
 
 
 const mockJobs = [
-    { id: 1, title: 'Heavy Duty Driver', title_ar: 'سائق شاحنة ثقيلة', applied: 12, shortlisted: 4, selected: 1 },
-    { id: 2, title: 'Construction Painter', title_ar: 'دهان بناء', applied: 8, shortlisted: 2, selected: 0 },
-    { id: 3, title: 'Household Cook', title_ar: 'طباخ منزلي', applied: 23, shortlisted: 8, selected: 2 },
+    { id: 'job-1', title: 'Heavy Duty Driver', title_ar: 'سائق شاحنة ثقيلة', applied: 12, shortlisted: 4, selected: 1 },
+    { id: 'job-2', title: 'Construction Painter', title_ar: 'دهان بناء', applied: 8, shortlisted: 2, selected: 0 },
+    { id: 'job-3', title: 'Household Cook', title_ar: 'طباخ منزلي', applied: 23, shortlisted: 8, selected: 2 },
 ];
 
 const mockActionItems = [

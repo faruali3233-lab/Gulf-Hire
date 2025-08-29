@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -54,8 +53,7 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 };
 
 
-export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
-    const { jobId } = params;
+export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
