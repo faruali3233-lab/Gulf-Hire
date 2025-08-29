@@ -79,7 +79,6 @@ const CandidateDetail = ({ candidate, jobId }: { candidate: any | null, jobId: s
                         <CardDescription>Experience: {candidate.experience} • Location: {candidate.city}, {candidate.nationality}</CardDescription>
                     </div>
                     <div className="flex gap-2">
-                         <Button variant="outline" size="icon"><MessageSquare className="h-4 w-4"/></Button>
                          <Button variant="outline" size="sm">
                              <ThumbsDown className="h-4 w-4 mr-2" /> Reject
                          </Button>
@@ -125,7 +124,7 @@ const CandidateDetail = ({ candidate, jobId }: { candidate: any | null, jobId: s
 }
 
 export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
-    const { jobId } = params;
+    const jobId = params.jobId;
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
