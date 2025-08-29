@@ -3,32 +3,19 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ChevronDown,
   Search,
-  User,
-  Star,
-  Clock,
-  MapPin,
-  Briefcase,
-  DollarSign,
-  Calendar,
-  Eye,
-  CheckCircle,
-  ThumbsUp,
-  ThumbsDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem } from '@/components/ui/dropdown-menu';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const mockCandidates = {
   applied: [
@@ -61,8 +48,6 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 );
 
 
-
-
 export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
@@ -90,7 +75,8 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
                 </Tabs>
             </header>
 
-            <div className="flex-1 overflow-hidden">
+            <div className="grid grid-cols-1 flex-1 overflow-hidden">
+                {/* Left Panel */}
                 <div className="border-r flex flex-col h-full">
                     <div className="p-4 border-b">
                         <div className="relative">
