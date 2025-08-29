@@ -95,13 +95,18 @@ export default function RecruiterDashboard() {
               <CardContent className="space-y-4">
                 {mockJobs.map((job, i) => (
                     <Card key={i} className="p-4">
-                        <div className="flex justify-between items-start">
-                            <h4 className="font-semibold">{language === 'ar' ? job.title_ar : job.title}</h4>
-                        </div>
-                        <div className="flex gap-4 text-sm text-muted-foreground mt-2">
-                             <Link href="/recruiter/applications?job=1&stage=applied" className="hover:underline">{t('recruiter_dashboard_job_applied' as any)}: <span className="font-bold text-foreground">{job.applied}</span></Link>
-                             <Link href="/recruiter/applications?job=1&stage=shortlisted" className="hover:underline">{t('recruiter_dashboard_job_shortlisted' as any)}: <span className="font-bold text-foreground">{job.shortlisted}</span></Link>
-                             <Link href="/recruiter/applications?job=1&stage=selected" className="hover:underline">{t('recruiter_dashboard_job_selected' as any)}: <span className="font-bold text-foreground">{job.selected}</span></Link>
+                        <div className="flex justify-between items-center">
+                            <div>
+                                <h4 className="font-semibold">{language === 'ar' ? job.title_ar : job.title}</h4>
+                                <div className="flex gap-4 text-sm text-muted-foreground mt-1">
+                                    <span>{t('recruiter_dashboard_job_applied' as any)}: <span className="font-bold text-foreground">{job.applied}</span></span>
+                                    <span>{t('recruiter_dashboard_job_shortlisted' as any)}: <span className="font-bold text-foreground">{job.shortlisted}</span></span>
+                                    <span>{t('recruiter_dashboard_job_selected' as any)}: <span className="font-bold text-foreground">{job.selected}</span></span>
+                                </div>
+                            </div>
+                            <Button asChild variant="outline">
+                                <Link href={`/recruiter/jobs/${job.id}`}>View</Link>
+                            </Button>
                         </div>
                     </Card>
                 ))}
