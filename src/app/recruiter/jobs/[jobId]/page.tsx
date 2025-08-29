@@ -45,6 +45,7 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
     </Card>
 );
 
+
 export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
     const router = useRouter();
     const { jobId } = params;
