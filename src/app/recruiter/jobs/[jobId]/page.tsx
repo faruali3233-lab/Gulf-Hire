@@ -10,6 +10,12 @@ import { ArrowLeft, MoreVertical } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
+const allMockJobs = [
+    { id: 'job-1', title: 'Heavy Duty Driver' },
+    { id: 'job-2', title: 'Construction Painter' },
+    { id: 'job-3', title: 'Household Cook' },
+];
+
 const mockCandidates = {
     applied: [
         { id: 4, name: "Sunita S.", job: "Delivery Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
@@ -46,10 +52,11 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
 );
 
 
-export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
+export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const router = useRouter();
-    const { jobId } = params;
-    const jobTitle = "Heavy Duty Driver"; // Mock data, replace with actual job title based on jobId
+    const job = allMockJobs.find(j => j.id === jobId);
+    const jobTitle = job ? job.title : "Candidate Pipeline";
+
     const [activeTab, setActiveTab] = useState<CandidateStatus>('applied');
     const candidatesToShow = mockCandidates[activeTab];
 
