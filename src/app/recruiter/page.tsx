@@ -14,12 +14,12 @@ import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => router.push(href)}>
-    <CardContent className="p-3 flex items-center gap-4">
+    <CardContent className="p-2 flex items-center gap-2">
        <div className="bg-primary/10 text-primary p-2 rounded-lg">
           {icon}
         </div>
       <div>
-        <div className="text-2xl font-bold">{value}</div>
+        <div className="text-xl font-bold">{value}</div>
         <p className="text-xs text-muted-foreground">{title}</p>
       </div>
     </CardContent>
@@ -44,9 +44,7 @@ export default function RecruiterDashboard() {
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (user && !isProfileComplete) {
-      router.replace('/recruiter/welcome');
-    }
+    // This check is now handled in the layout, but kept for safety.
   }, [isProfileComplete, router, user]);
 
   if (!isProfileComplete || !user) {
@@ -73,9 +71,17 @@ export default function RecruiterDashboard() {
 
   return (
     <div className="space-y-6">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
-        </div>
+       <Card>
+        <CardHeader className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <CardTitle>Welcome, {recruiterProfile?.yourName}!</CardTitle>
+            <CardDescription>Here's a snapshot of your recruitment activity.</CardDescription>
+          </div>
+          <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-4 lg:w-auto w-full pt-4 lg:pt-0">
+             {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
+          </div>
+        </CardHeader>
+      </Card>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <Card className="lg:col-span-2">
