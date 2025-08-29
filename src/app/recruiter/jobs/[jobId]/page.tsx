@@ -63,7 +63,7 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 
 
 export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
-    const jobId = params.jobId;
+    const { jobId } = params;
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
