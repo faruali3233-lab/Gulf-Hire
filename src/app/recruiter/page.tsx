@@ -14,13 +14,13 @@ import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => router.push(href)}>
-    <CardContent className="p-2 flex items-center gap-2">
-       <div className="bg-primary/10 text-primary p-1.5 rounded-md">
+    <CardContent className="p-3 flex items-center gap-3">
+       <div className="bg-primary/10 text-primary p-2 rounded-lg">
           {icon}
         </div>
       <div>
-        <div className="text-xl font-bold">{value}</div>
-        <p className="text-xs text-muted-foreground -mt-1">{title}</p>
+        <div className="text-lg font-bold">{value}</div>
+        <p className="text-xs text-muted-foreground">{title}</p>
       </div>
     </CardContent>
   </Card>
@@ -63,21 +63,21 @@ export default function RecruiterDashboard() {
   }
 
   const kpiData = [
-    { title: t('recruiter_dashboard_kpi_live_jobs' as any), value: 3, icon: <Briefcase className="h-5 w-5" />, href: "/recruiter/jobs?status=live" },
-    { title: t('recruiter_dashboard_kpi_new_apps' as any), value: 5, icon: <Users className="h-5 w-5" />, href: "/recruiter/applications?stage=applied&when=today" },
-    { title: t('recruiter_dashboard_kpi_pending_wakalas' as any), value: 2, icon: <FileCheck className="h-5 w-5" />, href: "/recruiter/applications?stage=wakala&needs=upload" },
-    { title: t('recruiter_dashboard_kpi_pending_actions' as any), value: 4, icon: <AlertCircle className="h-5 w-5" />, href: "/recruiter/applications?needs=action" },
+    { title: t('recruiter_dashboard_kpi_live_jobs' as any), value: 3, icon: <Briefcase className="h-4 w-4" />, href: "/recruiter/jobs?status=live" },
+    { title: t('recruiter_dashboard_kpi_new_apps' as any), value: 5, icon: <Users className="h-4 w-4" />, href: "/recruiter/applications?stage=applied&when=today" },
+    { title: t('recruiter_dashboard_kpi_pending_wakalas' as any), value: 2, icon: <FileCheck className="h-4 w-4" />, href: "/recruiter/applications?stage=wakala&needs=upload" },
+    { title: t('recruiter_dashboard_kpi_pending_actions' as any), value: 4, icon: <AlertCircle className="h-4 w-4" />, href: "/recruiter/applications?needs=action" },
   ];
 
   return (
     <div className="space-y-6">
        <Card>
-        <CardHeader className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+        <CardHeader>
           <div>
             <CardTitle>Welcome, {recruiterProfile?.yourName}!</CardTitle>
             <CardDescription>Here's a snapshot of your recruitment activity.</CardDescription>
           </div>
-          <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-4 lg:w-auto w-full pt-4 lg:pt-0">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full pt-4">
              {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
           </div>
         </CardHeader>
