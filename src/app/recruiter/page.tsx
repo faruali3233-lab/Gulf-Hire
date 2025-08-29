@@ -1,31 +1,31 @@
 
 "use client";
 
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, Briefcase, Users, MessageSquare, AlertCircle, FileCheck, FileClock, Inbox } from 'lucide-react';
+import { Briefcase, Users, AlertCircle, FileCheck, FileClock, Inbox } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <div
     onClick={() => router.push(href)}
-    className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-2 flex items-center justify-center gap-2"
+    className="transition-all cursor-pointer bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg p-3 flex items-center justify-start gap-3"
   >
-    <div className="text-primary">
-      {React.cloneElement(icon as React.ReactElement, { className: 'h-4 w-4' })}
+    <div className="text-primary bg-primary/10 p-2 rounded-lg">
+      {React.cloneElement(icon as React.ReactElement, { className: 'h-5 w-5' })}
     </div>
-    <div className="flex items-baseline gap-1.5">
-       <span className="text-lg font-bold text-gray-800">{value}</span>
-       <span className="text-xs text-gray-600">{title}</span>
+    <div>
+       <div className="text-xl font-bold text-gray-800">{value}</div>
+       <div className="text-xs text-gray-600">{title}</div>
     </div>
   </div>
 );
+
 
 const mockJobs = [
     { title: 'Heavy Duty Driver', title_ar: 'سائق شاحنة ثقيلة', applied: 12, shortlisted: 4, selected: 1 },
@@ -80,7 +80,7 @@ export default function RecruiterDashboard() {
           </div>
         </CardHeader>
         <CardContent>
-             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
             </div>
         </CardContent>
