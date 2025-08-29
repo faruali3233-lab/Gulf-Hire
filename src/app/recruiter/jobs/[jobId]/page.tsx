@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { ArrowLeft, MoreVertical } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const mockCandidates = {
     applied: [
@@ -24,6 +25,8 @@ const mockCandidates = {
     ]
 };
 
+type CandidateStatus = keyof typeof mockCandidates;
+
 const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, job: string, avatar: string } }) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="p-3 flex items-center gap-3">
@@ -32,7 +35,7 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
                 <AvatarFallback>{candidate.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
-                <p className="font-semibold text-sm">{candidate.name}</p>
+                <Link href="#" className="font-semibold text-sm hover:underline">{candidate.name}</Link>
                 <p className="text-xs text-muted-foreground">{candidate.job}</p>
             </div>
             <Button variant="ghost" size="icon" className="shrink-0">
@@ -42,24 +45,11 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
     </Card>
 );
 
-const PipelineColumn = ({ title, candidates }: { title: string, candidates: any[] }) => (
-    <div className="bg-muted/50 rounded-lg flex-1">
-        <h3 className="font-semibold p-3 border-b text-sm">{title} ({candidates.length})</h3>
-        <div className="p-3 space-y-3 overflow-y-auto">
-            {candidates.length > 0 ? (
-                candidates.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} />)
-            ) : (
-                <div className="text-center py-10 text-xs text-muted-foreground">
-                    <p>No candidates in this stage.</p>
-                </div>
-            )}
-        </div>
-    </div>
-);
-
-export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
+export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const router = useRouter();
     const jobTitle = "Heavy Duty Driver"; // Mock data, replace with actual job title based on jobId
+    const [activeTab, setActiveTab] = useState<CandidateStatus>('applied');
+    const candidatesToShow = mockCandidates[activeTab];
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -76,12 +66,32 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
             </header>
 
             <main className="flex-1 p-6 overflow-y-auto">
-                <div className="flex gap-6 h-full">
-                    <PipelineColumn title="Applied" candidates={mockCandidates.applied} />
-                    <PipelineColumn title="Shortlisted" candidates={mockCandidates.shortlisted} />
-                    <PipelineColumn title="Selected" candidates={mockCandidates.selected} />
+                 <div className="mb-6">
+                    <div className="flex gap-2 p-1 bg-muted rounded-md">
+                        {(Object.keys(mockCandidates) as CandidateStatus[]).map(status => (
+                            <Button 
+                                key={status}
+                                variant={activeTab === status ? 'default' : 'ghost'}
+                                onClick={() => setActiveTab(status)}
+                                className="capitalize flex-1 justify-center"
+                            >
+                                {status} ({mockCandidates[status].length})
+                            </Button>
+                        ))}
+                    </div>
+                 </div>
+
+                 <div className="space-y-4">
+                    {candidatesToShow.length > 0 ? (
+                        candidatesToShow.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} />)
+                    ) : (
+                        <div className="text-center py-20 text-muted-foreground">
+                            <p>No candidates in this stage.</p>
+                        </div>
+                    )}
                 </div>
             </main>
         </div>
     );
 }
+
