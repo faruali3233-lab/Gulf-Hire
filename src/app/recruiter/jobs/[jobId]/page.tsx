@@ -18,7 +18,6 @@ import {
   CheckCircle,
   ThumbsUp,
   ThumbsDown,
-  MessageSquare
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -61,67 +60,7 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 );
 
 
-const CandidateDetail = ({ candidate, jobId }: { candidate: any | null, jobId: string }) => {
-    if (!candidate) {
-        return (
-            <div className="h-full flex items-center justify-center text-muted-foreground">
-                <p>Select a candidate to see details</p>
-            </div>
-        )
-    }
 
-    return (
-        <Card className="h-full">
-            <CardHeader>
-                <div className="flex justify-between items-start">
-                    <div>
-                        <CardTitle>{candidate.name}</CardTitle>
-                        <CardDescription>Experience: {candidate.experience} • Location: {candidate.city}, {candidate.nationality}</CardDescription>
-                    </div>
-                    <div className="flex gap-2">
-                         <Button variant="outline" size="sm">
-                             <ThumbsDown className="h-4 w-4 mr-2" /> Reject
-                         </Button>
-                    </div>
-                </div>
-            </CardHeader>
-            <CardContent>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm mb-6 border-b pb-4">
-                    <div className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-muted-foreground" /> <span>$1,200/mo</span></div>
-                    <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" /> <span>1 month</span></div>
-                    <div className="flex items-center gap-2"><Briefcase className="h-4 w-4 text-muted-foreground" /> <span>Full-time</span></div>
-                    <div className="flex items-center gap-2"><Star className="h-4 w-4 text-muted-foreground" /> <span>{candidate.match}% Match</span></div>
-                </div>
-
-                <Accordion type="multiple" defaultValue={['bio', 'skills']} className="w-full">
-                    <AccordionItem value="bio">
-                        <AccordionTrigger>Bio</AccordionTrigger>
-                        <AccordionContent>A highly motivated and experienced heavy-duty driver with a clean driving record and extensive knowledge of routes across the UAE.</AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="skills">
-                        <AccordionTrigger>Skills</AccordionTrigger>
-                        <AccordionContent className="flex flex-wrap gap-2">
-                            {candidate.skills.map((skill:string) => <Badge key={skill} variant="secondary">{skill}</Badge>)}
-                        </AccordionContent>
-                    </AccordionItem>
-                     <AccordionItem value="history">
-                        <AccordionTrigger>Work History</AccordionTrigger>
-                        <AccordionContent>Details about work history would be displayed here.</AccordionContent>
-                    </AccordionItem>
-                     <AccordionItem value="documents">
-                        <AccordionTrigger>Documents</AccordionTrigger>
-                        <AccordionContent>List of uploaded documents will appear here.</AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-                <Button className="mt-6 w-full" variant="outline" asChild>
-                    <Link href={`/recruiter/jobs/${jobId}/profile?candidateId=${candidate.id}`}>
-                        <Eye className="mr-2 h-4 w-4"/> View Full Profile
-                    </Link>
-                </Button>
-            </CardContent>
-        </Card>
-    );
-}
 
 export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
     const jobId = params.jobId;
@@ -184,7 +123,6 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
 
                 {/* Right Panel */}
                 <div className="md:col-span-7 lg:col-span-8 xl:col-span-9 overflow-y-auto p-4">
-                   <CandidateDetail candidate={selectedCandidate} jobId={jobId} />
                 </div>
             </div>
         </div>
