@@ -97,7 +97,6 @@ export default function RecruiterDashboard() {
                     <Card key={i} className="p-4">
                         <div className="flex justify-between items-start">
                             <h4 className="font-semibold">{language === 'ar' ? job.title_ar : job.title}</h4>
-                             <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${job.id}`)}>{t('recruiter_dashboard_view_button' as any)}</Button>
                         </div>
                         <div className="flex gap-4 text-sm text-muted-foreground mt-2">
                              <Link href="/recruiter/applications?job=1&stage=applied" className="hover:underline">{t('recruiter_dashboard_job_applied' as any)}: <span className="font-bold text-foreground">{job.applied}</span></Link>

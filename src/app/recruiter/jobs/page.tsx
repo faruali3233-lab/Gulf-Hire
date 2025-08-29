@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
@@ -56,7 +57,6 @@ export default function RecruiterJobsPage() {
                                     <TableCell>{job.apps}</TableCell>
                                     <TableCell>{job.created}</TableCell>
                                     <TableCell className="space-x-2">
-                                        <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${job.id}`)}>View</Button>
                                         <Button variant="outline" size="sm">Edit</Button>
                                     </TableCell>
                                 </TableRow>
