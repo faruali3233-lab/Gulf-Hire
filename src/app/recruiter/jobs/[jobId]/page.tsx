@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -52,8 +51,9 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
 );
 
 
-export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
+export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
     const router = useRouter();
+    const { jobId } = params;
     const job = allMockJobs.find(j => j.id === jobId);
     const jobTitle = job ? job.title : "Candidate Pipeline";
 
