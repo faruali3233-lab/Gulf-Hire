@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -30,13 +31,15 @@ const mockCandidates = {
   ],
 };
 
-const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onSelect: () => void, isSelected: boolean }) => {
+const CandidateRow = ({ candidate }: { candidate: any }) => {
     const router = useRouter();
+    const [isSelected, setIsSelected] = useState(candidate.id === 3);
+
     return (
         <div
             className={`flex items-center gap-4 p-3 border-b cursor-pointer hover:bg-muted/50 ${isSelected ? 'bg-muted' : ''}`}
         >
-            <div className="flex-1 flex items-center gap-4" onClick={onSelect}>
+            <div className="flex-1 flex items-center gap-4" onClick={() => setIsSelected(!isSelected)}>
                 <Checkbox checked={isSelected} className="hidden md:flex" />
                 <Avatar className="h-10 w-10">
                     <AvatarFallback>{candidate.name.charAt(0)}</AvatarFallback>
@@ -46,20 +49,20 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
                     <p className="text-xs text-muted-foreground">{candidate.experience} • {candidate.match}% Match • {candidate.city}</p>
                 </div>
             </div>
-            <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${candidate.id}/profile`)}>View Full Profile</Button>
-            <Badge variant="outline" className="hidden md:inline-flex">{candidate.status}</Badge>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${candidate.id}/profile`)}>View Full Profile</Button>
+              <Badge variant="outline" className="hidden md:inline-flex">{candidate.status}</Badge>
+            </div>
         </div>
     )
 };
 
-
 export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
-    const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)]">
-            <header className="p-6 border-b flex-shrink-0">
+            <header className="p-6 border-b flex-shrink-0 bg-background">
                 <div className="flex items-center justify-between">
                      <div className="flex items-center gap-4">
                         <Link href="/recruiter/jobs">
@@ -80,7 +83,7 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
                 </Tabs>
             </header>
 
-            <div className="flex-1 overflow-y-auto">
+            <main className="flex-1 overflow-y-auto">
                 <div className="flex flex-col h-full">
                     <div className="p-4 border-b">
                         <div className="relative">
@@ -101,15 +104,15 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
                         </div>
                     </div>
                     <div className="flex-1 overflow-y-auto">
-                        {mockCandidates.applied.map(c => <CandidateRow key={c.id} candidate={c} isSelected={selectedCandidate?.id === c.id} onSelect={() => setSelectedCandidate(c)} />)}
-                         {mockCandidates.shortlisted.map(c => <CandidateRow key={c.id} candidate={c} isSelected={selectedCandidate?.id === c.id} onSelect={() => setSelectedCandidate(c)} />)}
-                         {mockCandidates.selected.map(c => <CandidateRow key={c.id} candidate={c} isSelected={selectedCandidate?.id === c.id} onSelect={() => setSelectedCandidate(c)} />)}
+                        {mockCandidates.applied.map(c => <CandidateRow key={c.id} candidate={c} />)}
+                         {mockCandidates.shortlisted.map(c => <CandidateRow key={c.id} candidate={c} />)}
+                         {mockCandidates.selected.map(c => <CandidateRow key={c.id} candidate={c} />)}
                     </div>
                     <div className="p-2 border-t text-center text-xs text-muted-foreground">
                         Showing {Object.values(mockCandidates).flat().length} of {Object.values(mockCandidates).flat().length} candidates.
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     );
 }
