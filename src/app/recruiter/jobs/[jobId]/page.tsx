@@ -48,7 +48,8 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 );
 
 
-export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
+export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
+    const { jobId } = params;
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
@@ -75,9 +76,8 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
                 </Tabs>
             </header>
 
-            <div className="grid grid-cols-1 flex-1 overflow-hidden">
-                {/* Left Panel */}
-                <div className="border-r flex flex-col h-full">
+            <div className="flex-1 overflow-y-auto">
+                <div className="flex flex-col h-full">
                     <div className="p-4 border-b">
                         <div className="relative">
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -109,3 +109,4 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
         </div>
     );
 }
+
