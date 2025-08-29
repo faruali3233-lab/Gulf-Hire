@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ChevronDown,
@@ -43,7 +44,7 @@ const mockCandidates = {
 };
 
 const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onSelect: () => void, isSelected: boolean }) => (
-    <div 
+    <div
         className={`flex items-center gap-4 p-3 border-b cursor-pointer hover:bg-muted/50 ${isSelected ? 'bg-muted' : ''}`}
         onClick={onSelect}
     >
@@ -62,8 +63,7 @@ const CandidateRow = ({ candidate, onSelect, isSelected }: { candidate: any, onS
 
 
 
-export default function JobCandidatePipelinePage({ params }: { params: { jobId: string } }) {
-    const { jobId } = params;
+export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
     const [selectedCandidate, setSelectedCandidate] = useState<any>(mockCandidates.shortlisted[0]);
     const jobTitle = "Heavy Duty Driver"; // Mock data
 
@@ -90,9 +90,8 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
                 </Tabs>
             </header>
 
-            <div className="flex-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
-                {/* Left Panel */}
-                <div className="md:col-span-5 lg:col-span-4 xl:col-span-3 border-r flex flex-col">
+            <div className="flex-1 overflow-hidden">
+                <div className="border-r flex flex-col h-full">
                     <div className="p-4 border-b">
                         <div className="relative">
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -119,10 +118,6 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
                     <div className="p-2 border-t text-center text-xs text-muted-foreground">
                         Showing {Object.values(mockCandidates).flat().length} of {Object.values(mockCandidates).flat().length} candidates.
                     </div>
-                </div>
-
-                {/* Right Panel */}
-                <div className="md:col-span-7 lg:col-span-8 xl:col-span-9 overflow-y-auto p-4">
                 </div>
             </div>
         </div>
