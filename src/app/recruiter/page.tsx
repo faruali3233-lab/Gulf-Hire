@@ -15,12 +15,12 @@ import { useTranslation } from '@/components/i18n-provider';
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => router.push(href)}>
     <CardContent className="p-2 flex items-center gap-2">
-       <div className="bg-primary/10 text-primary p-2 rounded-lg">
+       <div className="bg-primary/10 text-primary p-1.5 rounded-md">
           {icon}
         </div>
       <div>
         <div className="text-xl font-bold">{value}</div>
-        <p className="text-xs text-muted-foreground">{title}</p>
+        <p className="text-xs text-muted-foreground -mt-1">{title}</p>
       </div>
     </CardContent>
   </Card>
@@ -63,10 +63,10 @@ export default function RecruiterDashboard() {
   }
 
   const kpiData = [
-    { title: t('recruiter_dashboard_kpi_live_jobs' as any), value: 3, icon: <Briefcase />, href: "/recruiter/jobs?status=live" },
-    { title: t('recruiter_dashboard_kpi_new_apps' as any), value: 5, icon: <Users />, href: "/recruiter/applications?stage=applied&when=today" },
-    { title: t('recruiter_dashboard_kpi_pending_wakalas' as any), value: 2, icon: <FileCheck />, href: "/recruiter/applications?stage=wakala&needs=upload" },
-    { title: t('recruiter_dashboard_kpi_pending_actions' as any), value: 4, icon: <AlertCircle />, href: "/recruiter/applications?needs=action" },
+    { title: t('recruiter_dashboard_kpi_live_jobs' as any), value: 3, icon: <Briefcase className="h-5 w-5" />, href: "/recruiter/jobs?status=live" },
+    { title: t('recruiter_dashboard_kpi_new_apps' as any), value: 5, icon: <Users className="h-5 w-5" />, href: "/recruiter/applications?stage=applied&when=today" },
+    { title: t('recruiter_dashboard_kpi_pending_wakalas' as any), value: 2, icon: <FileCheck className="h-5 w-5" />, href: "/recruiter/applications?stage=wakala&needs=upload" },
+    { title: t('recruiter_dashboard_kpi_pending_actions' as any), value: 4, icon: <AlertCircle className="h-5 w-5" />, href: "/recruiter/applications?needs=action" },
   ];
 
   return (
