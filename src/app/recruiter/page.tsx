@@ -13,17 +13,15 @@ import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
-  <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => router.push(href)}>
-    <CardContent className="p-3 flex items-center gap-3">
-       <div className="bg-primary/10 text-primary p-2 rounded-lg">
-          {icon}
-        </div>
-      <div>
-        <div className="text-lg font-bold">{value}</div>
-        <p className="text-xs text-muted-foreground">{title}</p>
+  <div className="hover:shadow-lg transition-shadow cursor-pointer border rounded-lg p-2 flex items-center gap-2" onClick={() => router.push(href)}>
+     <div className="bg-primary/10 text-primary p-1.5 rounded-md">
+        {icon}
       </div>
-    </CardContent>
-  </Card>
+    <div>
+      <div className="text-lg font-bold">{value}</div>
+      <p className="text-xs text-muted-foreground">{title}</p>
+    </div>
+  </div>
 );
 
 const mockJobs = [
@@ -72,15 +70,17 @@ export default function RecruiterDashboard() {
   return (
     <div className="space-y-6">
        <Card>
-        <CardHeader>
+        <CardHeader className="pb-2">
           <div>
             <CardTitle>Welcome, {recruiterProfile?.yourName}!</CardTitle>
             <CardDescription>Here's a snapshot of your recruitment activity.</CardDescription>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full pt-4">
-             {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
-          </div>
         </CardHeader>
+        <CardContent>
+             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full">
+                {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
+            </div>
+        </CardContent>
       </Card>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
