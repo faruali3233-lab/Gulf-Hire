@@ -61,8 +61,8 @@ export default function JobCandidatePipelinePage({ params }: { params: { jobId: 
                         <ArrowLeft className="h-4 w-4" />
                     </Button>
                     <div>
-                        <h1 className="text-xl font-bold">Candidate Pipeline</h1>
-                        <p className="text-sm text-muted-foreground">For job: {jobTitle}</p>
+                        <h1 className="text-xl font-bold">{jobTitle}</h1>
+                        <p className="text-sm text-muted-foreground">Candidate Pipeline</p>
                     </div>
                 </div>
             </header>
