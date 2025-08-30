@@ -83,8 +83,9 @@ export default function JobSeekerApplicationsPage() {
                                 <p className="text-sm text-muted-foreground">{app.company} - {app.location}</p>
                                 </div>
                             </div>
-                            <div className="flex flex-col items-end gap-2 self-center">
-                               <Button onClick={() => router.push('/job-seeker/dashboard')}>View Next Steps</Button>
+                            <div className="flex flex-col items-end gap-2 text-right">
+                                <p className="text-sm font-semibold">Pay 200/- to lock this opportunity</p>
+                               <Button onClick={() => router.push('/job-seeker/payments')}>Pay</Button>
                             </div>
                         </Card>
                         ))}
