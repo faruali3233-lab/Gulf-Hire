@@ -86,10 +86,9 @@ export default function JobSeekerDashboard() {
         <div className="flex justify-between items-center">
             <h2 className="text-2xl font-bold">Welcome, {seekerProfile?.basics.name}!</h2>
         </div>
-       <div className="grid gap-4 md:grid-cols-5">
+       <div className="grid gap-4 md:grid-cols-4">
             <KpiCard title="Interested by Recruiters" value="1" icon={<UserRoundCheck />} href="/job-seeker/applications?filter=Interested" />
             <KpiCard title="Applications Sent" value="3" icon={<Briefcase />} href="/job-seeker/applications" />
-            <KpiCard title="Interviews Scheduled" value="0" icon={<UserCheck />} href="/job-seeker/applications?filter=Interview" />
             <KpiCard title="Unread Messages" value="1" icon={<Mail />} href="/job-seeker/messages" />
             <KpiCard title="Payments Due" value="2" icon={<HandCoins />} href="/job-seeker/payments" />
       </div>
