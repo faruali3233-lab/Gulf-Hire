@@ -110,7 +110,7 @@ export default function JobSeekerDashboard() {
                             </ul>
                         </div>
                         <Button asChild>
-                            <Link href="/job-seeker/my-profile">Submit for Review</Link>
+                            <Link href="/job-seeker/my-profile">My Profile</Link>
                         </Button>
                     </CardContent>
                 </Card>
