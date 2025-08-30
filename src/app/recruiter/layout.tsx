@@ -149,7 +149,6 @@ export default function RecruiterDashboardLayout({ children }: { children: React
                 <SidebarMenu>
                     <NavItem href="/recruiter" icon={<LayoutDashboard />} currentPath={pathname} exact={true}>{t('recruiter_dashboard_nav_dashboard' as any)}</NavItem>
                     <NavItem href="/recruiter/jobs" icon={<Briefcase />} currentPath={pathname}>{t('recruiter_dashboard_nav_jobs' as any)}</NavItem>
-                    <NavItem href="/recruiter/applications" icon={<Users />} currentPath={pathname}>{t('recruiter_dashboard_nav_applications' as any)}</NavItem>
                     <NavItem href="/recruiter/messages" icon={<MessageSquare />} currentPath={pathname}>{t('recruiter_dashboard_nav_messages' as any)}</NavItem>
                     <NavItem href="/recruiter/documents" icon={<FileText />} currentPath={pathname}>{t('recruiter_dashboard_nav_documents' as any)}</NavItem>
                     <NavItem href="/recruiter/reports" icon={<BarChart3 />} currentPath={pathname}>{t('recruiter_dashboard_nav_reports' as any)}</NavItem>
