@@ -16,7 +16,7 @@ const allMockJobs = [
     { id: 'job-3', title: 'Household Cook' },
 ];
 
-const mockCandidates = {
+const initialCandidates = {
     applied: [
         { id: 4, name: "Sunita S.", job: "Delivery Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
         { id: 5, name: "Kumar P.", job: "AC Technician", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026705d" },
@@ -31,9 +31,15 @@ const mockCandidates = {
     ]
 };
 
-type CandidateStatus = keyof typeof mockCandidates;
+type Candidate = { id: number, name: string, job: string, avatar: string };
+type CandidateStatus = keyof typeof initialCandidates;
+type CandidateState = {
+    applied: Candidate[];
+    shortlisted: Candidate[];
+    selected: Candidate[];
+}
 
-const CandidateCard = ({ candidate, status }: { candidate: { id: number, name: string, job: string, avatar: string }, status: CandidateStatus }) => (
+const CandidateCard = ({ candidate, status, onShortlist }: { candidate: Candidate, status: CandidateStatus, onShortlist: (id: number) => void }) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="p-3 flex items-center gap-3">
             <Avatar>
@@ -47,7 +53,7 @@ const CandidateCard = ({ candidate, status }: { candidate: { id: number, name: s
             {status === 'applied' ? (
                 <div className="flex gap-2">
                     <Button variant="outline" size="sm">View Full Profile</Button>
-                    <Button variant="default" size="sm">Shortlist</Button>
+                    <Button variant="default" size="sm" onClick={() => onShortlist(candidate.id)}>Shortlist</Button>
                 </div>
             ) : (
                 <Button variant="ghost" size="icon" className="shrink-0">
@@ -67,7 +73,20 @@ export default function JobCandidatePipelinePage() {
     const job = allMockJobs.find(j => j.id === jobId);
     const jobTitle = job ? job.title : "Candidate Pipeline";
 
+    const [mockCandidates, setMockCandidates] = useState<CandidateState>(initialCandidates);
     const [activeTab, setActiveTab] = useState<CandidateStatus>('applied');
+    
+    const handleShortlist = (candidateId: number) => {
+        const candidateToMove = mockCandidates.applied.find(c => c.id === candidateId);
+        if (candidateToMove) {
+            setMockCandidates(prevState => ({
+                ...prevState,
+                applied: prevState.applied.filter(c => c.id !== candidateId),
+                shortlisted: [candidateToMove, ...prevState.shortlisted],
+            }));
+        }
+    };
+
     const candidatesToShow = mockCandidates[activeTab];
 
     return (
@@ -102,7 +121,7 @@ export default function JobCandidatePipelinePage() {
 
                  <div className="space-y-4">
                     {candidatesToShow.length > 0 ? (
-                        candidatesToShow.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} status={activeTab} />)
+                        candidatesToShow.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} status={activeTab} onShortlist={handleShortlist} />)
                     ) : (
                         <div className="text-center py-20 text-muted-foreground">
                             <p>No candidates in this stage.</p>
