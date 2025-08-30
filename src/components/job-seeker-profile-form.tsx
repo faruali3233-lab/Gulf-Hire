@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { UploadCloud, ShieldCheck } from "lucide-react";
+import { UploadCloud } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import Link from "next/link";
 import { Checkbox } from "./ui/checkbox";
@@ -27,22 +27,11 @@ const profileSchema = z.object({
   yourFullName: z.string().min(2, "Full name is required.").max(80, "Full name is too long."),
   profession: z.string().min(1, "Profession is required."),
   otherProfession: z.string().optional(),
-  educationExperience: z.string().optional(),
   religion: z.string().min(1, "Religion is required."),
   age: z.coerce.number().min(18, "Must be at least 18.").max(60, "Must be 60 or younger."),
   gulfExperience: z.enum(["experienced", "fresher"], { required_error: "Please select your experience level." }),
-  yearsInGulf: z.coerce.number().min(0).max(30).optional(),
-  countriesWorked: z.array(z.string()).optional(),
   profilePhoto: z.any().refine(files => files?.length > 0, "Profile photo is required."),
   referralLink: z.string().optional(),
-}).refine(data => {
-  if (data.gulfExperience === "experienced") {
-    return data.yearsInGulf !== undefined && data.yearsInGulf >= 0 && (data.countriesWorked?.length ?? 0) > 0;
-  }
-  return true;
-}, {
-  message: "Years in Gulf and countries worked are required for experienced candidates.",
-  path: ["yearsInGulf"],
 }).refine(data => {
     if (data.profession === 'Other') {
         return data.otherProfession && data.otherProfession.length > 0;
@@ -103,12 +92,9 @@ export function JobSeekerProfileForm() {
       yourFullName: "",
       profession: "",
       otherProfession: "",
-      educationExperience: "",
       religion: "",
       age: 18,
       gulfExperience: undefined,
-      yearsInGulf: 0,
-      countriesWorked: [],
       profilePhoto: undefined,
       referralLink: "",
     },
@@ -145,20 +131,20 @@ export function JobSeekerProfileForm() {
         experienceYears: values.age - 18, // Placeholder logic
       },
       skills: [desiredJobTitle || ""],
-      experience: values.educationExperience?.split('|').map(s => s.trim()) || [],
-      education: values.educationExperience?.split('|').map(s => s.trim()) || [],
+      experience: [],
+      education: [],
       preferences: `Religion: ${values.religion}, Age: ${values.age}`,
       resumeUrl: "", // This would come from passport/ID upload in reality
-      kycStatus: 'pending',
+      kycStatus: 'not_started',
       kycSubmissionDate: new Date().toISOString(),
     };
     
     updateSeekerProfile(profileData);
     toast({
-      title: "Profile Submitted for Review",
-      description: "You will be notified once your verification is complete.",
+      title: "Profile Created!",
+      description: "Welcome! Your dashboard is now active.",
     });
-    router.push('/job-seeker/review');
+    router.push('/job-seeker/dashboard');
   };
   
     const calculateProgress = () => {
@@ -241,16 +227,6 @@ export function JobSeekerProfileForm() {
                       <FormMessage />
                     </FormItem>
                   )} />
-                  <div className="md:col-span-2">
-                      <FormField control={form.control} name="educationExperience" render={({ field }) => (
-                          <FormItem>
-                              <FormLabel>{t('jobSeeker_profile_education_label')}</FormLabel>
-                              <FormControl><Textarea rows={3} placeholder={t('jobSeeker_profile_education_placeholder')} {...field} /></FormControl>
-                              <CardDescription className="text-xs">{t('jobSeeker_profile_education_helper')}</CardDescription>
-                              <FormMessage />
-                          </FormItem>
-                      )} />
-                  </div>
               </div>
             </div>
 
@@ -307,40 +283,7 @@ export function JobSeekerProfileForm() {
                           <FormMessage />
                       </FormItem>
                   )} />
-                  {watchGulfExperience === 'experienced' && (
-                      <>
-                          <FormField control={form.control} name="yearsInGulf" render={({ field }) => (
-                              <FormItem><FormLabel>{t('jobSeeker_profile_years_in_gulf_label')}</FormLabel><FormControl><Input type="number" placeholder={t('jobSeeker_profile_years_in_gulf_placeholder')} {...field} /></FormControl><FormMessage /></FormItem>
-                          )} />
-                          <FormField control={form.control} name="countriesWorked" render={({ field }) => (
-                              <FormItem>
-                                  <FormLabel>{t('jobSeeker_profile_countries_worked_label')}</FormLabel>
-                                  <div className="grid grid-cols-2 gap-2">
-                                  {gulfCountries.map((country) => (
-                                      <FormField key={country} control={form.control} name="countriesWorked" render={({ field }) => {
-                                          return (
-                                              <FormItem key={country} className="flex flex-row items-start space-x-3 space-y-0">
-                                                  <FormControl>
-                                                      <Checkbox
-                                                          checked={field.value?.includes(country)}
-                                                          onCheckedChange={(checked) => {
-                                                              return checked
-                                                                  ? field.onChange([...(field.value || []), country])
-                                                                  : field.onChange(field.value?.filter((value) => value !== country))
-                                                          }}
-                                                      />
-                                                  </FormControl>
-                                                  <FormLabel className="text-sm font-normal">{country}</FormLabel>
-                                              </FormItem>
-                                          )
-                                      }}/>
-                                  ))}
-                                  </div>
-                                  <FormMessage />
-                              </FormItem>
-                          )} />
-                      </>
-                  )}
+                  
                    <FormField control={form.control} name="referralLink" render={({ field }) => (
                       <FormItem className="md:col-span-2">
                           <FormLabel>Agent / Sub-agent Referral Link (Optional)</FormLabel>
@@ -358,7 +301,7 @@ export function JobSeekerProfileForm() {
             </div>
             
             <div className="flex gap-4">
-                <Button type="submit" size="lg" className="rounded-xl">Submit for Review</Button>
+                <Button type="submit" size="lg" className="rounded-xl">Register & Go to Dashboard</Button>
             </div>
           </form>
         </Form>
@@ -366,5 +309,3 @@ export function JobSeekerProfileForm() {
     </Card>
   );
 }
-
-    

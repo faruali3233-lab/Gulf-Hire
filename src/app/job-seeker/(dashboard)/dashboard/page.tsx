@@ -9,8 +9,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { JobCard } from '@/components/job-card';
-import { FileText, Star, BrainCircuit, AlertTriangle, Briefcase, BarChart3, UserCheck, Mail, HandCoins, UserRoundCheck, ListTodo, MessageSquare, ArrowRight } from 'lucide-react';
+import { FileText, Star, BrainCircuit, AlertTriangle, Briefcase, BarChart3, UserCheck, Mail, HandCoins, UserRoundCheck, ListTodo, MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 const mockApplications = [
     { id: 1, jobTitle: "Heavy Duty Driver", company: "Al-Futtaim Logistics", stage: "Wakala" },
@@ -38,13 +39,14 @@ export default function JobSeekerDashboard() {
 
   useEffect(() => {
     if (user && user.id === 'jobseeker' && !seekerProfile) {
-        const mockProfile = {
+        const mockProfile: SeekerProfile = {
             basics: { name: 'Ravi Kumar', desiredJobTitle: 'Heavy Duty Driver', locationPreferences: 'Dubai', experienceYears: 5 },
             skills: ['Driving', 'Logistics'],
             experience: ['5 years as truck driver'],
             education: ['High School Diploma'],
             preferences: 'Likes working day shifts',
             resumeUrl: 'placeholder.pdf',
+            kycStatus: 'approved',
         };
         // @ts-ignore
         updateSeekerProfile(mockProfile);
@@ -75,6 +77,8 @@ export default function JobSeekerDashboard() {
         </Card>
   );
 
+  const kycComplete = seekerProfile?.kycStatus === 'approved';
+
   return (
     <div className="space-y-8">
        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
@@ -87,23 +91,46 @@ export default function JobSeekerDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-           <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><ListTodo /> Action Center</CardTitle>
-                <CardDescription>Your next steps to get hired. Complete these tasks to move forward.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                 {mockActionItems.map(item => (
-                    <div key={item.id} className="flex items-center justify-between p-4 rounded-lg border bg-amber-50 border-amber-200">
-                        <div>
-                            <p className="font-semibold">{item.title}</p>
-                            <p className="text-sm text-muted-foreground">{item.description}</p>
+            {!kycComplete && (
+                <Card className="bg-amber-50 border-amber-200">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 text-amber-800"><ShieldCheck /> Complete Your Verification</CardTitle>
+                        <CardDescription className="text-amber-700">Your profile is active, but you must complete verification to apply for jobs. Upload your Passport and Aadhaar to get verified by recruiters.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="p-4 border rounded-lg bg-background">
+                            <h4 className="font-semibold">Required Documents</h4>
+                            <ul className="list-disc pl-5 mt-2 text-sm text-muted-foreground">
+                                <li>Passport (Front and Back pages)</li>
+                                <li>Aadhaar Card (Front and Back)</li>
+                            </ul>
                         </div>
-                        <Button onClick={() => router.push(item.href)}>{item.cta}</Button>
-                    </div>
-                ))}
-              </CardContent>
-            </Card>
+                        <Button asChild>
+                            <Link href="/job-seeker/profile/verify">Submit for Review</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            )}
+
+            {kycComplete && (
+               <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><ListTodo /> Action Center</CardTitle>
+                    <CardDescription>Your next steps to get hired. Complete these tasks to move forward.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                     {mockActionItems.map(item => (
+                        <div key={item.id} className="flex items-center justify-between p-4 rounded-lg border bg-amber-50 border-amber-200">
+                            <div>
+                                <p className="font-semibold">{item.title}</p>
+                                <p className="text-sm text-muted-foreground">{item.description}</p>
+                            </div>
+                            <Button onClick={() => router.push(item.href)}>{item.cta}</Button>
+                        </div>
+                    ))}
+                  </CardContent>
+                </Card>
+            )}
 
             <Card>
               <CardHeader>

@@ -30,7 +30,7 @@ export default function JobSeekerLayout({ children }: { children: ReactNode }) {
       if (user.role === 'unselected' && pathname !== '/job-seeker/home') {
           router.replace('/job-seeker/home');
       } else if (user.role === 'jobSeeker') {
-        if (!isProfileComplete && pathname !== '/job-seeker/profile') {
+        if (!isProfileComplete && !pathname.startsWith('/job-seeker/profile')) {
           router.replace('/job-seeker/profile');
         }
       }
@@ -62,7 +62,7 @@ export default function JobSeekerLayout({ children }: { children: ReactNode }) {
   }
 
   // If on the home page or review page, don't show the dashboard layout
-  if (pathname === '/job-seeker/home' || pathname === '/job-seeker/review') {
+  if (pathname === '/job-seeker/home' || pathname === '/job-seeker/review' || pathname === '/job-seeker/profile/verify') {
        return (
         <div className="min-h-screen flex flex-col bg-white">
           <Header />
