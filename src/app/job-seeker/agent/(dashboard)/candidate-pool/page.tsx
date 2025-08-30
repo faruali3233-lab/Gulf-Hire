@@ -11,10 +11,10 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
 const mockCandidates = [
-    { id: 'CAND-001', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', verified: true, medical: 'accepted' },
-    { id: 'CAND-002', name: 'Aisha Begum', role: 'Household Cook', skills: 'Indian & Arabic cuisine', location: 'Delhi, IN', owner: 'SA: Priya Sharma', verified: true, medical: 'none' },
-    { id: 'CAND-003', name: 'Manoj Verma', role: 'Construction Painter', skills: 'Spray painting, finishing', location: 'Kolkata, IN', owner: 'You', verified: false, medical: 'none' },
-    { id: 'CAND-004', name: 'Sunita Patil', role: 'Nanny', skills: '3 years experience, First Aid', location: 'Pune, IN', owner: 'You', verified: true, medical: 'pending' },
+    { id: 'JS-183649', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', verified: true, medical: 'accepted' },
+    { id: 'JS-283745', name: 'Aisha Begum', role: 'Household Cook', skills: 'Indian & Arabic cuisine', location: 'Delhi, IN', owner: 'SA: Priya Sharma', verified: true, medical: 'none' },
+    { id: 'JS-384912', name: 'Manoj Verma', role: 'Construction Painter', skills: 'Spray painting, finishing', location: 'Kolkata, IN', owner: 'You', verified: false, medical: 'none' },
+    { id: 'JS-495821', name: 'Sunita Patil', role: 'Nanny', skills: '3 years experience, First Aid', location: 'Pune, IN', owner: 'You', verified: true, medical: 'pending' },
 ];
 
 const VerifiedStatus = ({ verified }: { verified: boolean }) => {
