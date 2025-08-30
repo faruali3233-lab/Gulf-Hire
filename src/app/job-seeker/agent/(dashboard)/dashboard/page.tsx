@@ -35,7 +35,6 @@ export default function AgentDashboardPage() {
     { title: "Assigned Requirements", value: 12, icon: <Briefcase />, href: "/job-seeker/agent/jobs" },
     { title: "Active Candidates", value: 48, icon: <Users />, href: "/job-seeker/agent/candidate-pool" },
     { title: "Submissions (30d)", value: 22, icon: <ArrowRight />, href: "/job-seeker/agent/submissions?range=30d" },
-    { title: "Interviews Scheduled", value: 3, icon: <CalendarClock />, href: "/job-seeker/agent/interviews" },
     { title: "Payments Pending Review", value: 2, icon: <CreditCard />, href: "/job-seeker/agent/payments?status=pending" },
   ];
 
@@ -56,7 +55,7 @@ export default function AgentDashboardPage() {
         </Card>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
       </div>
       
