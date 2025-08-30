@@ -30,14 +30,18 @@ const KpiCard = ({ title, value, icon, href, router }: { title: string, value: s
 );
 
 const mockSuggestions = [
-    { id: 1, name: 'Ravi Kumar', profession: 'Heavy Duty Driver', skills: '10+ years experience, GCC License', match: 92, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026701d' },
-    { id: 2, name: 'Aisha Begum', profession: 'Household Cook', skills: 'Indian & Arabic cuisine', match: 88, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026702d' },
-    { id: 3, name: 'Manoj Verma', profession: 'Construction Painter', skills: 'Spray painting, finishing', match: 85, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026703d' },
+    { id: 1, seekerId: 'JS-183649', name: 'Ravi Kumar', profession: 'Heavy Duty Driver', skills: '10+ years experience, GCC License', match: 92, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026701d' },
+    { id: 2, seekerId: 'JS-283745', name: 'Aisha Begum', profession: 'Household Cook', skills: 'Indian & Arabic cuisine', match: 88, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026702d' },
+    { id: 3, seekerId: 'JS-384912', name: 'Manoj Verma', profession: 'Construction Painter', skills: 'Spray painting, finishing', match: 85, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026703d' },
 ];
 
 const SuggestedWorkerCard = ({ worker }: { worker: typeof mockSuggestions[0] }) => (
     <Card>
-        <CardContent className="p-4 flex flex-col items-center text-center">
+        <CardHeader className="p-4 flex flex-row items-center justify-between text-xs text-muted-foreground">
+             <span>ID: <span className="font-mono">{worker.seekerId}</span></span>
+             <div className="flex items-center gap-1"><Star className="h-3 w-3 text-yellow-400 fill-yellow-400" /> {worker.match}%</div>
+        </CardHeader>
+        <CardContent className="p-4 pt-0 flex flex-col items-center text-center">
             <Avatar className="h-16 w-16 mb-2">
                 <AvatarImage src={worker.avatar} />
                 <AvatarFallback>{worker.name.charAt(0)}</AvatarFallback>
@@ -46,17 +50,11 @@ const SuggestedWorkerCard = ({ worker }: { worker: typeof mockSuggestions[0] }) 
             <p className="text-sm text-muted-foreground">{worker.profession}</p>
             <Badge variant="secondary" className="mt-2">{worker.skills}</Badge>
         </CardContent>
-        <CardFooter className="flex-col gap-2 pt-0">
-             <div className="w-full flex items-center justify-between text-xs text-muted-foreground">
-                <div className="flex items-center gap-1"><Star className="h-3 w-3 text-yellow-400 fill-yellow-400" /> Match</div>
-                <span className="font-bold text-primary">{worker.match}%</span>
-             </div>
-            <div className="w-full flex gap-2">
-                <Button asChild size="sm" variant="outline" className="w-full">
-                    <Link href={`/recruiter/candidate/${worker.id}`}>View Profile</Link>
-                </Button>
-                <Button size="sm" className="w-full"><UserCheck className="mr-2 h-4 w-4" /> Hire</Button>
-            </div>
+        <CardFooter className="flex gap-2 pt-0 p-4">
+            <Button asChild size="sm" variant="outline" className="w-full">
+                <Link href={`/recruiter/candidate/${worker.id}`}>View Profile</Link>
+            </Button>
+            <Button size="sm" className="w-full"><UserCheck className="mr-2 h-4 w-4" /> Hire</Button>
         </CardFooter>
     </Card>
 )
