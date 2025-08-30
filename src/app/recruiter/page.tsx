@@ -27,20 +27,8 @@ const KpiCard = ({ title, value, icon, href, router }: { title: string, value: s
 );
 
 
-const mockJobs = [
-    { id: 'job-1', title: 'Heavy Duty Driver', title_ar: 'سائق شاحنة ثقيلة', applied: 12, shortlisted: 4, selected: 1 },
-    { id: 'job-2', title: 'Construction Painter', title_ar: 'دهان بناء', applied: 8, shortlisted: 2, selected: 0 },
-    { id: 'job-3', title: 'Household Cook', title_ar: 'طباخ منزلي', applied: 23, shortlisted: 8, selected: 2 },
-];
-
-const mockActionItems = [
-    { title: "Review New Applications", title_ar: "مراجعة الطلبات الجديدة", description: "5 new candidates are waiting for your review.", description_ar: "5 مرشحين جدد في انتظار مراجعتك.", cta: "Review Now", cta_ar: "مراجعة الآن", href: "/recruiter/applications?stage=applied&when=today", icon: <Users />},
-    { title: "Upload Wakala", title_ar: "تحميل وكالة", description: "3 candidates are waiting for their Wakala.", description_ar: "3 مرشحين ينتظرون وكالتهم.", cta: "Upload Documents", cta_ar: "تحميل المستندات", href: "/recruiter/applications?stage=wakala&needs=upload", icon: <FileClock /> },
-    { title: "Approve Seeker Responses", title_ar: "الموافقة على ردود الباحثين", description: "1 seeker has responded to your request.", description_ar: "رد باحث واحد على طلبك.", cta: "View Message", cta_ar: "عرض الرسالة", href: "/recruiter/messages", icon: <Inbox /> },
-]
-
 export default function RecruiterDashboard() {
-  const { user, recruiterProfile, isProfileComplete, language } = useAuth();
+  const { user, recruiterProfile, isProfileComplete } = useAuth();
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -87,31 +75,7 @@ export default function RecruiterDashboard() {
       </Card>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <Card className="lg:col-span-3">
-              <CardHeader>
-                <CardTitle>{t('recruiter_dashboard_my_jobs_title' as any)}</CardTitle>
-                <CardDescription>{t('recruiter_dashboard_my_jobs_desc' as any)}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {mockJobs.map((job, i) => (
-                    <Card key={i} className="p-4">
-                        <div className="flex justify-between items-center">
-                            <div>
-                                <h4 className="font-semibold">{language === 'ar' ? job.title_ar : job.title}</h4>
-                                <div className="flex gap-4 text-sm text-muted-foreground mt-1">
-                                    <span>{t('recruiter_dashboard_job_applied' as any)}: <span className="font-bold text-foreground">{job.applied}</span></span>
-                                    <span>{t('recruiter_dashboard_job_shortlisted' as any)}: <span className="font-bold text-foreground">{job.shortlisted}</span></span>
-                                    <span>{t('recruiter_dashboard_job_selected' as any)}: <span className="font-bold text-foreground">{job.selected}</span></span>
-                                </div>
-                            </div>
-                            <Button asChild variant="outline">
-                                <Link href={`/recruiter/jobs/${job.id}`}>View</Link>
-                            </Button>
-                        </div>
-                    </Card>
-                ))}
-              </CardContent>
-            </Card>
+            
         </div>
     </div>
   );
