@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle, Download, FileText, Briefcase, User, Star, ThumbsDown, ThumbsUp, UserCheck, UserX, MessageSquare, ShieldCheck, Languages, Building, Cake, UserRound, MapPin, BadgePercent, Calendar, Wallet, ChevronDown } from "lucide-react";
+import { ArrowLeft, CheckCircle, Download, FileText, Briefcase, User, Star, ThumbsDown, ThumbsUp, UserCheck, UserX, MessageSquare, ShieldCheck, Languages, Building, Cake, UserRound, MapPin, BadgePercent, Calendar, Wallet, ChevronDown, Heart } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
@@ -12,6 +12,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Separator } from "./ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 const mockCandidate = {
   id: 3,
@@ -61,11 +62,28 @@ const DetailRow = ({ label, value, children }: { label: string, value?: React.Re
 );
 
 
-export function RecruiterCandidateProfileContent() {
+export function RecruiterCandidateProfileContent({ candidateId }: { candidateId: string }) {
     const router = useRouter();
+    const { toast } = useToast();
     const [isMoreOpen, setIsMoreOpen] = useState(false);
+    const [isShortlisted, setIsShortlisted] = useState(false);
 
     const hasExtraDocs = mockCandidate.resumeUrl || mockCandidate.fullPhotoUrl || mockCandidate.workVideoUrl;
+
+    const handleShortlist = () => {
+        setIsShortlisted(!isShortlisted);
+        toast({
+            title: isShortlisted ? "Removed from Shortlist" : "Added to Shortlist",
+            description: `${mockCandidate.name} has been ${isShortlisted ? 'removed from' : 'added to'} your shortlist.`,
+        });
+    };
+
+    const handleHire = () => {
+         toast({
+            title: "Hiring Process Initiated",
+            description: `The agent for ${mockCandidate.name} has been notified to proceed.`,
+        });
+    }
 
     return (
         <div className="min-h-screen bg-muted/40">
@@ -99,9 +117,11 @@ export function RecruiterCandidateProfileContent() {
                                 <p className="mt-2 text-sm max-w-prose">{mockCandidate.bio}</p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
-                                <Button variant="outline" size="sm"><ThumbsDown className="mr-2 h-4 w-4" /> Reject</Button>
-                                <Button size="sm"><UserCheck className="mr-2 h-4 w-4" /> Select for Job</Button>
-                                <Button variant="outline" size="icon"><MessageSquare className="h-4 w-4" /></Button>
+                                <Button variant="outline" size="icon" onClick={handleShortlist} aria-label="Shortlist">
+                                    <Heart className={cn("h-4 w-4", isShortlisted && "fill-destructive text-destructive")} />
+                                </Button>
+                                <Button variant="outline"><UserX className="mr-2 h-4 w-4" /> Reject</Button>
+                                <Button onClick={handleHire}><UserCheck className="mr-2 h-4 w-4" /> Hire Candidate</Button>
                             </div>
                         </div>
 

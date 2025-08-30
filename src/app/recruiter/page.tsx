@@ -6,12 +6,13 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Users, FileCheck, FileClock, Inbox, User, Star } from 'lucide-react';
+import { Briefcase, Users, FileCheck, FileClock, Inbox, User, Star, Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <div
@@ -108,12 +109,18 @@ export default function RecruiterDashboard() {
              <Card className="lg:col-span-3">
                 <CardHeader>
                     <CardTitle>Suggested Workers</CardTitle>
-                    <CardDescription>AI-powered recommendations based on your active jobs.</CardDescription>
+                    <CardDescription>AI-powered recommendations based on your active jobs. You can also search for specific roles.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {mockSuggestions.map((worker) => (
-                        <SuggestedWorkerCard key={worker.id} worker={worker} />
-                    ))}
+                <CardContent>
+                    <div className="relative mb-6">
+                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <Input placeholder="Search by job title, skill..." className="pl-8" />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {mockSuggestions.map((worker) => (
+                            <SuggestedWorkerCard key={worker.id} worker={worker} />
+                        ))}
+                    </div>
                 </CardContent>
              </Card>
         </div>
