@@ -9,6 +9,7 @@ import { ChevronDown, PlusCircle, List, LayoutGrid, MoreHorizontal, FileCheck, F
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { useToast } from "@/hooks/use-toast";
 
 const mockCandidates = [
     { id: 'JS-183649', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', verified: true, medical: 'accepted', hired: true },
@@ -31,6 +32,14 @@ const MedicalStatus = ({ status }: { status: string }) => {
 
 export default function AgentCandidatePoolPage() {
     const [view, setView] = useState<'table' | 'cards'>('table');
+    const { toast } = useToast();
+
+    const handleViewClick = (candidateName: string) => {
+        toast({
+            title: "Hiring Process Update",
+            description: `Wakala has been received for ${candidateName}. The candidate can now proceed with Phase-1 payment.`,
+        });
+    }
 
     return (
         <div className="space-y-6">
@@ -94,7 +103,7 @@ export default function AgentCandidatePoolPage() {
                                                 {cand.hired ? (
                                                     <div className="flex items-center gap-2">
                                                         <Badge>Hired</Badge>
-                                                        <Button variant="outline" size="sm">View</Button>
+                                                        <Button variant="outline" size="sm" onClick={() => handleViewClick(cand.name)}>View</Button>
                                                     </div>
                                                 ) : (
                                                     <span className="text-muted-foreground text-xs">Not Hired Yet</span>
