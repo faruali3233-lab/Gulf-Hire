@@ -75,14 +75,10 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect, onH
             ) : status === 'selected' ? (
                  <div className="flex gap-2">
                     <Button asChild variant="outline" size="sm"><Link href={`/recruiter/candidate/${candidate.id}`}>View Profile</Link></Button>
-                    {candidate.hasAgent ? (
-                        candidate.status === 'in_process' ? (
-                            <Button variant="secondary" size="sm" disabled>In Process</Button>
-                        ) : (
-                            <Button variant="default" size="sm" onClick={() => onHire(candidate)}>Hire Candidate</Button>
-                        )
+                    {candidate.status === 'in_process' ? (
+                        <Button variant="secondary" size="sm" disabled>In Process</Button>
                     ) : (
-                        <Button variant="secondary" size="sm" onClick={() => onAssignAgent(candidate)}>Assign Agent</Button>
+                        <Button variant="default" size="sm" onClick={() => onHire(candidate)}>Hire Candidate</Button>
                     )}
                 </div>
             ) : null}
