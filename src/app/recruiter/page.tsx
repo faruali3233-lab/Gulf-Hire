@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Users, FileCheck, FileClock, Inbox, User, Star, Search } from 'lucide-react';
+import { Briefcase, Users, FileCheck, FileClock, Inbox, User, Star, Search, UserCheck } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
@@ -51,9 +51,12 @@ const SuggestedWorkerCard = ({ worker }: { worker: typeof mockSuggestions[0] }) 
                 <div className="flex items-center gap-1"><Star className="h-3 w-3 text-yellow-400 fill-yellow-400" /> Match</div>
                 <span className="font-bold text-primary">{worker.match}%</span>
              </div>
-            <Button asChild size="sm" className="w-full">
-                <Link href={`/recruiter/candidate/${worker.id}`}>View Full Profile</Link>
-            </Button>
+            <div className="w-full flex gap-2">
+                <Button asChild size="sm" variant="outline" className="w-full">
+                    <Link href={`/recruiter/candidate/${worker.id}`}>View Profile</Link>
+                </Button>
+                <Button size="sm" className="w-full"><UserCheck className="mr-2 h-4 w-4" /> Hire</Button>
+            </div>
         </CardFooter>
     </Card>
 )
