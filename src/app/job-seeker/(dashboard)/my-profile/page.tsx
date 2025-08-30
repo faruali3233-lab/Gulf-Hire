@@ -20,10 +20,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FormDescription } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const verificationSchema = z.object({
   bio: z.string().optional(),
   dob: z.string().optional(),
+  languages: z.array(z.string()).optional(),
   passport: z.any().refine(files => files?.length > 0, "Passport copy is required."),
   aadhaarFront: z.any().refine(files => files?.length > 0, "Aadhaar front copy is required."),
   aadhaarBack: z.any().refine(files => files?.length > 0, "Aadhaar back copy is required."),
@@ -59,6 +61,7 @@ const InfoRow = ({ label, value }: { label: string, value?: string | number }) =
     </div>
 );
 
+const languageOptions = ["Hindi", "English", "Arabic", "Malayalam", "Other"];
 
 export default function JobSeekerMyProfilePage() {
     const { seekerProfile, updateSeekerProfile, user } = useAuth();
@@ -77,6 +80,7 @@ export default function JobSeekerMyProfilePage() {
             resume: undefined,
             workVideo: undefined,
             fullPhoto: undefined,
+            languages: [],
         },
     });
 
@@ -140,6 +144,36 @@ export default function JobSeekerMyProfilePage() {
                                 <FormControl>
                                     <Input type="date" {...field} />
                                 </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )} />
+                        <FormField control={form.control} name="languages" render={() => (
+                            <FormItem>
+                                <FormLabel>Languages I Know</FormLabel>
+                                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                {languageOptions.map(item => (
+                                    <FormField
+                                    key={item}
+                                    control={form.control}
+                                    name="languages"
+                                    render={({ field }) => (
+                                        <FormItem className="flex items-center space-x-2 space-y-0">
+                                        <FormControl>
+                                            <Checkbox
+                                            checked={field.value?.includes(item)}
+                                            onCheckedChange={checked => {
+                                                return checked
+                                                ? field.onChange([...(field.value || []), item])
+                                                : field.onChange(field.value?.filter(value => value !== item))
+                                            }}
+                                            />
+                                        </FormControl>
+                                        <FormLabel className="font-normal">{item}</FormLabel>
+                                        </FormItem>
+                                    )}
+                                    />
+                                ))}
+                                </div>
                                 <FormMessage />
                             </FormItem>
                         )} />
@@ -258,3 +292,5 @@ export default function JobSeekerMyProfilePage() {
         </div>
     );
 }
+
+    
