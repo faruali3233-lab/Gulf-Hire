@@ -114,7 +114,7 @@ export function JobCard({ job, kycComplete }: { job: Job, kycComplete: boolean }
 
             <div className="w-full flex items-center gap-2">
                  <Button onClick={handleApplyClick} className="w-full">
-                    {job.applied ? 'View Application' : 'View & Apply'}
+                    {job.applied ? 'View Application' : 'Apply'}
                  </Button>
                 <TooltipProvider>
                     <Tooltip><TooltipTrigger asChild>
