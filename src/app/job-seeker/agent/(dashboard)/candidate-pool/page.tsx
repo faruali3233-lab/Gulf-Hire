@@ -37,8 +37,8 @@ export default function AgentCandidatePoolPage() {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                     <div>
-                        <CardTitle>Candidate Pool</CardTitle>
-                        <CardDescription>Manage your and your sub-agents' candidates.</CardDescription>
+                        <CardTitle>My Candidates</CardTitle>
+                        <CardDescription>Manage candidates registered with your referral code by you or your sub-agents.</CardDescription>
                     </div>
                     <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Candidate</Button>
                 </CardHeader>

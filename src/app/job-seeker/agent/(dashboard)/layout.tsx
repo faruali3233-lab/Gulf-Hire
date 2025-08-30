@@ -39,7 +39,7 @@ const getPageTitle = (pathname: string) => {
     const routeName = pathname.split('/').pop()?.replace(/-/g, ' ') || 'dashboard';
     if (routeName === 'my profile') return 'My Profile';
     if (routeName === 'help') return 'Help / Support';
-    if (routeName === 'candidate pool') return 'Candidate Pool';
+    if (routeName === 'candidate-pool') return 'My Candidates';
     return routeName.replace(/\b\w/g, l => l.toUpperCase());
 }
 
@@ -72,7 +72,7 @@ export default function AgentDashboardLayout({ children }: { children: ReactNode
                 <SidebarMenu>
                     <NavItem href="/job-seeker/agent/dashboard" icon={<LayoutDashboard />} currentPath={pathname}>Dashboard</NavItem>
                     <NavItem href="/job-seeker/agent/jobs" icon={<Briefcase />} currentPath={pathname}>Jobs</NavItem>
-                    <NavItem href="/job-seeker/agent/candidate-pool" icon={<Users />} currentPath={pathname}>Candidate Pool</NavItem>
+                    <NavItem href="/job-seeker/agent/candidate-pool" icon={<Users />} currentPath={pathname}>My Candidates</NavItem>
                     <NavItem href="/job-seeker/agent/sub-agents" icon={<Users />} currentPath={pathname}>Sub-Agents</NavItem>
                     <NavItem href="/job-seeker/agent/submissions" icon={<BarChart />} currentPath={pathname}>Submissions</NavItem>
                     <NavItem href="/job-seeker/agent/messages" icon={<MessageSquare />} currentPath={pathname}>Messages</NavItem>
