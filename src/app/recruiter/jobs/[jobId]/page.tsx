@@ -68,9 +68,7 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect }: {
                     <Button variant="default" size="sm" onClick={() => onSelect(candidate.id)}>Selected</Button>
                 </div>
             ) : (
-                 <Button variant="ghost" size="icon" className="shrink-0">
-                    <MoreVertical className="h-4 w-4" />
-                </Button>
+                 <Button variant="outline" size="sm">View Profile</Button>
             )}
         </CardContent>
     </Card>
