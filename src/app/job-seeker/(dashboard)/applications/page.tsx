@@ -81,22 +81,9 @@ export default function JobSeekerApplicationsPage() {
                                 <div className="flex-1">
                                 <h3 className="font-semibold">{app.jobTitle}</h3>
                                 <p className="text-sm text-muted-foreground">{app.company} - {app.location}</p>
-                                {app.message && (
-                                    <div className="mt-3 p-3 rounded-md bg-green-50/50 border border-green-100 flex items-start gap-3">
-                                        <Mail className="h-5 w-5 text-green-700 flex-shrink-0 mt-1" />
-                                        <div>
-                                            <p className="text-sm font-semibold text-green-800">Message from Recruiter</p>
-                                            <p className="text-xs text-green-700">{app.message}</p>
-                                        </div>
-                                    </div>
-                                )}
                                 </div>
                             </div>
                             <div className="flex flex-col items-end gap-2 self-center">
-                               <Badge variant="default" className="bg-green-100 text-green-800 border-green-200 gap-2 mb-2">
-                                   <ThumbsUp className="h-4 w-4" />
-                                   Recruiter is Interested
-                               </Badge>
                                <Button onClick={() => router.push('/job-seeker/dashboard')}>View Next Steps</Button>
                             </div>
                         </Card>
