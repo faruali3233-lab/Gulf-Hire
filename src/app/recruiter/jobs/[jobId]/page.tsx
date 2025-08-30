@@ -68,7 +68,10 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect }: {
                     <Button variant="default" size="sm" onClick={() => onSelect(candidate.id)}>Selected</Button>
                 </div>
             ) : (
-                 <Button variant="outline" size="sm">View Profile</Button>
+                 <div className="flex gap-2">
+                    <Button variant="outline" size="sm">View Profile</Button>
+                    <Button variant="default" size="sm">Proceed</Button>
+                </div>
             )}
         </CardContent>
     </Card>
