@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { formatDistanceToNow } from "date-fns";
+import { Separator } from "./ui/separator";
 
 const mockCandidate = {
   id: 3,
@@ -45,14 +46,6 @@ const mockCandidate = {
   availability: "1 month notice",
 };
 
-const InfoCard = ({ title, icon, children, className }: { title: string, icon?: React.ReactNode, children: React.ReactNode, className?: string }) => (
-    <Card className={className}>
-        <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-muted-foreground font-semibold">{icon}{title}</CardTitle>
-        </CardHeader>
-        <CardContent>{children}</CardContent>
-    </Card>
-)
 
 const DetailRow = ({ label, value, children }: { label: string, value?: React.ReactNode, children?: React.ReactNode }) => (
     <div className="flex justify-between py-2 border-b last:border-0">
@@ -83,7 +76,7 @@ export function RecruiterCandidateProfileContent() {
     const router = useRouter();
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-muted/40">
             {/* Sticky Header */}
             <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b">
                 <div className="container mx-auto px-6 py-3 flex items-center justify-between">
@@ -114,76 +107,86 @@ export function RecruiterCandidateProfileContent() {
             </div>
 
             <main className="container mx-auto px-6 py-8">
-                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    {/* Main Column */}
-                    <div className="lg:col-span-8 space-y-6">
-
-                        <InfoCard title="Professional Details" icon={<Briefcase />}>
-                            <div className="space-y-4">
-                                <DetailRow label="Profession" value={mockCandidate.profession} />
-                                <DetailRow label="Gulf Experience">
-                                    <Badge variant={mockCandidate.gulfExperience === 'experienced' ? 'secondary' : 'outline'}>
-                                        {mockCandidate.gulfExperience === 'experienced' ? `Experienced (${mockCandidate.yearsInGulf} years)` : 'Fresher'}
-                                    </Badge>
-                                </DetailRow>
-                                {mockCandidate.gulfExperience === 'experienced' && (
-                                     <DetailRow label="Countries Worked">
-                                        <div className="flex flex-wrap gap-1 justify-end">
-                                            {mockCandidate.countriesWorked.map(c => <Badge key={c} variant="outline">{c}</Badge>)}
-                                        </div>
-                                    </DetailRow>
-                                )}
-                                <DetailRow label="Education & Experience Summary" value={mockCandidate.educationExperience} />
+                 <Card>
+                    <CardContent className="p-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            {/* Left Column */}
+                            <div className="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Briefcase className="h-5 w-5 text-primary" /> Professional Details</h3>
+                                    <div className="space-y-2">
+                                        <DetailRow label="Profession" value={mockCandidate.profession} />
+                                        <DetailRow label="Gulf Experience">
+                                            <Badge variant={mockCandidate.gulfExperience === 'experienced' ? 'secondary' : 'outline'}>
+                                                {mockCandidate.gulfExperience === 'experienced' ? `Experienced (${mockCandidate.yearsInGulf} years)` : 'Fresher'}
+                                            </Badge>
+                                        </DetailRow>
+                                        {mockCandidate.gulfExperience === 'experienced' && (
+                                            <DetailRow label="Countries Worked">
+                                                <div className="flex flex-wrap gap-1 justify-end">
+                                                    {mockCandidate.countriesWorked.map(c => <Badge key={c} variant="outline">{c}</Badge>)}
+                                                </div>
+                                            </DetailRow>
+                                        )}
+                                        <DetailRow label="Education & Experience" value={mockCandidate.educationExperience} />
+                                    </div>
+                                </div>
+                                <Separator />
+                                <div>
+                                     <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Star className="h-5 w-5 text-primary" /> Skills</h3>
+                                     <div className="flex flex-wrap gap-2">
+                                        {mockCandidate.skills.map(skill => <Badge key={skill}>{skill}</Badge>)}
+                                    </div>
+                                </div>
+                                 <Separator />
+                                <div>
+                                     <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Languages className="h-5 w-5 text-primary" /> Languages</h3>
+                                      <div className="space-y-2">
+                                        {mockCandidate.languages.map(lang => (
+                                            <DetailRow key={lang.lang} label={lang.lang} value={lang.level} />
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
-                        </InfoCard>
-
-                        <InfoCard title="Skills" icon={<Star />}>
-                             <div className="flex flex-wrap gap-2">
-                                {mockCandidate.skills.map(skill => <Badge key={skill}>{skill}</Badge>)}
+                            {/* Right Column */}
+                            <div className="space-y-6 border-0 lg:border-l lg:pl-8">
+                                <div>
+                                    <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><User className="h-5 w-5 text-primary" /> Personal Details</h3>
+                                    <div className="space-y-2">
+                                        <DetailRow label="Age" value={mockCandidate.age} />
+                                        <DetailRow label="Religion" value={mockCandidate.religion} />
+                                        <DetailRow label="Marital Status" value={mockCandidate.maritalStatus} />
+                                        <DetailRow label="Nationality" value="Indian" />
+                                        <DetailRow label="Current City" value={mockCandidate.currentCity} />
+                                    </div>
+                                </div>
+                                <Separator />
+                                <div>
+                                    <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Building className="h-5 w-5 text-primary" /> Recruiter Info</h3>
+                                    <div className="space-y-2">
+                                        <DetailRow label="Match Score" value={<span className="font-bold text-green-600">{mockCandidate.match}%</span>} />
+                                        <DetailRow label="Expected Salary" value={mockCandidate.expectedSalary} />
+                                        <DetailRow label="Availability" value={mockCandidate.availability} />
+                                        <DetailRow label="Last Updated" value={formatDistanceToNow(mockCandidate.lastUpdated, { addSuffix: true })} />
+                                    </div>
+                                </div>
                             </div>
-                        </InfoCard>
+                        </div>
 
-                        <InfoCard title="Languages" icon={<Languages />}>
-                           <div className="space-y-2">
-                                {mockCandidate.languages.map(lang => (
-                                     <DetailRow key={lang.lang} label={lang.lang} value={lang.level} />
-                                ))}
-                            </div>
-                        </InfoCard>
+                        <Separator className="my-6" />
 
-                         <InfoCard title="Identity Documents" icon={<FileText />}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><FileText className="h-5 w-5 text-primary" /> Identity Documents</h3>
+                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <DocumentRow label="Passport" status={mockCandidate.passportStatus} expiry={mockCandidate.passportExpiry} />
                                 <DocumentRow label="Aadhaar" status={mockCandidate.aadhaarStatus} />
                                 <DocumentRow label="Full-length Photo" status={mockCandidate.fullPhotoStatus} />
                                 <DocumentRow label="Work Video" status={mockCandidate.workVideoStatus} />
                             </div>
-                        </InfoCard>
+                        </div>
 
-                    </div>
-
-                    {/* Sidebar Column */}
-                    <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-                        <InfoCard title="Personal Details" icon={<User />}>
-                           <div className="space-y-2 text-sm">
-                             <DetailRow label="Age" value={mockCandidate.age} />
-                             <DetailRow label="Religion" value={mockCandidate.religion} />
-                             <DetailRow label="Marital Status" value={mockCandidate.maritalStatus} />
-                             <DetailRow label="Nationality" value="Indian" />
-                             <DetailRow label="Current City" value={mockCandidate.currentCity} />
-                           </div>
-                        </InfoCard>
-                        
-                         <InfoCard title="Recruiter Info" icon={<Building />}>
-                             <div className="space-y-2 text-sm">
-                                <DetailRow label="Match Score" value={<span className="font-bold text-green-600">{mockCandidate.match}%</span>} />
-                                <DetailRow label="Expected Salary" value={mockCandidate.expectedSalary} />
-                                <DetailRow label="Availability" value={mockCandidate.availability} />
-                                <DetailRow label="Last Updated" value={formatDistanceToNow(mockCandidate.lastUpdated, { addSuffix: true })} />
-                             </div>
-                         </InfoCard>
-                    </div>
-                 </div>
+                    </CardContent>
+                 </Card>
             </main>
         </div>
     )
