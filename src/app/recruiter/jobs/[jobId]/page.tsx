@@ -33,7 +33,7 @@ const mockCandidates = {
 
 type CandidateStatus = keyof typeof mockCandidates;
 
-const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, job: string, avatar: string } }) => (
+const CandidateCard = ({ candidate, status }: { candidate: { id: number, name: string, job: string, avatar: string }, status: CandidateStatus }) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="p-3 flex items-center gap-3">
             <Avatar>
@@ -44,9 +44,13 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
                 <Link href="#" className="font-semibold text-sm hover:underline">{candidate.name}</Link>
                 <p className="text-xs text-muted-foreground">{candidate.job}</p>
             </div>
-            <Button variant="ghost" size="icon" className="shrink-0">
-                <MoreVertical className="h-4 w-4" />
-            </Button>
+            {status === 'applied' ? (
+                <Button variant="outline" size="sm">View Full Profile / Shortlist</Button>
+            ) : (
+                <Button variant="ghost" size="icon" className="shrink-0">
+                    <MoreVertical className="h-4 w-4" />
+                </Button>
+            )}
         </CardContent>
     </Card>
 );
@@ -95,7 +99,7 @@ export default function JobCandidatePipelinePage() {
 
                  <div className="space-y-4">
                     {candidatesToShow.length > 0 ? (
-                        candidatesToShow.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} />)
+                        candidatesToShow.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} status={activeTab} />)
                     ) : (
                         <div className="text-center py-20 text-muted-foreground">
                             <p>No candidates in this stage.</p>
