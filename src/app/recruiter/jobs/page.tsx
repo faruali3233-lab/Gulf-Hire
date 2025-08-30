@@ -1,70 +1,93 @@
 
 "use client";
 
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, MoreVertical, Edit, Trash2 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
-const mockJobs = [
-    { id: 'JOB-001', title: 'Heavy Duty Driver', location: 'Dubai, UAE', salary: 'AED 4,500', status: 'Live', apps: 12, created: '2024-08-15' },
-    { id: 'JOB-002', title: 'Household Cook', location: 'Riyadh, KSA', salary: 'SAR 3,000', status: 'Live', apps: 23, created: '2024-08-14' },
-    { id: 'JOB-003', title: 'Construction Painter', location: 'Abu Dhabi, UAE', salary: 'Negotiable', status: 'Paused', apps: 8, created: '2024-08-12' },
+const initialJobs = [
+    { id: 'JOB-001', title: 'Heavy Duty Driver', location: 'Dubai, UAE', salary: 'AED 4,500', status: 'Live' as 'Live' | 'Paused' },
+    { id: 'JOB-002', title: 'Household Cook', location: 'Riyadh, KSA', salary: 'SAR 3,000', status: 'Live' as 'Live' | 'Paused' },
+    { id: 'JOB-003', title: 'Construction Painter', location: 'Abu Dhabi, UAE', salary: 'Negotiable', status: 'Paused' as 'Live' | 'Paused' },
 ];
 
 export default function RecruiterJobsPage() {
     const router = useRouter();
+    const [jobs, setJobs] = useState(initialJobs);
+
+    const handleStatusChange = (jobId: string, newStatus: boolean) => {
+        setJobs(jobs.map(job => job.id === jobId ? { ...job, status: newStatus ? 'Live' : 'Paused' } : job));
+    };
 
     return (
-        <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
+        <div className="space-y-6">
+            <div className="flex flex-row items-center justify-between">
                 <div>
-                    <CardTitle>Manage Jobs</CardTitle>
-                    <CardDescription>Post new jobs and manage your existing listings.</CardDescription>
+                    <h1 className="text-2xl font-bold">Manage Jobs</h1>
+                    <p className="text-muted-foreground">Post new jobs and manage your existing listings.</p>
                 </div>
                  <Button onClick={() => router.push('/recruiter/jobs/new')}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Post New Job
                 </Button>
-            </CardHeader>
-            <CardContent>
-                 <div className="border rounded-md">
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Title</TableHead>
-                                <TableHead>Location</TableHead>
-                                <TableHead>Salary</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead>Apps</TableHead>
-                                <TableHead>Created</TableHead>
-                                <TableHead>Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {mockJobs.map((job) => (
-                                <TableRow key={job.id}>
-                                    <TableCell className="font-medium">{job.title}</TableCell>
-                                    <TableCell>{job.location}</TableCell>
-                                    <TableCell>{job.salary}</TableCell>
-                                    <TableCell>
-                                        <Badge variant={job.status === 'Live' ? 'default' : 'secondary'}>
-                                            {job.status}
-                                        </Badge>
-                                    </TableCell>
-                                    <TableCell>{job.apps}</TableCell>
-                                    <TableCell>{job.created}</TableCell>
-                                    <TableCell className="space-x-2">
-                                        <Button variant="outline" size="sm">Edit</Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </div>
-            </CardContent>
-        </Card>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {jobs.map((job) => (
+                    <Card key={job.id} className="flex flex-col">
+                        <CardHeader>
+                            <CardTitle className="text-lg">{job.title}</CardTitle>
+                            <CardDescription>{job.location}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                             <div className="text-lg font-bold text-primary mb-4">{job.salary}</div>
+                             <div className="flex items-center space-x-2">
+                                <Switch 
+                                    id={`status-${job.id}`} 
+                                    checked={job.status === 'Live'}
+                                    onCheckedChange={(checked) => handleStatusChange(job.id, checked)}
+                                />
+                                <Label htmlFor={`status-${job.id}`}>
+                                     <Badge variant={job.status === 'Live' ? 'default' : 'secondary'}>
+                                        {job.status}
+                                    </Badge>
+                                </Label>
+                            </div>
+                        </CardContent>
+                        <CardFooter className="flex justify-end gap-2">
+                            <Button variant="outline" size="sm" onClick={() => router.push(`/recruiter/jobs/${job.id}/edit`)}>
+                                <Edit className="mr-2 h-4 w-4" /> Edit
+                            </Button>
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" size="icon">
+                                        <MoreVertical className="h-4 w-4" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent>
+                                    <DropdownMenuItem className="text-red-600">
+                                        <Trash2 className="mr-2 h-4 w-4" />
+                                        Delete
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </CardFooter>
+                    </Card>
+                ))}
+            </div>
+        </div>
     );
 }
+
+    

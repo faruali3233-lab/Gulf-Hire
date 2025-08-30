@@ -1,10 +1,11 @@
 
 "use client";
 
+import { useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -13,84 +14,141 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { X } from "lucide-react";
+import { X, Building, User } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
 
-const jobSchema = z.object({
+const benefitOptions = ["Visa", "Food", "Accommodation", "Transport", "Overtime"];
+const companyRoleCategories = ["Technician", "Skilled Worker", "Office Staff", "Hospitality", "Construction"];
+
+const commonSchema = {
   title: z.string().min(5, "Job title must be at least 5 characters."),
-  role: z.string().min(1, "Please select a role category."),
   city: z.string().min(2, "City is required."),
-  country: z.string().default("KSA"),
+  quota: z.coerce.number().int().min(1, "Quota must be at least 1."),
+  shift: z.enum(["Day", "Night", "Rotational"]),
+  requirements: z.string().min(10, "Please provide some basic requirements."),
+  benefits: z.array(z.string()),
+}
+
+const companyJobSchema = z.object({
+  jobType: z.literal("company"),
+  ...commonSchema,
+  role: z.string().min(1, "Please select a role category."),
   salaryMin: z.coerce.number().min(0, "Minimum salary must be positive."),
   salaryMax: z.coerce.number().min(0, "Maximum salary must be positive."),
   salaryCurrency: z.string().default("SAR"),
-  shift: z.enum(["Day", "Night", "Rotational"]),
-  quota: z.coerce.number().int().min(1, "Quota must be at least 1."),
-  requirements: z.string().min(20, "Please provide detailed requirements."),
-  benefits: z.array(z.string()),
   responsibilities: z.array(z.object({ value: z.string() })).optional(),
 });
 
-const benefitOptions = ["Visa", "Accommodation", "Transport", "Food", "Overtime"];
-const roleCategories = ["Driver", "Construction", "Domestic Worker", "Hospitality", "Technician"];
+const personalJobSchema = z.object({
+  jobType: z.literal("personal"),
+  ...commonSchema,
+  salary: z.coerce.number().min(1, "Salary is required."),
+  salaryCurrency: z.string().default("SAR"),
+});
 
-export default function PostNewJobPage() {
+const jobSchema = z.discriminatedUnion("jobType", [companyJobSchema, personalJobSchema]);
+
+type JobFormValues = z.infer<typeof jobSchema>;
+
+export default function PostNewJobPage({ params }: { params?: { jobId?: string } }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
-  
-  const form = useForm<z.infer<typeof jobSchema>>({
-    resolver: zodResolver(jobSchema),
-    defaultValues: {
-      title: "",
-      role: "",
-      city: "",
-      salaryMin: 0,
-      salaryMax: 0,
-      shift: "Day",
-      quota: 1,
-      requirements: "",
-      benefits: [],
-      responsibilities: [{ value: "" }],
-    },
-  });
 
+  const isEditMode = !!params?.jobId;
+  const initialJobType = searchParams.get('type') === 'personal' ? 'personal' : 'company';
+  
+  const [jobType, setJobType] = useState<'company' | 'personal'>(initialJobType);
+  
+  const form = useForm<JobFormValues>({
+    resolver: zodResolver(jobSchema),
+    defaultValues: isEditMode 
+      ? (jobType === 'company' 
+          ? { jobType: 'company', title: 'Heavy Duty Driver', role: 'Skilled Worker', city: 'Dubai', quota: 5, salaryMin: 4000, salaryMax: 5000, salaryCurrency: 'AED', shift: 'Day', requirements: '5+ years experience with GCC license.', benefits: ['Visa', 'Accommodation'], responsibilities: [{ value: 'Operate heavy vehicles' }] }
+          : { jobType: 'personal', title: 'Household Cook', city: 'Riyadh', quota: 1, salary: 3000, salaryCurrency: 'SAR', shift: 'Day', requirements: 'Experience with local cuisine.', benefits: ['Food', 'Accommodation'] })
+      : (jobType === 'company' 
+          ? { jobType: 'company', benefits: [], responsibilities: [{ value: "" }] } 
+          : { jobType: 'personal', benefits: [] }),
+  });
+  
   const { fields, append, remove } = useFieldArray({
     control: form.control,
-    name: "responsibilities",
+    name: "responsibilities" as 'responsibilities',
   });
 
-  const onSubmit = (values: z.infer<typeof jobSchema>) => {
+  const handleJobTypeChange = (type: 'company' | 'personal') => {
+    if (!type || isEditMode) return;
+    setJobType(type);
+    form.reset(type === 'company' 
+      ? { jobType: 'company', benefits: [], responsibilities: [{ value: "" }] } 
+      : { jobType: 'personal', benefits: [] }
+    );
+  };
+  
+  const onSubmit = (values: JobFormValues) => {
     console.log(values);
     toast({
-      title: "Job Posted Successfully!",
-      description: `The job "${values.title}" is now live and visible to agents.`,
+      title: isEditMode ? "Job Updated Successfully!" : "Job Posted Successfully!",
+      description: `The job "${values.title}" is now ${isEditMode ? 'updated' : 'live'}.`,
     });
     router.push('/recruiter/jobs');
   };
 
+  const pageTitle = isEditMode ? "Edit Job" : "Post a New Job";
+  const pageDescription = isEditMode ? "Update the details for your job opening." : "Choose the job type and provide the details for your job opening.";
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        
+        <div className="flex justify-between items-center">
+             <div>
+                <h1 className="text-2xl font-bold">{pageTitle}</h1>
+                <p className="text-muted-foreground">{pageDescription}</p>
+            </div>
+        </div>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Job Type</CardTitle>
+                <CardDescription>Select the type of job you are posting.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ToggleGroup type="single" value={jobType} onValueChange={handleJobTypeChange} disabled={isEditMode} className="w-full grid grid-cols-2">
+                    <ToggleGroupItem value="company" className="h-20 flex flex-col gap-2">
+                        <Building className="h-6 w-6" />
+                        <span>Company Job</span>
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value="personal" className="h-20 flex flex-col gap-2">
+                        <User className="h-6 w-6" />
+                        <span>Personal Job</span>
+                    </ToggleGroupItem>
+                </ToggleGroup>
+            </CardContent>
+        </Card>
+
+        {/* Basic Info Card */}
         <Card>
           <CardHeader>
             <CardTitle>Basic Information</CardTitle>
-            <CardDescription>Provide the essential details for your job opening.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField control={form.control} name="title" render={({ field }) => (
+            <FormField control={form.control} name="title" render={({ field }) => (
                 <FormItem><FormLabel>Job Title</FormLabel><FormControl><Input placeholder="e.g., Heavy Duty Driver" {...field} /></FormControl><FormMessage /></FormItem>
-              )} />
-              <FormField control={form.control} name="role" render={({ field }) => (
+            )} />
+            {jobType === 'company' && (
+               <FormField control={form.control} name="role" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Role Category</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl><SelectTrigger><SelectValue placeholder="Select a role category" /></SelectTrigger></FormControl>
-                      <SelectContent>{roleCategories.map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
+                      <SelectContent>{companyRoleCategories.map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
                     </Select>
                     <FormMessage />
                   </FormItem>
               )} />
-            </div>
+            )}
              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField control={form.control} name="city" render={({ field }) => (
                     <FormItem><FormLabel>City</FormLabel><FormControl><Input placeholder="e.g., Riyadh" {...field} /></FormControl><FormMessage /></FormItem>
@@ -102,22 +160,31 @@ export default function PostNewJobPage() {
           </CardContent>
         </Card>
 
+        {/* Salary & Shift Card */}
         <Card>
             <CardHeader>
                 <CardTitle>Salary & Shift</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                     <FormField control={form.control} name="salaryMin" render={({ field }) => (
-                        <FormItem><FormLabel>Minimum Salary</FormLabel><FormControl><Input type="number" placeholder="3000" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                     <FormField control={form.control} name="salaryMax" render={({ field }) => (
-                        <FormItem><FormLabel>Maximum Salary</FormLabel><FormControl><Input type="number" placeholder="4500" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
+                 <div className={cn("grid grid-cols-1 gap-6", jobType === 'company' ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
+                     {jobType === 'company' ? (
+                        <>
+                            <FormField control={form.control} name="salaryMin" render={({ field }) => (
+                                <FormItem><FormLabel>Minimum Salary</FormLabel><FormControl><Input type="number" placeholder="3000" {...field} disabled={isEditMode} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField control={form.control} name="salaryMax" render={({ field }) => (
+                                <FormItem><FormLabel>Maximum Salary</FormLabel><FormControl><Input type="number" placeholder="4500" {...field} disabled={isEditMode} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                        </>
+                     ) : (
+                        <FormField control={form.control} name="salary" render={({ field }) => (
+                            <FormItem><FormLabel>Salary</FormLabel><FormControl><Input type="number" placeholder="3500" {...field} disabled={isEditMode} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                     )}
                      <FormField control={form.control} name="salaryCurrency" render={({ field }) => (
                          <FormItem>
                             <FormLabel>Currency</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} value={field.value} disabled={isEditMode}>
                                 <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                                 <SelectContent>
                                     <SelectItem value="SAR">SAR</SelectItem>
@@ -129,10 +196,12 @@ export default function PostNewJobPage() {
                          </FormItem>
                      )} />
                  </div>
+                 {isEditMode && <FormDescription>Salary cannot be edited. Please create a new job to change the salary.</FormDescription>}
+
                  <FormField control={form.control} name="shift" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Work Shift</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                             <SelectContent>
                                 <SelectItem value="Day">Day Shift</SelectItem>
@@ -146,6 +215,7 @@ export default function PostNewJobPage() {
             </CardContent>
         </Card>
 
+        {/* Details & Benefits Card */}
          <Card>
             <CardHeader>
                 <CardTitle>Details & Benefits</CardTitle>
@@ -154,38 +224,42 @@ export default function PostNewJobPage() {
                 <FormField control={form.control} name="requirements" render={({ field }) => (
                     <FormItem><FormLabel>Requirements</FormLabel><FormControl><Textarea rows={5} placeholder="Describe the ideal candidate's experience, skills, and qualifications." {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
-                 <FormField
-                    control={form.control}
-                    name="responsibilities"
-                    render={() => (
-                    <FormItem>
-                        <FormLabel>Key Responsibilities (Optional)</FormLabel>
-                        {fields.map((field, index) => (
-                        <FormField
-                            key={field.id}
-                            control={form.control}
-                            name={`responsibilities.${index}.value`}
-                            render={({ field }) => (
-                            <FormItem>
-                                <FormControl>
-                                <div className="flex items-center gap-2">
-                                    <Input {...field} placeholder={`Responsibility #${index + 1}`} />
-                                    <Button type="button" variant="outline" size="icon" onClick={() => remove(index)}>
-                                        <X className="h-4 w-4" />
-                                    </Button>
-                                </div>
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                            )}
-                        />
-                        ))}
-                        <Button type="button" variant="outline" size="sm" onClick={() => append({ value: "" })}>
-                            Add Responsibility
-                        </Button>
-                    </FormItem>
-                    )}
-                />
+                
+                {jobType === 'company' && (
+                     <FormField
+                        control={form.control}
+                        name="responsibilities"
+                        render={() => (
+                        <FormItem>
+                            <FormLabel>Key Responsibilities (Optional)</FormLabel>
+                            {fields.map((field, index) => (
+                            <FormField
+                                key={field.id}
+                                control={form.control}
+                                name={`responsibilities.${index}.value`}
+                                render={({ field }) => (
+                                <FormItem>
+                                    <FormControl>
+                                    <div className="flex items-center gap-2">
+                                        <Input {...field} placeholder={`Responsibility #${index + 1}`} />
+                                        <Button type="button" variant="outline" size="icon" onClick={() => remove(index)}>
+                                            <X className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                                )}
+                            />
+                            ))}
+                            <Button type="button" variant="outline" size="sm" onClick={() => append({ value: "" })}>
+                                Add Responsibility
+                            </Button>
+                        </FormItem>
+                        )}
+                    />
+                )}
+
                  <FormField control={form.control} name="benefits" render={() => (
                     <FormItem>
                         <FormLabel>Benefits</FormLabel>
@@ -202,8 +276,8 @@ export default function PostNewJobPage() {
                                     checked={field.value?.includes(item)}
                                     onCheckedChange={checked => {
                                         return checked
-                                        ? field.onChange([...field.value, item])
-                                        : field.onChange(field.value?.filter(value => value !== item))
+                                        ? field.onChange([...(field.value || []), item])
+                                        : field.onChange((field.value || [])?.filter(value => value !== item))
                                     }}
                                     />
                                 </FormControl>
@@ -221,9 +295,11 @@ export default function PostNewJobPage() {
         
         <div className="flex justify-end gap-4">
             <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-            <Button type="submit">Post Job</Button>
+            <Button type="submit">{isEditMode ? 'Save Changes' : 'Post Job'}</Button>
         </div>
       </form>
     </Form>
   );
 }
+
+    
