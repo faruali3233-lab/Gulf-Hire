@@ -4,12 +4,14 @@
 import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Users, FileCheck, FileClock, Inbox } from 'lucide-react';
+import { Briefcase, Users, FileCheck, FileClock, Inbox, User, Star } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { useTranslation } from '@/components/i18n-provider';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 
 const KpiCard = ({ title, value, icon, href, router }: { title: string, value: string | number, icon: React.ReactNode, href: string, router: any }) => (
   <div
@@ -26,6 +28,34 @@ const KpiCard = ({ title, value, icon, href, router }: { title: string, value: s
   </div>
 );
 
+const mockSuggestions = [
+    { id: 1, name: 'Ravi Kumar', profession: 'Heavy Duty Driver', skills: '10+ years experience, GCC License', match: 92, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026701d' },
+    { id: 2, name: 'Aisha Begum', profession: 'Household Cook', skills: 'Indian & Arabic cuisine', match: 88, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026702d' },
+    { id: 3, name: 'Manoj Verma', profession: 'Construction Painter', skills: 'Spray painting, finishing', match: 85, avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026703d' },
+];
+
+const SuggestedWorkerCard = ({ worker }: { worker: typeof mockSuggestions[0] }) => (
+    <Card>
+        <CardContent className="p-4 flex flex-col items-center text-center">
+            <Avatar className="h-16 w-16 mb-2">
+                <AvatarImage src={worker.avatar} />
+                <AvatarFallback>{worker.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <h4 className="font-semibold">{worker.name}</h4>
+            <p className="text-sm text-muted-foreground">{worker.profession}</p>
+            <Badge variant="secondary" className="mt-2">{worker.skills}</Badge>
+        </CardContent>
+        <CardFooter className="flex-col gap-2 pt-0">
+             <div className="w-full flex items-center justify-between text-xs text-muted-foreground">
+                <div className="flex items-center gap-1"><Star className="h-3 w-3 text-yellow-400 fill-yellow-400" /> Match</div>
+                <span className="font-bold text-primary">{worker.match}%</span>
+             </div>
+            <Button asChild size="sm" className="w-full">
+                <Link href={`/recruiter/candidate/${worker.id}`}>View Full Profile</Link>
+            </Button>
+        </CardFooter>
+    </Card>
+)
 
 export default function RecruiterDashboard() {
   const { user, recruiterProfile, isProfileComplete } = useAuth();
@@ -75,7 +105,17 @@ export default function RecruiterDashboard() {
       </Card>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
+             <Card className="lg:col-span-3">
+                <CardHeader>
+                    <CardTitle>Suggested Workers</CardTitle>
+                    <CardDescription>AI-powered recommendations based on your active jobs.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {mockSuggestions.map((worker) => (
+                        <SuggestedWorkerCard key={worker.id} worker={worker} />
+                    ))}
+                </CardContent>
+             </Card>
         </div>
     </div>
   );
