@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, CheckCircle, AlertCircle, User, ShieldCheck, FileText, UploadCloud, Video, UserSquare } from "lucide-react";
+import { Clock, CheckCircle, AlertCircle, User, ShieldCheck, FileText, UploadCloud, Video, UserSquare, Calendar } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -22,12 +22,14 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const verificationSchema = z.object({
   bio: z.string().optional(),
+  dob: z.string().optional(),
   passport: z.any().refine(files => files?.length > 0, "Passport copy is required."),
   aadhaarFront: z.any().refine(files => files?.length > 0, "Aadhaar front copy is required."),
   aadhaarBack: z.any().refine(files => files?.length > 0, "Aadhaar back copy is required."),
   aadhaarNumber: z.string().length(12, "Aadhaar number must be 12 digits."),
   resume: z.any().optional(),
   workVideo: z.any().optional(),
+  fullPhoto: z.any().optional(),
 });
 
 
@@ -70,8 +72,10 @@ export default function JobSeekerMyProfilePage() {
             aadhaarBack: undefined,
             aadhaarNumber: "",
             bio: "",
+            dob: "",
             resume: undefined,
             workVideo: undefined,
+            fullPhoto: undefined,
         },
     });
 
@@ -129,6 +133,15 @@ export default function JobSeekerMyProfilePage() {
                         <FormField control={form.control} name="bio" render={({ field }) => (
                             <FormItem><FormLabel>Your Bio / Summary</FormLabel><FormControl><Textarea rows={4} placeholder="Tell recruiters about your experience, skills, and career goals." {...field} /></FormControl><FormMessage /></FormItem>
                         )} />
+                         <FormField control={form.control} name="dob" render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Date of Birth</FormLabel>
+                                <FormControl>
+                                    <Input type="date" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )} />
                     </CardContent>
                 </Card>
 
@@ -165,6 +178,14 @@ export default function JobSeekerMyProfilePage() {
                     <CardContent className="space-y-6">
                         <FormField control={form.control} name="resume" render={({ field }) => (
                             <FormItem><FormLabel>Resume/CV</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                         <FormField control={form.control} name="fullPhoto" render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Full-length Photo (Optional)</FormLabel>
+                                <FormControl><Input type="file" accept="image/*" onChange={(e) => field.onChange(e.target.files)} /></FormControl>
+                                <FormDescription>A professional, full-length photo is recommended.</FormDescription>
+                                <FormMessage />
+                            </FormItem>
                         )} />
                         <FormField control={form.control} name="workVideo" render={({ field }) => (
                             <FormItem><FormLabel>Work Video (Optional)</FormLabel><FormControl><Input type="file" accept="video/*" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormDescription>A short video (max 1 min) showing your skills.</FormDescription><FormMessage /></FormItem>
