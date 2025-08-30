@@ -62,7 +62,7 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect, onH
             </div>
             {status === 'applied' ? (
                 <div className="flex gap-2">
-                    <Button variant="outline" size="sm">View Full Profile</Button>
+                    <Button variant="outline" size="sm">View Profile</Button>
                     <Button variant="default" size="sm" onClick={() => onShortlist(candidate.id)}>Shortlist</Button>
                 </div>
             ) : status === 'shortlisted' ? (
