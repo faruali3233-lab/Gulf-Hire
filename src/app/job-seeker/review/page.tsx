@@ -56,7 +56,7 @@ export default function JobSeekerReviewPage() {
         );
     }
 
-    const { kycStatus, aadhaarLast4, kycSubmissionDate, kycRejectionReason } = seekerProfile;
+    const { kycStatus, kycSubmissionDate, kycRejectionReason } = seekerProfile;
 
     const titles: Record<string, string> = {
         pending: "Profile Under Review",
@@ -82,7 +82,6 @@ export default function JobSeekerReviewPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-sm text-muted-foreground space-y-2">
-                        <p>Aadhaar Number ending in: <span className="font-mono text-foreground">{aadhaarLast4}</span></p>
                         <p>Submitted On: <span className="font-semibold text-foreground">{kycSubmissionDate ? format(new Date(kycSubmissionDate), "PPPp") : 'N/A'}</span></p>
                     </div>
                 </CardContent>

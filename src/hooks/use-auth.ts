@@ -31,7 +31,6 @@ export interface SeekerProfile {
   preferences: string;
   resumeUrl: string; // Used to store passport/ID upload status
   kycStatus?: KycStatus;
-  aadhaarLast4?: string;
   kycSubmissionDate?: string;
   kycRejectionReason?: string;
 }

@@ -35,13 +35,8 @@ const profileSchema = z.object({
   countriesWorked: z.array(z.string()).optional(),
   profilePhoto: z.any().refine(files => files?.length > 0, "Profile photo is required."),
   passport: z.any().refine(files => files?.length > 0, "Passport is required."),
-  fullPhoto: z.any().optional(),
   workVideo: z.any().optional(),
-  // Aadhaar Fields
-  aadhaarNumber: z.string().refine(val => /^\d{12}$/.test(val), "Must be a 12-digit number."),
-  aadhaarFront: z.any().refine(files => files?.length > 0, "Aadhaar front is required."),
-  aadhaarBack: z.any().refine(files => files?.length > 0, "Aadhaar back is required."),
-  aadhaarConsent: z.boolean().refine(val => val === true, "You must consent to Aadhaar verification."),
+  referralLink: z.string().optional(),
 }).refine(data => {
   if (data.gulfExperience === "experienced") {
     return data.yearsInGulf !== undefined && data.yearsInGulf >= 0 && (data.countriesWorked?.length ?? 0) > 0;
@@ -118,18 +113,13 @@ export function JobSeekerProfileForm() {
       countriesWorked: [],
       profilePhoto: undefined,
       passport: undefined,
-      fullPhoto: undefined,
       workVideo: undefined,
-      aadhaarNumber: "",
-      aadhaarFront: undefined,
-      aadhaarBack: undefined,
-      aadhaarConsent: false,
+      referralLink: "",
     },
   });
 
   const watchGulfExperience = form.watch("gulfExperience");
   const watchProfession = form.watch("profession");
-  const watchAadhaar = form.watch("aadhaarNumber");
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -148,16 +138,6 @@ export function JobSeekerProfileForm() {
     }
   };
 
-  const handleAadhaarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const onlyDigits = e.target.value.replace(/\D/g, '').slice(0, 12);
-      form.setValue('aadhaarNumber', onlyDigits);
-  }
-
-  const formatAadhaar = (num: string) => {
-    if (num.length <= 8) return "XXXX-XXXX-....";
-    return `XXXX-XXXX-${num.slice(8)}`;
-  };
-
   const onSubmit = (values: z.infer<typeof profileSchema>) => {
     const desiredJobTitle = values.profession === 'Other' ? values.otherProfession : values.profession;
     
@@ -174,7 +154,6 @@ export function JobSeekerProfileForm() {
       preferences: `Religion: ${values.religion}, Age: ${values.age}`,
       resumeUrl: "", // This would come from passport/ID upload in reality
       kycStatus: 'pending',
-      aadhaarLast4: values.aadhaarNumber.slice(-4),
       kycSubmissionDate: new Date().toISOString(),
     };
     
@@ -189,17 +168,13 @@ export function JobSeekerProfileForm() {
     const calculateProgress = () => {
         const values = form.watch();
         let progress = 0;
-        if (values.yourFullName) progress += 5;
-        if (values.profession) progress += 10;
-        if (values.religion) progress += 5;
-        if (values.age) progress += 5;
-        if (values.gulfExperience) progress += 5; 
-        if (values.profilePhoto) progress += 10;
-        if (values.passport) progress += 10;
-        if(values.aadhaarNumber && values.aadhaarNumber.length === 12) progress += 15;
-        if(values.aadhaarFront) progress += 10;
-        if(values.aadhaarBack) progress += 10;
-        if(values.aadhaarConsent) progress += 5;
+        if (values.yourFullName) progress += 10;
+        if (values.profession) progress += 15;
+        if (values.religion) progress += 10;
+        if (values.age) progress += 10;
+        if (values.gulfExperience) progress += 15; 
+        if (values.profilePhoto) progress += 20;
+        if (values.passport) progress += 20;
         
         return Math.min(100, progress);
     };
@@ -371,6 +346,14 @@ export function JobSeekerProfileForm() {
                           )} />
                       </>
                   )}
+                   <FormField control={form.control} name="referralLink" render={({ field }) => (
+                      <FormItem className="md:col-span-2">
+                          <FormLabel>Agent / Sub-agent Referral Link (Optional)</FormLabel>
+                          <FormControl><Input placeholder="Enter referral link or code" {...field} /></FormControl>
+                          <FormDescription className="text-xs">If an agent referred you, enter their link here.</FormDescription>
+                          <FormMessage />
+                      </FormItem>
+                  )} />
                </div>
             </div>
 
@@ -388,97 +371,16 @@ export function JobSeekerProfileForm() {
                           <FormMessage />
                       </FormItem>
                   )} />
-                  <FormField control={form.control} name="fullPhoto" render={({ field }) => (
+                  <FormField control={form.control} name="workVideo" render={({ field }) => (
                       <FormItem>
-                          <FormLabel>{t('jobSeeker_profile_full_photo_label')}</FormLabel>
+                          <FormLabel>{t('jobSeeker_profile_work_video_label')}</FormLabel>
                           <FormControl>
-                              <Input type="file" accept=".jpg,.jpeg,.png" onChange={(e) => field.onChange(e.target.files)} />
+                              <Input type="file" accept=".mp4,.mov,.webm" onChange={(e) => field.onChange(e.target.files)} />
                           </FormControl>
-                          <CardDescription className="text-xs">{t('jobSeeker_profile_full_photo_helper')}</CardDescription>
+                          <CardDescription className="text-xs">{t('jobSeeker_profile_work_video_helper')}</CardDescription>
                           <FormMessage />
                       </FormItem>
                   )} />
-                  <div className="md:col-span-2">
-                      <FormField control={form.control} name="workVideo" render={({ field }) => (
-                          <FormItem>
-                              <FormLabel>{t('jobSeeker_profile_work_video_label')}</FormLabel>
-                              <FormControl>
-                                  <Input type="file" accept=".mp4,.mov,.webm" onChange={(e) => field.onChange(e.target.files)} />
-                              </FormControl>
-                              <CardDescription className="text-xs">{t('jobSeeker_profile_work_video_helper')}</CardDescription>
-                              <FormMessage />
-                          </FormItem>
-                      )} />
-                  </div>
-              </div>
-            </div>
-
-            {/* Aadhaar Verification */}
-            <div className="space-y-8">
-              <h3 className="text-lg font-medium border-b pb-2">Identity Verification (Aadhaar)</h3>
-               <Alert>
-                    <ShieldCheck className="h-4 w-4" />
-                    <AlertTitle>Your Information is Secure</AlertTitle>
-                    <FormDescription>
-                        Your Aadhaar details are encrypted and used only for verification. They will not be shared with recruiters.
-                    </FormDescription>
-                </Alert>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
-                  <FormField control={form.control} name="aadhaarNumber" render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Aadhaar Number <span className="text-primary">*</span></FormLabel>
-                         <div className="relative">
-                            <Input placeholder="Enter 12-digit number" value={field.value} onChange={handleAadhaarChange} maxLength={12} />
-                            {field.value.length === 12 && <span className="absolute right-3 top-2.5 text-xs text-muted-foreground">{formatAadhaar(field.value)}</span>}
-                         </div>
-                         <FormMessage />
-                      </FormItem>
-                  )} />
-                  <div></div>
-                  <FormField control={form.control} name="aadhaarFront" render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>Upload Aadhaar (Front) <span className="text-primary">*</span></FormLabel>
-                          <FormControl>
-                              <Input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={(e) => field.onChange(e.target.files)} />
-                          </FormControl>
-                           <FormDescription>JPG, PNG, PDF (Max 5MB)</FormDescription>
-                          <FormMessage />
-                      </FormItem>
-                  )} />
-                   <FormField control={form.control} name="aadhaarBack" render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>Upload Aadhaar (Back) <span className="text-primary">*</span></FormLabel>
-                          <FormControl>
-                              <Input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={(e) => field.onChange(e.target.files)} />
-                          </FormControl>
-                           <FormDescription>JPG, PNG, PDF (Max 5MB)</FormDescription>
-                          <FormMessage />
-                      </FormItem>
-                  )} />
-                  <div className="md:col-span-2">
-                     <FormField
-                        control={form.control}
-                        name="aadhaarConsent"
-                        render={({ field }) => (
-                            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                            <FormControl>
-                                <Checkbox
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                />
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                                <FormLabel>
-                                I consent to the processing of my Aadhaar for identity verification. <span className="text-destructive">*</span>
-                                </FormLabel>
-                                <FormDescription>
-                                By checking this, you agree to our <Link href="/privacy" className="underline">Privacy Policy</Link>.
-                                </FormDescription>
-                            </div>
-                            </FormItem>
-                        )}
-                        />
-                  </div>
               </div>
             </div>
 
