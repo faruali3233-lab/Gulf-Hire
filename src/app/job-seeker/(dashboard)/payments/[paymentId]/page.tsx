@@ -57,7 +57,6 @@ export default function JobSeekerMakePaymentPage() {
                     </div>
                 </CardContent>
                 <CardFooter className="flex-col gap-4">
-                    <Button className="w-full">I have paid</Button>
                     <p className="text-xs text-muted-foreground text-center">
                         After payment, it may take a few minutes for the status to update. If you face any issues, please contact support.
                     </p>
