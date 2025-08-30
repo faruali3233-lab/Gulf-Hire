@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -52,8 +52,11 @@ const CandidateCard = ({ candidate }: { candidate: { id: number, name: string, j
 );
 
 
-export default function JobCandidatePipelinePage({ params: { jobId } }: { params: { jobId: string } }) {
+export default function JobCandidatePipelinePage() {
     const router = useRouter();
+    const params = useParams();
+    const jobId = params.jobId as string;
+    
     const job = allMockJobs.find(j => j.id === jobId);
     const jobTitle = job ? job.title : "Candidate Pipeline";
 
@@ -103,4 +106,3 @@ export default function JobCandidatePipelinePage({ params: { jobId } }: { params
         </div>
     );
 }
-
