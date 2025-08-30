@@ -11,10 +11,10 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
 const mockCandidates = [
-    { id: 'JS-183649', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', verified: true, medical: 'accepted' },
-    { id: 'JS-283745', name: 'Aisha Begum', role: 'Household Cook', skills: 'Indian & Arabic cuisine', location: 'Delhi, IN', owner: 'SA: Priya Sharma', verified: true, medical: 'none' },
-    { id: 'JS-384912', name: 'Manoj Verma', role: 'Construction Painter', skills: 'Spray painting, finishing', location: 'Kolkata, IN', owner: 'You', verified: false, medical: 'none' },
-    { id: 'JS-495821', name: 'Sunita Patil', role: 'Nanny', skills: '3 years experience, First Aid', location: 'Pune, IN', owner: 'You', verified: true, medical: 'pending' },
+    { id: 'JS-183649', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', verified: true, medical: 'accepted', hired: true },
+    { id: 'JS-283745', name: 'Aisha Begum', role: 'Household Cook', skills: 'Indian & Arabic cuisine', location: 'Delhi, IN', owner: 'SA: Priya Sharma', verified: true, medical: 'none', hired: false },
+    { id: 'JS-384912', name: 'Manoj Verma', role: 'Construction Painter', skills: 'Spray painting, finishing', location: 'Kolkata, IN', owner: 'You', verified: false, medical: 'none', hired: false },
+    { id: 'JS-495821', name: 'Sunita Patil', role: 'Nanny', skills: '3 years experience, First Aid', location: 'Pune, IN', owner: 'You', verified: true, medical: 'pending', hired: false },
 ];
 
 const VerifiedStatus = ({ verified }: { verified: boolean }) => {
@@ -76,7 +76,7 @@ export default function AgentCandidatePoolPage() {
                                         <TableHead>Owner</TableHead>
                                         <TableHead>Verified</TableHead>
                                         <TableHead>Medical</TableHead>
-                                        <TableHead>Actions</TableHead>
+                                        <TableHead>Status</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -91,7 +91,14 @@ export default function AgentCandidatePoolPage() {
                                             <TableCell><VerifiedStatus verified={cand.verified} /></TableCell>
                                             <TableCell><MedicalStatus status={cand.medical} /></TableCell>
                                             <TableCell>
-                                                <Button variant="ghost" size="icon"><MoreHorizontal className="h-4 w-4" /></Button>
+                                                {cand.hired ? (
+                                                    <div className="flex items-center gap-2">
+                                                        <Badge>Hired</Badge>
+                                                        <Button variant="outline" size="sm">View</Button>
+                                                    </div>
+                                                ) : (
+                                                    <span className="text-muted-foreground text-xs">Not Hired Yet</span>
+                                                )}
                                             </TableCell>
                                         </TableRow>
                                     ))}
