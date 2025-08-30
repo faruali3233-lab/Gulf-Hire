@@ -138,7 +138,7 @@ export default function JobSeekerDashboard() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2"><BrainCircuit /> AI-Powered Job Recommendations</CardTitle>
+                <CardTitle className="flex items-center gap-2"><BrainCircuit /> Job Recommendations</CardTitle>
                 <CardDescription>Jobs matched to your profile. <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/job-seeker/my-profile')}>Update preferences</Button> for better results.</CardDescription>
               </CardHeader>
               <CardContent>
