@@ -5,6 +5,8 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HandCoins, CheckCircle, Clock, Lock } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const mockPayments = [
     { id: 1, title: "Interest Fee", amount: "₹200", currency: "INR", status: "Pending", job: "Household Cook", description: "Non-refundable fee to confirm your interest and unlock the medical stage." },
@@ -13,6 +15,8 @@ const mockPayments = [
 ];
 
 export default function JobSeekerPaymentsPage() {
+  const router = useRouter();
+
   return (
     <div className="space-y-6">
       <Card>
@@ -43,7 +47,9 @@ export default function JobSeekerPaymentsPage() {
                 <CardFooter className="flex justify-between">
                   <Button variant="link" className="p-0">What's included?</Button>
                   {payment.status === "Pending" ? (
-                    <Button>Pay Now</Button>
+                    <Button asChild>
+                      <Link href={`/job-seeker/payments/${payment.id}`}>Pay Now</Link>
+                    </Button>
                   ) : payment.status === "Paid" ? (
                     <Button variant="outline">View Receipt</Button>
                   ) : <Button disabled>Pay Now</Button>}
