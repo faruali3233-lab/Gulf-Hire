@@ -26,7 +26,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 const NavItem = ({ href, icon, children, currentPath }: { href: string; icon: React.ReactNode; children: React.ReactNode; currentPath: string; }) => (
     <SidebarMenuItem>
         <Link href={href}>
-            <SidebarMenuButton isActive={currentPath === href} icon={icon}>
+            <SidebarMenuButton isActive={currentPath.startsWith(href)} icon={icon}>
                 {children}
             </SidebarMenuButton>
         </Link>
@@ -35,6 +35,7 @@ const NavItem = ({ href, icon, children, currentPath }: { href: string; icon: Re
 
 const getPageTitle = (pathname: string) => {
     if (pathname.includes('/job-seeker/applications')) return 'My Applications';
+    if (pathname.includes('/job-seeker/my-profile')) return 'My Profile';
     const routeName = pathname.split('/').pop()?.replace(/-/g, ' ') || 'dashboard';
     return routeName.replace(/\b\w/g, l => l.toUpperCase());
 }
@@ -79,7 +80,7 @@ export default function JobSeekerDashboardLayout({ children }: { children: React
             <SidebarContent>
                 <SidebarMenu>
                     <NavItem href="/job-seeker/dashboard" icon={<LayoutDashboard />} currentPath={pathname}>Dashboard</NavItem>
-                    <NavItem href="/job-seeker/profile" icon={<User />} currentPath={pathname}>My Profile</NavItem>
+                    <NavItem href="/job-seeker/my-profile" icon={<User />} currentPath={pathname}>My Profile</NavItem>
                     <NavItem href="/job-seeker/applications" icon={<Briefcase />} currentPath={pathname}>My Applications</NavItem>
                     <NavItem href="/job-seeker/messages" icon={<MessageSquare />} currentPath={pathname}>Messages</NavItem>
                     <NavItem href="/job-seeker/payments" icon={<HandCoins />} currentPath={pathname}>Payments</NavItem>
