@@ -9,6 +9,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { ArrowLeft, MoreVertical } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import { useToast } from "@/hooks/use-toast";
 
 const allMockJobs = [
     { id: 'job-1', title: 'Heavy Duty Driver' },
@@ -18,20 +19,21 @@ const allMockJobs = [
 
 const initialCandidates = {
     applied: [
-        { id: 4, name: "Sunita S.", job: "Delivery Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
-        { id: 5, name: "Kumar P.", job: "AC Technician", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026705d" },
-        { id: 6, name: "Priya K.", job: "Housekeeper", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026706d" },
+        { id: 4, name: "Sunita S.", job: "Delivery Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d", hasAgent: true },
+        { id: 5, name: "Kumar P.", job: "AC Technician", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026705d", hasAgent: false },
+        { id: 6, name: "Priya K.", job: "Housekeeper", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026706d", hasAgent: true },
     ],
     shortlisted: [
-        { id: 1, name: "Ravi K.", job: "Heavy Duty Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026701d" },
-        { id: 2, name: "Aisha B.", job: "Household Cook", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026702d" },
+        { id: 1, name: "Ravi K.", job: "Heavy Duty Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026701d", hasAgent: true },
+        { id: 2, name: "Aisha B.", job: "Household Cook", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026702d", hasAgent: true },
     ],
     selected: [
-        { id: 3, name: "Manoj V.", job: "Construction Painter", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026703d" },
+        { id: 3, name: "Manoj V.", job: "Construction Painter", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026703d", hasAgent: true },
+        { id: 7, name: "Zoya F.", job: "Graphic Designer", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026707d", hasAgent: false },
     ]
 };
 
-type Candidate = { id: number, name: string, job: string, avatar: string };
+type Candidate = { id: number, name: string, job: string, avatar: string, hasAgent: boolean };
 type CandidateStatus = keyof typeof initialCandidates;
 type CandidateState = {
     applied: Candidate[];
@@ -39,12 +41,14 @@ type CandidateState = {
     selected: Candidate[];
 }
 
-const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect }: { 
+const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect, onHire, onAssignAgent }: { 
     candidate: Candidate, 
     status: CandidateStatus, 
     onShortlist: (id: number) => void,
     onRemove: (id: number) => void,
-    onSelect: (id: number) => void 
+    onSelect: (id: number) => void,
+    onHire: (candidate: Candidate) => void,
+    onAssignAgent: (candidate: Candidate) => void,
 }) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="p-3 flex items-center gap-3">
@@ -65,14 +69,18 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect }: {
                 <div className="flex gap-2">
                     <Button variant="outline" size="sm" onClick={() => onRemove(candidate.id)}>Remove</Button>
                     <Button variant="outline" size="sm">View Profile</Button>
-                    <Button variant="default" size="sm" onClick={() => onSelect(candidate.id)}>Selected</Button>
+                    <Button variant="default" size="sm" onClick={() => onSelect(candidate.id)}>Select</Button>
                 </div>
-            ) : (
+            ) : status === 'selected' ? (
                  <div className="flex gap-2">
                     <Button variant="outline" size="sm">View Profile</Button>
-                    <Button variant="default" size="sm">Proceed</Button>
+                    {candidate.hasAgent ? (
+                         <Button variant="default" size="sm" onClick={() => onHire(candidate)}>Hire Candidate</Button>
+                    ) : (
+                        <Button variant="secondary" size="sm" onClick={() => onAssignAgent(candidate)}>Assign Agent</Button>
+                    )}
                 </div>
-            )}
+            ) : null}
         </CardContent>
     </Card>
 );
@@ -82,6 +90,7 @@ export default function JobCandidatePipelinePage() {
     const router = useRouter();
     const params = useParams();
     const jobId = params.jobId as string;
+    const { toast } = useToast();
     
     const job = allMockJobs.find(j => j.id === jobId);
     const jobTitle = job ? job.title : "Candidate Pipeline";
@@ -121,6 +130,21 @@ export default function JobCandidatePipelinePage() {
             }));
         }
     };
+
+    const handleHire = (candidate: Candidate) => {
+        toast({
+            title: "Hiring Process Initiated",
+            description: `The candidate ${candidate.name} and their agent have been notified to proceed.`,
+        });
+    }
+
+    const handleAssignAgent = (candidate: Candidate) => {
+        toast({
+            title: "Agent Assignment Required",
+            description: `${candidate.name} is self-registered. Please assign a referral agent to proceed with hiring.`,
+            variant: "default",
+        });
+    }
 
     const candidatesToShow = mockCandidates[activeTab];
 
@@ -164,6 +188,8 @@ export default function JobCandidatePipelinePage() {
                                 onShortlist={handleShortlist}
                                 onRemove={handleRemoveFromShortlist}
                                 onSelect={handleSelect}
+                                onHire={handleHire}
+                                onAssignAgent={handleAssignAgent}
                             />
                         ))
                     ) : (
