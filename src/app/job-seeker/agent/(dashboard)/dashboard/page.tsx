@@ -27,18 +27,6 @@ const mockRequirements = [
   { id: 3, title: 'Construction Painter', city: 'Doha', country: 'Qatar', salary: 'QAR 2,800', urgency: 'closing_soon', headcount: 25 },
 ];
 
-const activityFeed = [
-    { type: 'payment', details: 'Interest fee paid by Ravi Kumar for "HD Driver"', time: '2m ago' },
-    { type: 'job_posted', details: 'New job for "Plumber" in UAE by Emaar', time: '5m ago' },
-    { type: 'document', details: 'Medical report uploaded by Sunita Devi', time: '1h ago' },
-    { type: 'payment', details: 'Receipt from Sub-Agent SA-007 for medicals', time: '3h ago' },
-];
-
-const pendingReceipts = [
-    { candidate: "Aarav Sharma", purpose: "Medical Exam", amount: "₹5,000" },
-    { candidate: "Fatima Khan", purpose: "Visa Stamping", amount: "₹10,000" },
-]
-
 export default function AgentDashboardPage() {
   const router = useRouter();
   const kycVerified = true; // Mock value
@@ -104,51 +92,6 @@ export default function AgentDashboardPage() {
         </div>
         
         <div className="space-y-6">
-            <Card>
-                <CardHeader><CardTitle>Quick Actions</CardTitle></CardHeader>
-                <CardContent className="grid grid-cols-2 gap-2">
-                    <Button variant="outline"><UserPlus className="mr-2"/>Add Candidate</Button>
-                    <Button variant="outline"><UserRoundPlus className="mr-2"/>Invite Sub-Agent</Button>
-                    <Button variant="outline" className="col-span-2"><Ticket className="mr-2"/>Upload Ticket/Docs</Button>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader><CardTitle>Activity Feed</CardTitle></CardHeader>
-                <CardContent>
-                    <ul className="space-y-4">
-                        {activityFeed.map((item, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                                <div className="p-2 bg-muted rounded-full mt-1">
-                                    <Activity className="h-4 w-4 text-muted-foreground"/>
-                                </div>
-                                <div className="text-sm">
-                                    <p>{item.details}</p>
-                                    <p className="text-xs text-muted-foreground">{item.time}</p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Compliance & Payments</CardTitle>
-                    <CardDescription>Receipts from sub-agents awaiting your verification.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                     {pendingReceipts.map((receipt, i) => (
-                         <div key={i} className="flex justify-between items-center p-2 border-b last:border-0">
-                            <div>
-                                <p className="text-sm font-medium">{receipt.candidate}</p>
-                                <p className="text-xs text-muted-foreground">{receipt.purpose} - <span className="font-semibold text-foreground">{receipt.amount}</span></p>
-                            </div>
-                            <Button size="sm" variant="outline" asChild>
-                                <Link href="/job-seeker/agent/payments">Review</Link>
-                            </Button>
-                         </div>
-                     ))}
-                </CardContent>
-            </Card>
         </div>
       </div>
 
