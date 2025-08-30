@@ -87,7 +87,7 @@ export default function RecruiterDashboard() {
       </Card>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <Card className="lg:col-span-2">
+            <Card className="lg:col-span-3">
               <CardHeader>
                 <CardTitle>{t('recruiter_dashboard_my_jobs_title' as any)}</CardTitle>
                 <CardDescription>{t('recruiter_dashboard_my_jobs_desc' as any)}</CardDescription>
@@ -112,34 +112,6 @@ export default function RecruiterDashboard() {
                 ))}
               </CardContent>
             </Card>
-
-             <div className="space-y-6">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>{t('recruiter_dashboard_action_required_title' as any)}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                       {mockActionItems.map((item, index) => (
-                          <div key={index} className="flex items-start gap-4 p-3 rounded-lg border bg-amber-50 border-amber-200">
-                               <div className="text-amber-600 mt-1">{item.icon}</div>
-                               <div>
-                                  <p className="font-semibold">{language === 'ar' ? item.title_ar : item.title}</p>
-                                  <p className="text-sm text-muted-foreground">{language === 'ar' ? item.description_ar : item.description}</p>
-                                  <Button variant="link" size="sm" className="p-0 h-auto mt-1" asChild><Link href={item.href}>{language === 'ar' ? item.cta_ar : item.cta}</Link></Button>
-                               </div>
-                          </div>
-                       ))}
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle>{t('recruiter_dashboard_inbox_title' as any)}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-center text-muted-foreground py-10">
-                        <p>{t('recruiter_dashboard_inbox_desc' as any)}</p>
-                    </CardContent>
-                </Card>
-             </div>
         </div>
     </div>
   );
