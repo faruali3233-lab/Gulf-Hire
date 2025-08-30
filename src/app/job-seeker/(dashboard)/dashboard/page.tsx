@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/hooks/use-auth';
+import { useAuth, type SeekerProfile } from '@/hooks/use-auth';
 import { getJobRecommendations, type JobRecommendationsOutput } from '@/ai/flows/job-recommendations';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -32,7 +32,7 @@ const mockMessages = [
 ]
 
 export default function JobSeekerDashboard() {
-  const { user, seekerProfile, isProfileComplete } = useAuth();
+  const { user, seekerProfile, isProfileComplete, updateSeekerProfile } = useAuth();
   const router = useRouter();
   const [recommendations, setRecommendations] = useState<JobRecommendationsOutput | null>(null);
   const [loading, setLoading] = useState(true);
@@ -83,6 +83,9 @@ export default function JobSeekerDashboard() {
 
   return (
     <div className="space-y-8">
+        <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold">Welcome, {seekerProfile?.basics.name}!</h2>
+        </div>
        <div className="grid gap-4 md:grid-cols-5">
             <KpiCard title="Interested by Recruiters" value="1" icon={<UserRoundCheck />} href="/job-seeker/applications?filter=Interested" />
             <KpiCard title="Applications Sent" value="3" icon={<Briefcase />} href="/job-seeker/applications" />
@@ -108,7 +111,7 @@ export default function JobSeekerDashboard() {
                             </ul>
                         </div>
                         <Button asChild>
-                            <Link href="/job-seeker/profile/verify">Submit for Review</Link>
+                            <Link href="/job-seeker/my-profile">Submit for Review</Link>
                         </Button>
                     </CardContent>
                 </Card>
@@ -137,7 +140,7 @@ export default function JobSeekerDashboard() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2"><BrainCircuit /> AI-Powered Job Recommendations</CardTitle>
-                <CardDescription>Jobs matched to your profile. <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/job-seeker/profile')}>Update preferences</Button> for better results.</CardDescription>
+                <CardDescription>Jobs matched to your profile. <Button variant="link" className="p-0 h-auto" onClick={() => router.push('/job-seeker/my-profile')}>Update preferences</Button> for better results.</CardDescription>
               </CardHeader>
               <CardContent>
                 {loading ? (
