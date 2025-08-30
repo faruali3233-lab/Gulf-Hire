@@ -31,7 +31,7 @@ export default function AgentMyProfilePage() {
         );
     }
     
-    const agentId = "AG-48291357";
+    const agentId = "AG-482913";
     const subAgentReferralCode = "REF-AG4829-Xy2Z";
 
     return (
@@ -92,3 +92,4 @@ export default function AgentMyProfilePage() {
     )
 }
 
+    

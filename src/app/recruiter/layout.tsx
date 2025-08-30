@@ -39,6 +39,7 @@ const NavItem = ({ href, icon, children, currentPath, exact = false }: { href: s
 
 const getPageTitle = (pathname: string, t: (key: any) => string) => {
     if (pathname === '/recruiter') return t('recruiter_dashboard_title' as any);
+    if (pathname === '/recruiter/my-profile') return "My Profile";
     const routeName = pathname.split('/').pop()?.replace(/-/g, ' ') || 'dashboard';
     if (routeName === 'new') return t('recruiter_jobs_new_title' as any);
     if (pathname.includes('/recruiter/jobs/') && !pathname.endsWith('/jobs')) {
@@ -150,6 +151,7 @@ export default function RecruiterDashboardLayout({ children }: { children: React
             <SidebarContent>
                 <SidebarMenu>
                     <NavItem href="/recruiter" icon={<LayoutDashboard />} currentPath={pathname} exact={true}>{t('recruiter_dashboard_nav_dashboard' as any)}</NavItem>
+                    <NavItem href="/recruiter/my-profile" icon={<UserCircle />} currentPath={pathname}>My Profile</NavItem>
                     <NavItem href="/recruiter/jobs" icon={<Briefcase />} currentPath={pathname}>{t('recruiter_dashboard_nav_jobs' as any)}</NavItem>
                     <NavItem href="/recruiter/applications" icon={<Users />} currentPath={pathname}>{t('recruiter_dashboard_nav_applications' as any)}</NavItem>
                     <NavItem href="/recruiter/messages" icon={<MessageSquare />} currentPath={pathname}>{t('recruiter_dashboard_nav_messages' as any)}</NavItem>
@@ -193,3 +195,5 @@ export default function RecruiterDashboardLayout({ children }: { children: React
     </SidebarProvider>
   );
 }
+
+    

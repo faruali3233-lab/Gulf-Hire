@@ -18,15 +18,16 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { format, parse } from "date-fns";
 import { useEffect, useState } from "react";
-import { Clock, CheckCircle, AlertCircle, UploadCloud } from "lucide-react";
+import { Clock, CheckCircle, AlertCircle, UploadCloud, User, Briefcase, BadgeInfo } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from 'next/link';
+import { Badge } from "@/components/ui/badge";
 
 // Schema for the full profile form
 const profileSchema = z.object({
@@ -233,19 +234,53 @@ function ApprovedProfile({ profile }: { profile: SeekerProfile }) {
      const InfoRow = ({ label, value }: { label: string, value: React.ReactNode }) => (
         <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">{label}</span><span className="font-medium text-right">{value}</span></div>
      );
+     
+     const seekerId = "JS-183649";
 
     return (
+      <div className="space-y-6">
         <Card className="w-full max-w-4xl mx-auto">
             <CardHeader>
-                <CardTitle>My Profile</CardTitle>
-                <CardDescription>This is your profile as seen by recruiters. Keep it updated!</CardDescription>
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                        <Avatar className="h-20 w-20">
+                            <AvatarImage src="https://placehold.co/100x100.png" />
+                            <AvatarFallback>{profile.basics.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <CardTitle className="text-2xl">{profile.basics.name}</CardTitle>
+                            <CardDescription>{profile.basics.desiredJobTitle}</CardDescription>
+                        </div>
+                    </div>
+                     <Button>Edit Profile</Button>
+                </div>
             </CardHeader>
             <CardContent>
-                 <InfoRow label="Name" value={profile.basics.name} />
-                 <InfoRow label="Desired Job" value={profile.basics.desiredJobTitle} />
-                 <InfoRow label="KYC Status" value={<Badge variant="default" className="bg-green-100 text-green-800">{profile.kycStatus}</Badge>} />
+                 <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                    <div>
+                         <h3 className="font-semibold mb-2 flex items-center gap-2"><User className="h-4 w-4" /> Basic Info</h3>
+                         <InfoRow label="Name" value={profile.basics.name} />
+                         <InfoRow label="Experience" value={`${profile.basics.experienceYears} years`} />
+                         <InfoRow label="Preferences" value={profile.basics.locationPreferences} />
+                    </div>
+                     <div>
+                         <h3 className="font-semibold mb-2 flex items-center gap-2"><Briefcase className="h-4 w-4" /> Professional</h3>
+                         <InfoRow label="Skills" value={profile.skills.join(', ')} />
+                         <InfoRow label="Education" value={profile.education.join(', ')} />
+                    </div>
+                 </div>
             </CardContent>
         </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><BadgeInfo /> Unique Identifiers</CardTitle>
+            </CardHeader>
+            <CardContent>
+                 <InfoRow label="Job Seeker ID" value={<Badge variant="outline">{seekerId}</Badge>} />
+            </CardContent>
+        </Card>
+      </div>
     )
 }
 
