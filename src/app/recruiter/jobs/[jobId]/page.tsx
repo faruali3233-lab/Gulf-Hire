@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState } from 'react';
@@ -57,23 +58,23 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect, onH
                 <AvatarFallback>{candidate.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
-                <Link href="#" className="font-semibold text-sm hover:underline">{candidate.name}</Link>
+                <p className="font-semibold text-sm">{candidate.name}</p>
                 <p className="text-xs text-muted-foreground">{candidate.job}</p>
             </div>
             {status === 'applied' ? (
                 <div className="flex gap-2">
-                    <Button variant="outline" size="sm">View Profile</Button>
+                    <Button asChild variant="outline" size="sm"><Link href={`/recruiter/candidate/${candidate.id}`}>View Profile</Link></Button>
                     <Button variant="default" size="sm" onClick={() => onShortlist(candidate.id)}>Shortlist</Button>
                 </div>
             ) : status === 'shortlisted' ? (
                 <div className="flex gap-2">
                     <Button variant="outline" size="sm" onClick={() => onRemove(candidate.id)}>Remove</Button>
-                    <Button variant="outline" size="sm">View Profile</Button>
+                    <Button asChild variant="outline" size="sm"><Link href={`/recruiter/candidate/${candidate.id}`}>View Profile</Link></Button>
                     <Button variant="default" size="sm" onClick={() => onSelect(candidate.id)}>Select</Button>
                 </div>
             ) : status === 'selected' ? (
                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm">View Profile</Button>
+                    <Button asChild variant="outline" size="sm"><Link href={`/recruiter/candidate/${candidate.id}`}>View Profile</Link></Button>
                     {candidate.hasAgent ? (
                         candidate.status === 'in_process' ? (
                             <Button variant="secondary" size="sm" disabled>In Process</Button>
