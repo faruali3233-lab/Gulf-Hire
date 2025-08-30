@@ -34,8 +34,6 @@ const profileSchema = z.object({
   yearsInGulf: z.coerce.number().min(0).max(30).optional(),
   countriesWorked: z.array(z.string()).optional(),
   profilePhoto: z.any().refine(files => files?.length > 0, "Profile photo is required."),
-  passport: z.any().refine(files => files?.length > 0, "Passport is required."),
-  workVideo: z.any().optional(),
   referralLink: z.string().optional(),
 }).refine(data => {
   if (data.gulfExperience === "experienced") {
@@ -112,8 +110,6 @@ export function JobSeekerProfileForm() {
       yearsInGulf: 0,
       countriesWorked: [],
       profilePhoto: undefined,
-      passport: undefined,
-      workVideo: undefined,
       referralLink: "",
     },
   });
@@ -168,13 +164,12 @@ export function JobSeekerProfileForm() {
     const calculateProgress = () => {
         const values = form.watch();
         let progress = 0;
-        if (values.yourFullName) progress += 10;
-        if (values.profession) progress += 15;
-        if (values.religion) progress += 10;
-        if (values.age) progress += 10;
-        if (values.gulfExperience) progress += 15; 
+        if (values.yourFullName) progress += 20;
+        if (values.profession) progress += 20;
+        if (values.religion) progress += 20;
+        if (values.age) progress += 20;
+        if (values.gulfExperience) progress += 20; 
         if (values.profilePhoto) progress += 20;
-        if (values.passport) progress += 20;
         
         return Math.min(100, progress);
     };
@@ -357,33 +352,6 @@ export function JobSeekerProfileForm() {
                </div>
             </div>
 
-            {/* Documents */}
-            <div className="space-y-8">
-              <h3 className="text-lg font-medium border-b pb-2">Documents</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
-                  <FormField control={form.control} name="passport" render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>{t('jobSeeker_profile_passport_label')} <span className="text-primary">*</span></FormLabel>
-                          <FormControl>
-                              <Input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={(e) => field.onChange(e.target.files)} />
-                          </FormControl>
-                          <CardDescription className="text-xs">{t('jobSeeker_profile_passport_helper')}</CardDescription>
-                          <FormMessage />
-                      </FormItem>
-                  )} />
-                  <FormField control={form.control} name="workVideo" render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>{t('jobSeeker_profile_work_video_label')}</FormLabel>
-                          <FormControl>
-                              <Input type="file" accept=".mp4,.mov,.webm" onChange={(e) => field.onChange(e.target.files)} />
-                          </FormControl>
-                          <CardDescription className="text-xs">{t('jobSeeker_profile_work_video_helper')}</CardDescription>
-                          <FormMessage />
-                      </FormItem>
-                  )} />
-              </div>
-            </div>
-
             <div className="md:col-span-2 text-xs text-muted-foreground">
                 {t('jobSeeker_profile_privacy_note_part1')}{' '}
                 <Link href="#" target="_blank" className="underline">{t('terms')}</Link> & <Link href="#" target="_blank" className="underline">{t('privacy')}</Link>.
@@ -398,3 +366,5 @@ export function JobSeekerProfileForm() {
     </Card>
   );
 }
+
+    
