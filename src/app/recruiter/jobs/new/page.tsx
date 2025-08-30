@@ -115,14 +115,26 @@ export default function PostNewJobPage({ params }: { params?: { jobId?: string }
                 <CardDescription>Select the type of job you are posting.</CardDescription>
             </CardHeader>
             <CardContent>
-                <ToggleGroup type="single" value={jobType} onValueChange={handleJobTypeChange} disabled={isEditMode} className="w-full grid grid-cols-2">
-                    <ToggleGroupItem value="company" className="h-20 flex flex-col gap-2">
-                        <Building className="h-6 w-6" />
-                        <span>Company Job</span>
+                 <ToggleGroup 
+                    type="single" 
+                    value={jobType} 
+                    onValueChange={handleJobTypeChange} 
+                    disabled={isEditMode} 
+                    className="w-full grid grid-cols-2 bg-muted p-1 rounded-md"
+                >
+                    <ToggleGroupItem 
+                        value="company" 
+                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+                    >
+                        <Building className="mr-2" />
+                        Company Job
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="personal" className="h-20 flex flex-col gap-2">
-                        <User className="h-6 w-6" />
-                        <span>Personal Job</span>
+                    <ToggleGroupItem 
+                        value="personal" 
+                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+                    >
+                         <User className="mr-2" />
+                        Personal Job
                     </ToggleGroupItem>
                 </ToggleGroup>
             </CardContent>
@@ -301,5 +313,3 @@ export default function PostNewJobPage({ params }: { params?: { jobId?: string }
     </Form>
   );
 }
-
-    
