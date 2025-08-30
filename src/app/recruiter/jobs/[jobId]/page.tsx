@@ -33,7 +33,7 @@ const initialCandidates = {
     ]
 };
 
-type Candidate = { id: number, name: string, job: string, avatar: string, hasAgent: boolean };
+type Candidate = { id: number, name: string, job: string, avatar: string, hasAgent: boolean, status?: 'in_process' };
 type CandidateStatus = keyof typeof initialCandidates;
 type CandidateState = {
     applied: Candidate[];
@@ -75,7 +75,11 @@ const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect, onH
                  <div className="flex gap-2">
                     <Button variant="outline" size="sm">View Profile</Button>
                     {candidate.hasAgent ? (
-                         <Button variant="default" size="sm" onClick={() => onHire(candidate)}>Hire Candidate</Button>
+                        candidate.status === 'in_process' ? (
+                            <Button variant="secondary" size="sm" disabled>In Process</Button>
+                        ) : (
+                            <Button variant="default" size="sm" onClick={() => onHire(candidate)}>Hire Candidate</Button>
+                        )
                     ) : (
                         <Button variant="secondary" size="sm" onClick={() => onAssignAgent(candidate)}>Assign Agent</Button>
                     )}
@@ -132,6 +136,13 @@ export default function JobCandidatePipelinePage() {
     };
 
     const handleHire = (candidate: Candidate) => {
+        setMockCandidates(prevState => {
+            const newSelected = prevState.selected.map(c => 
+                c.id === candidate.id ? { ...c, status: 'in_process' as const } : c
+            );
+            return { ...prevState, selected: newSelected };
+        });
+
         toast({
             title: "Hiring Process Initiated",
             description: `The candidate ${candidate.name} and their agent have been notified to proceed.`,
