@@ -45,7 +45,10 @@ const CandidateCard = ({ candidate, status }: { candidate: { id: number, name: s
                 <p className="text-xs text-muted-foreground">{candidate.job}</p>
             </div>
             {status === 'applied' ? (
-                <Button variant="outline" size="sm">View Full Profile / Shortlist</Button>
+                <div className="flex gap-2">
+                    <Button variant="outline" size="sm">View Full Profile</Button>
+                    <Button variant="default" size="sm">Shortlist</Button>
+                </div>
             ) : (
                 <Button variant="ghost" size="icon" className="shrink-0">
                     <MoreVertical className="h-4 w-4" />
