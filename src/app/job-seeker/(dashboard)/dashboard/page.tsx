@@ -94,7 +94,7 @@ export default function JobSeekerDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-3 space-y-8">
             {!kycComplete && (
                 <Card className="bg-amber-50 border-amber-200">
                     <CardHeader>
@@ -160,43 +160,6 @@ export default function JobSeekerDashboard() {
                 )}
               </CardContent>
             </Card>
-        </div>
-
-        <div className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">My Applications <Button variant="link" size="sm" className="p-0" onClick={() => router.push('/job-seeker/applications')}>View all</Button></CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-                {mockApplications.map(app => (
-                    <div key={app.id} className="flex items-center gap-3 p-2 border rounded-md">
-                        <div className="flex-1">
-                            <p className="font-medium text-sm">{app.jobTitle}</p>
-                            <p className="text-xs text-muted-foreground">{app.company}</p>
-                        </div>
-                        <Badge variant="secondary">{app.stage}</Badge>
-                    </div>
-                ))}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">Messages <Button variant="link" size="sm" className="p-0" onClick={() => router.push('/job-seeker/messages')}>View all</Button></CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {mockMessages.map((msg, i) => (
-                 <div key={i} className="flex items-start gap-3 p-2 border-b last:border-0">
-                    <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                             <p className="font-medium text-sm">{msg.from}</p>
-                             {msg.unread && <Badge variant="destructive" className="h-2 w-2 p-0 rounded-full" />}
-                        </div>
-                        <p className="text-xs text-muted-foreground truncate">{msg.message}</p>
-                    </div>
-                 </div>
-              ))}
-            </CardContent>
-          </Card>
         </div>
       </div>
     </div>
