@@ -74,7 +74,7 @@ export default function JobSeekerMyProfilePage() {
             aadhaarFront: undefined,
             aadhaarBack: undefined,
             aadhaarNumber: "",
-            bio: "",
+            bio: seekerProfile?.preferences || "",
             dob: "",
             resume: undefined,
             workVideo: undefined,
@@ -100,6 +100,7 @@ export default function JobSeekerMyProfilePage() {
           resumeUrl: "documents_provided", // Mark as provided
           kycStatus: 'pending',
           kycSubmissionDate: new Date().toISOString(),
+          preferences: values.bio || seekerProfile.preferences,
         };
         
         updateSeekerProfile(updatedProfile);
