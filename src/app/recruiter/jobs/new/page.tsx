@@ -101,18 +101,11 @@ export default function PostNewJobPage({ params }: { params?: { jobId?: string }
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        
-        <div className="flex justify-between items-center">
-             <div>
-                <h1 className="text-2xl font-bold">{pageTitle}</h1>
-                <p className="text-muted-foreground">{pageDescription}</p>
-            </div>
-        </div>
 
         <Card>
             <CardHeader>
-                <CardTitle>Job Type</CardTitle>
-                <CardDescription>Select the type of job you are posting.</CardDescription>
+                <CardTitle>{pageTitle}</CardTitle>
+                <CardDescription>{pageDescription}</CardDescription>
             </CardHeader>
             <CardContent>
                  <ToggleGroup 
