@@ -39,7 +39,13 @@ type CandidateState = {
     selected: Candidate[];
 }
 
-const CandidateCard = ({ candidate, status, onShortlist }: { candidate: Candidate, status: CandidateStatus, onShortlist: (id: number) => void }) => (
+const CandidateCard = ({ candidate, status, onShortlist, onRemove, onSelect }: { 
+    candidate: Candidate, 
+    status: CandidateStatus, 
+    onShortlist: (id: number) => void,
+    onRemove: (id: number) => void,
+    onSelect: (id: number) => void 
+}) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="p-3 flex items-center gap-3">
             <Avatar>
@@ -55,8 +61,14 @@ const CandidateCard = ({ candidate, status, onShortlist }: { candidate: Candidat
                     <Button variant="outline" size="sm">View Full Profile</Button>
                     <Button variant="default" size="sm" onClick={() => onShortlist(candidate.id)}>Shortlist</Button>
                 </div>
+            ) : status === 'shortlisted' ? (
+                <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={() => onRemove(candidate.id)}>Remove</Button>
+                    <Button variant="outline" size="sm">View Profile</Button>
+                    <Button variant="default" size="sm" onClick={() => onSelect(candidate.id)}>Selected</Button>
+                </div>
             ) : (
-                <Button variant="ghost" size="icon" className="shrink-0">
+                 <Button variant="ghost" size="icon" className="shrink-0">
                     <MoreVertical className="h-4 w-4" />
                 </Button>
             )}
@@ -83,6 +95,28 @@ export default function JobCandidatePipelinePage() {
                 ...prevState,
                 applied: prevState.applied.filter(c => c.id !== candidateId),
                 shortlisted: [candidateToMove, ...prevState.shortlisted],
+            }));
+        }
+    };
+    
+    const handleRemoveFromShortlist = (candidateId: number) => {
+        const candidateToMove = mockCandidates.shortlisted.find(c => c.id === candidateId);
+        if (candidateToMove) {
+            setMockCandidates(prevState => ({
+                ...prevState,
+                shortlisted: prevState.shortlisted.filter(c => c.id !== candidateId),
+                applied: [candidateToMove, ...prevState.applied],
+            }));
+        }
+    };
+
+    const handleSelect = (candidateId: number) => {
+        const candidateToMove = mockCandidates.shortlisted.find(c => c.id === candidateId);
+        if (candidateToMove) {
+            setMockCandidates(prevState => ({
+                ...prevState,
+                shortlisted: prevState.shortlisted.filter(c => c.id !== candidateId),
+                selected: [candidateToMove, ...prevState.selected],
             }));
         }
     };
@@ -121,7 +155,16 @@ export default function JobCandidatePipelinePage() {
 
                  <div className="space-y-4">
                     {candidatesToShow.length > 0 ? (
-                        candidatesToShow.map(candidate => <CandidateCard key={candidate.id} candidate={candidate} status={activeTab} onShortlist={handleShortlist} />)
+                        candidatesToShow.map(candidate => (
+                            <CandidateCard 
+                                key={candidate.id} 
+                                candidate={candidate} 
+                                status={activeTab} 
+                                onShortlist={handleShortlist}
+                                onRemove={handleRemoveFromShortlist}
+                                onSelect={handleSelect}
+                            />
+                        ))
                     ) : (
                         <div className="text-center py-20 text-muted-foreground">
                             <p>No candidates in this stage.</p>
