@@ -20,12 +20,12 @@ const allMockJobs = [
 
 const initialCandidates = {
     applied: [
+        { id: 1, name: "Ravi Kumar", job: "Heavy Duty Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026701d", hasAgent: true },
         { id: 4, name: "Sunita S.", job: "Delivery Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d", hasAgent: true },
         { id: 5, name: "Kumar P.", job: "AC Technician", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026705d", hasAgent: false },
         { id: 6, name: "Priya K.", job: "Housekeeper", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026706d", hasAgent: true },
     ],
     shortlisted: [
-        { id: 1, name: "Ravi K.", job: "Heavy Duty Driver", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026701d", hasAgent: true },
         { id: 2, name: "Aisha B.", job: "Household Cook", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026702d", hasAgent: true },
     ],
     selected: [
