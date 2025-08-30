@@ -11,15 +11,15 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
 const mockCandidates = [
-    { id: 'CAND-001', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', docs: 'ok', medical: 'accepted', profilePct: 100, tags: ['Ready'] },
-    { id: 'CAND-002', name: 'Aisha Begum', role: 'Household Cook', skills: 'Indian & Arabic cuisine', location: 'Delhi, IN', owner: 'SA: Priya Sharma', docs: 'ok', medical: 'none', profilePct: 90, tags: ['Blocked'] },
-    { id: 'CAND-003', name: 'Manoj Verma', role: 'Construction Painter', skills: 'Spray painting, finishing', location: 'Kolkata, IN', owner: 'You', docs: 'missing', medical: 'none', profilePct: 65, tags: ['Blocked'] },
-    { id: 'CAND-004', name: 'Sunita Patil', role: 'Nanny', skills: '3 years experience, First Aid', location: 'Pune, IN', owner: 'You', docs: 'ok', medical: 'pending', profilePct: 95, tags: ['Ready'] },
+    { id: 'CAND-001', name: 'Ravi Kumar', role: 'Heavy Duty Driver', skills: '5+ years experience, GCC License', location: 'Mumbai, IN', owner: 'You', verified: true, medical: 'accepted' },
+    { id: 'CAND-002', name: 'Aisha Begum', role: 'Household Cook', skills: 'Indian & Arabic cuisine', location: 'Delhi, IN', owner: 'SA: Priya Sharma', verified: true, medical: 'none' },
+    { id: 'CAND-003', name: 'Manoj Verma', role: 'Construction Painter', skills: 'Spray painting, finishing', location: 'Kolkata, IN', owner: 'You', verified: false, medical: 'none' },
+    { id: 'CAND-004', name: 'Sunita Patil', role: 'Nanny', skills: '3 years experience, First Aid', location: 'Pune, IN', owner: 'You', verified: true, medical: 'pending' },
 ];
 
-const DocsStatus = ({ status }: { status: string }) => {
-    if (status === 'ok') return <Badge variant="outline" className="text-green-600 border-green-300 gap-1"><FileCheck className="h-3 w-3" /> OK</Badge>;
-    return <Badge variant="destructive" className="gap-1"><FileWarning className="h-3 w-3" /> Missing</Badge>;
+const VerifiedStatus = ({ verified }: { verified: boolean }) => {
+    if (verified) return <Badge variant="outline" className="text-green-600 border-green-300 gap-1"><ShieldCheck className="h-3 w-3" /> Verified</Badge>;
+    return <Badge variant="destructive" className="gap-1"><ShieldAlert className="h-3 w-3" /> Not Verified</Badge>;
 }
 
 const MedicalStatus = ({ status }: { status: string }) => {
@@ -71,12 +71,11 @@ export default function AgentCandidatePoolPage() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>Name</TableHead>
+                                        <TableHead>Candidate</TableHead>
                                         <TableHead>Location</TableHead>
                                         <TableHead>Owner</TableHead>
-                                        <TableHead>Docs</TableHead>
+                                        <TableHead>Verified</TableHead>
                                         <TableHead>Medical</TableHead>
-                                        <TableHead>Profile %</TableHead>
                                         <TableHead>Actions</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -85,18 +84,12 @@ export default function AgentCandidatePoolPage() {
                                         <TableRow key={cand.id}>
                                             <TableCell>
                                                 <div className="font-medium">{cand.name}</div>
-                                                <div className="text-xs text-muted-foreground">{cand.role}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{cand.id}</div>
                                             </TableCell>
                                             <TableCell>{cand.location}</TableCell>
                                             <TableCell>{cand.owner}</TableCell>
-                                            <TableCell><DocsStatus status={cand.docs} /></TableCell>
+                                            <TableCell><VerifiedStatus verified={cand.verified} /></TableCell>
                                             <TableCell><MedicalStatus status={cand.medical} /></TableCell>
-                                            <TableCell>
-                                                <div className="flex items-center gap-2">
-                                                    <Progress value={cand.profilePct} className="h-2 w-20" />
-                                                    <span className="text-xs font-mono">{cand.profilePct}%</span>
-                                                </div>
-                                            </TableCell>
                                             <TableCell>
                                                 <Button variant="ghost" size="icon"><MoreHorizontal className="h-4 w-4" /></Button>
                                             </TableCell>
@@ -116,12 +109,8 @@ export default function AgentCandidatePoolPage() {
                                     <CardContent className="space-y-4">
                                         <div className="text-sm text-muted-foreground">Owner: {cand.owner}</div>
                                         <div className="flex justify-between">
-                                            <DocsStatus status={cand.docs} />
+                                            <VerifiedStatus verified={cand.verified} />
                                             <MedicalStatus status={cand.medical} />
-                                        </div>
-                                         <div className="flex items-center gap-2">
-                                            <Progress value={cand.profilePct} className="h-2 flex-1" />
-                                            <span className="text-xs font-mono">{cand.profilePct}%</span>
                                         </div>
                                     </CardContent>
                                 </Card>
