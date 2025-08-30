@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -95,8 +95,9 @@ export default function PostNewJobPage({ params }: { params?: { jobId?: string }
     router.push('/recruiter/jobs');
   };
 
-  const pageTitle = isEditMode ? "Edit Job" : "Post a New Job";
-  const pageDescription = isEditMode ? "Update the details for your job opening." : "Choose the job type and provide the details for your job opening.";
+  const pageTitle = isEditMode ? "Edit Job" : "Create a Job Posting";
+  const pageDescription = isEditMode ? "Update the details for your job opening." : "Select the job type and provide details for your listing.";
+
 
   return (
     <Form {...form}>
@@ -112,19 +113,19 @@ export default function PostNewJobPage({ params }: { params?: { jobId?: string }
                     type="single" 
                     value={jobType} 
                     onValueChange={handleJobTypeChange} 
-                    disabled={isEditMode} 
-                    className="w-full grid grid-cols-2 bg-muted p-1 rounded-md"
+                    disabled={isEditMode}
+                    className="w-full grid grid-cols-2"
                 >
                     <ToggleGroupItem 
                         value="company" 
-                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground rounded-r-none"
                     >
                         <Building className="mr-2" />
                         Company Job
                     </ToggleGroupItem>
                     <ToggleGroupItem 
                         value="personal" 
-                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+                        className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground rounded-l-none"
                     >
                          <User className="mr-2" />
                         Personal Job
@@ -296,12 +297,11 @@ export default function PostNewJobPage({ params }: { params?: { jobId?: string }
                     </FormItem>
                 )} />
             </CardContent>
+            <CardFooter className="flex justify-end gap-2">
+                <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
+                <Button type="submit">{isEditMode ? 'Save Changes' : 'Post Job'}</Button>
+            </CardFooter>
          </Card>
-        
-        <div className="flex justify-end gap-4">
-            <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-            <Button type="submit">{isEditMode ? 'Save Changes' : 'Post Job'}</Button>
-        </div>
       </form>
     </Form>
   );
