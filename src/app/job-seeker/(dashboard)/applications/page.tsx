@@ -3,59 +3,51 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { FileText } from "lucide-react";
-
-const stages = ["Applied", "Interested", "Medical", "Wakala", "Phase-1", "Ticket", "Final", "Ready to Fly", "Hired"];
+import { FileText, ThumbsUp } from "lucide-react";
 
 const mockApplications = [
-    { id: 1, jobTitle: "Heavy Duty Driver", company: "Al-Futtaim Logistics", location: "Dubai, UAE", stage: "Wakala" },
-    { id: 2, jobTitle: "Construction Painter", company: "Emaar Properties", location: "Abu Dhabi, UAE", stage: "Medical" },
-    { id: 3, jobTitle: "Household Cook", company: "Private Villa", location: "Riyadh, KSA", stage: "Interested" },
-    { id: 4, jobTitle: "Delivery Driver", company: "Aramark", location: "Doha, Qatar", stage: "Applied" },
-    { id: 5, jobTitle: "AC Technician", company: "Carrier", location: "Dubai, UAE", stage: "Applied" },
+    { id: 1, jobTitle: "Heavy Duty Driver", company: "Al-Futtaim Logistics", location: "Dubai, UAE", status: "Recruiter Interested" },
+    { id: 2, jobTitle: "Construction Painter", company: "Emaar Properties", location: "Abu Dhabi, UAE", status: "Applied" },
+    { id: 3, jobTitle: "Household Cook", company: "Private Villa", location: "Riyadh, KSA", status: "Applied" },
+    { id: 4, jobTitle: "Delivery Driver", company: "Aramark", location: "Doha, Qatar", status: "Applied" },
 ];
 
 export default function JobSeekerApplicationsPage() {
   return (
-    <div className="flex flex-col h-full">
-      <div className="p-6">
-        <CardHeader className="p-0 mb-4">
-            <CardTitle className="flex items-center gap-2 text-3xl">
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-2xl">
                 <FileText /> My Applications
             </CardTitle>
             <CardDescription>
-                Track the status of all the jobs you've applied for, from start to finish.
+                Track the jobs you've applied for and see which recruiters are interested in your profile.
             </CardDescription>
         </CardHeader>
-      </div>
-
-      <div className="flex-1 overflow-x-auto">
-        <div className="inline-grid grid-flow-col auto-cols-max gap-4 p-6 pt-0">
-          {stages.map(stage => (
-            <div key={stage} className="w-72 bg-muted/50 rounded-lg">
-              <h3 className="font-semibold p-3 border-b">{stage} ({mockApplications.filter(a => a.stage === stage).length})</h3>
-              <div className="p-3 space-y-3 overflow-y-auto">
-                {mockApplications
-                  .filter(app => app.stage === stage)
-                  .map(app => (
-                    <Card key={app.id} className="hover:shadow-md transition-shadow">
-                      <CardContent className="p-3">
-                        <p className="font-semibold text-sm">{app.jobTitle}</p>
-                        <p className="text-xs text-muted-foreground">{app.company} - {app.location}</p>
-                        <Badge variant="secondary" className="mt-2">{app.stage}</Badge>
-                      </CardContent>
-                    </Card>
-                ))}
-                 {mockApplications.filter(a => a.stage === stage).length === 0 && (
-                    <div className="text-center py-10 text-xs text-muted-foreground">
-                        <p>No applications in this stage.</p>
-                    </div>
+        <CardContent className="space-y-4">
+            {mockApplications.map((app) => (
+              <Card key={app.id} className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-semibold">{app.jobTitle}</h3>
+                  <p className="text-sm text-muted-foreground">{app.company} - {app.location}</p>
+                </div>
+                {app.status === 'Recruiter Interested' ? (
+                   <Badge variant="default" className="bg-green-100 text-green-800 border-green-200 gap-2">
+                       <ThumbsUp className="h-4 w-4" />
+                       Recruiter is Interested
+                   </Badge>
+                ) : (
+                    <Badge variant="secondary">{app.status}</Badge>
                 )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+              </Card>
+            ))}
+             {mockApplications.length === 0 && (
+                <div className="text-center py-12 text-muted-foreground">
+                    <p>You haven't applied for any jobs yet.</p>
+                </div>
+            )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
