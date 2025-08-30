@@ -12,6 +12,7 @@ import { JobCard } from '@/components/job-card';
 import { FileText, Star, BrainCircuit, AlertTriangle, Briefcase, BarChart3, UserCheck, Mail, HandCoins, UserRoundCheck, ListTodo, MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { useToast } from "@/hooks/use-toast";
 
 const mockApplications = [
     { id: 1, jobTitle: "Heavy Duty Driver", company: "Al-Futtaim Logistics", stage: "Wakala" },
@@ -34,6 +35,7 @@ const mockMessages = [
 export default function JobSeekerDashboard() {
   const { user, seekerProfile, isProfileComplete, updateSeekerProfile } = useAuth();
   const router = useRouter();
+  const { toast } = useToast();
   const [recommendations, setRecommendations] = useState<JobRecommendationsOutput | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -51,11 +53,11 @@ export default function JobSeekerDashboard() {
         // @ts-ignore
         updateSeekerProfile(mockProfile);
     }
-  }, [user]);
+  }, [user, seekerProfile, updateSeekerProfile]);
 
   useEffect(() => {
     setLoading(true);
-    if (isProfileComplete && seekerProfile) {
+    if (seekerProfile) {
       getJobRecommendations({ profile: seekerProfile })
         .then(setRecommendations)
         .catch(console.error)
@@ -63,7 +65,7 @@ export default function JobSeekerDashboard() {
     } else {
       setLoading(false);
     }
-  }, [isProfileComplete, seekerProfile, user, router]);
+  }, [seekerProfile]);
 
   const KpiCard = ({ title, value, icon, href }: { title: string, value: string, icon: React.ReactNode, href: string }) => (
       <Card className="hover:shadow-lg transition-shadow cursor-pointer p-3" onClick={() => router.push(href)}>
@@ -150,7 +152,7 @@ export default function JobSeekerDashboard() {
                 ) : recommendations && recommendations.recommendations.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {recommendations.recommendations.slice(0, 2).map((job, index) => (
-                      <JobCard key={index} job={job} />
+                      <JobCard key={index} job={job} kycComplete={kycComplete} />
                     ))}
                   </div>
                 ) : (
@@ -159,6 +161,11 @@ export default function JobSeekerDashboard() {
                   </div>
                 )}
               </CardContent>
+               <CardFooter>
+                 <Button variant="outline" className="w-full" asChild>
+                    <Link href="/job-seeker/find-jobs">View All Jobs <ArrowRight className="ml-2" /></Link>
+                 </Button>
+               </CardFooter>
             </Card>
         </div>
       </div>

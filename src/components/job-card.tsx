@@ -1,13 +1,16 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Building, MapPin, Briefcase, Star, Clock, Heart, Share2, Flag } from "lucide-react";
+import { Building, MapPin, Briefcase, Star, Clock, Heart, Share2, Flag, ShieldAlert } from "lucide-react";
 import type { JobRecommendationsOutput } from "@/ai/flows/job-recommendations";
 import { Progress } from "./ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from 'date-fns';
+import Link from 'next/link';
+import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
 
 
 type Job = JobRecommendationsOutput["recommendations"][0];
@@ -26,11 +29,30 @@ const getMatchLabel = (score: number) => {
     return "Fair Match";
 }
 
-export function JobCard({ job }: { job: Job }) {
+export function JobCard({ job, kycComplete }: { job: Job, kycComplete: boolean }) {
+  const router = useRouter();
+  const { toast } = useToast();
   const postedAt = new Date(job.postedAt);
   const timeAgo = formatDistanceToNow(postedAt, { addSuffix: true });
   
   const isNew = (Date.now() - postedAt.getTime()) < 48 * 60 * 60 * 1000; // 48 hours
+
+  const handleApplyClick = () => {
+    if (!kycComplete) {
+      toast({
+        variant: "destructive",
+        title: "Verification Required",
+        description: "Please complete your profile verification to apply for jobs.",
+        action: <Button onClick={() => router.push('/job-seeker/my-profile')}>Complete Profile</Button>,
+      });
+    } else {
+      // In a real app, this would trigger an application flow
+      toast({
+        title: "Applied Successfully!",
+        description: `Your application for ${job.title} has been sent.`,
+      });
+    }
+  };
 
   return (
     <Card className="flex flex-col rounded-xl hover:shadow-lg hover:ring-1 hover:ring-primary/50 transition-all duration-300">
@@ -43,12 +65,7 @@ export function JobCard({ job }: { job: Job }) {
                     </Avatar>
                     <div>
                         <CardTitle className="text-base font-bold line-clamp-2 leading-tight">
-                            <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild><a href={job.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{job.title}</a></TooltipTrigger>
-                                    <TooltipContent><p>{job.title}</p></TooltipContent>
-                                </Tooltip>
-                            </TooltipProvider>
+                             <a href={job.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{job.title}</a>
                         </CardTitle>
                         <CardDescription className="text-sm pt-1">{job.companyMasked}</CardDescription>
                     </div>
@@ -96,9 +113,9 @@ export function JobCard({ job }: { job: Job }) {
             </div>
 
             <div className="w-full flex items-center gap-2">
-                 <Button asChild className="w-full">
-                    <a href={job.url} target="_blank" rel="noopener noreferrer">{job.applied ? 'View Application' : 'View & Apply'}</a>
-                </Button>
+                 <Button onClick={handleApplyClick} className="w-full">
+                    {job.applied ? 'View Application' : 'View & Apply'}
+                 </Button>
                 <TooltipProvider>
                     <Tooltip><TooltipTrigger asChild>
                         <Button variant="outline" size="icon" className="shrink-0" aria-label="Save job">
