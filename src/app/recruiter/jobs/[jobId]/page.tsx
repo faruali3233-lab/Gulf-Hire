@@ -79,7 +79,7 @@ export default function JobCandidatePipelinePage() {
                     </Button>
                     <div>
                         <h1 className="text-xl font-bold">{jobTitle}</h1>
-                        <p className="text-sm text-muted-foreground">Candidate Pipeline</p>
+                        <p className="text-sm text-muted-foreground">Applicant Status</p>
                     </div>
                 </div>
             </header>
