@@ -67,11 +67,11 @@ export default function JobSeekerDashboard() {
 
   const KpiCard = ({ title, value, icon, href }: { title: string, value: string, icon: React.ReactNode, href: string }) => (
       <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => router.push(href)}>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 pt-4 px-4">
             <CardTitle className="text-sm font-medium">{title}</CardTitle>
             <div className="text-muted-foreground">{icon}</div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pb-4 pt-0 px-4">
             <div className="text-2xl font-bold">{value}</div>
           </CardContent>
         </Card>
@@ -81,7 +81,7 @@ export default function JobSeekerDashboard() {
 
   return (
     <div className="space-y-8">
-       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
             <KpiCard title="Interested by Recruiters" value="1" icon={<UserRoundCheck />} href="/job-seeker/applications?filter=Interested" />
             <KpiCard title="Applications Sent" value="3" icon={<Briefcase />} href="/job-seeker/applications" />
             <KpiCard title="Interviews Scheduled" value="0" icon={<UserCheck />} href="/job-seeker/applications?filter=Interview" />
