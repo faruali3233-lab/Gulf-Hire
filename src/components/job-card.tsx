@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Building, MapPin, Briefcase, Star, Clock, Heart, Share2, Flag, ShieldAlert } from "lucide-react";
+import { Building, MapPin, Briefcase, Star, Clock, Heart, Share2, Flag, ShieldAlert, User } from "lucide-react";
 import type { JobRecommendationsOutput } from "@/ai/flows/job-recommendations";
 import { Progress } from "./ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -54,9 +54,18 @@ export function JobCard({ job, kycComplete }: { job: Job, kycComplete: boolean }
     }
   };
 
+  const recruiterId = `REC-${job.jobId.substring(4, 8)}`
+
   return (
     <Card className="flex flex-col rounded-xl hover:shadow-lg hover:ring-1 hover:ring-primary/50 transition-all duration-300">
         <CardHeader>
+            <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                <div className="flex items-center gap-1">
+                    <User className="h-3 w-3" />
+                    <span>Recruiter ID: {recruiterId}</span>
+                </div>
+                <div>{timeAgo}</div>
+            </div>
             <div className="flex items-start justify-between gap-4">
                  <div className="flex items-center gap-3">
                     <Avatar className="h-12 w-12 rounded-lg">
@@ -71,7 +80,6 @@ export function JobCard({ job, kycComplete }: { job: Job, kycComplete: boolean }
                     </div>
                 </div>
                  <div className="flex flex-col items-end flex-shrink-0">
-                    <Badge variant="outline" className="text-xs text-muted-foreground mb-1">{timeAgo}</Badge>
                     {isNew && <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">New</Badge>}
                     {job.urgency === 'urgent' && <Badge variant="destructive">Urgent</Badge>}
                 </div>
