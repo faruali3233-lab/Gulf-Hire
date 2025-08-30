@@ -70,11 +70,19 @@ export async function getJobRecommendations(input: JobRecommendationsInput): Pro
   return jobRecommendationsFlow(input);
 }
 
+const allJobs = [
+    { jobId: 'JOB-001', title: 'Heavy Duty Truck Driver', companyMasked: 'Emirates Logistics Group', location: { city: 'Dubai', country: 'UAE'}, salary: { min: 4500, max: 6000, currency: 'AED', type: 'monthly', visible: true}, shift: 'Day', benefits: ['Visa', 'Accommodation', 'Transport'], postedAt: '2024-05-20T10:00:00Z', urgency: 'normal', url: '#', description: 'Seeking an experienced heavy duty driver for a major logistics firm in Dubai.' },
+    { jobId: 'JOB-002', title: 'Experienced Trailer Truck Driver', companyMasked: 'Gulf Coast Construction Supplies', location: { city: 'Abu Dhabi', country: 'UAE'}, salary: { min: 5000, max: 7000, currency: 'AED', type: 'monthly', visible: true}, shift: 'Day', benefits: ['Visa', 'Accommodation', 'Transport', 'Medical Insurance'], postedAt: '2024-06-01T12:30:00Z', urgency: 'urgent', url: '#', description: 'Urgent requirement for a trailer truck driver for a construction supplier in Abu Dhabi.'},
+    { jobId: 'JOB-003', title: 'Household Cook', companyMasked: 'Private Villa', location: { city: 'Riyadh', country: 'KSA'}, salary: { min: 3000, max: 3500, currency: 'SAR', type: 'monthly', visible: true}, shift: 'Day', benefits: ['Visa', 'Accommodation', 'Food'], postedAt: '2024-06-10T09:00:00Z', urgency: 'normal', url: '#', description: 'Experienced cook required for a private family villa in Riyadh. Must know local and Indian cuisine.'},
+    { jobId: 'JOB-004', title: 'Construction Painter', companyMasked: 'Emaar Properties', location: { city: 'Abu Dhabi', country: 'UAE'}, salary: { min: 2500, max: 3500, currency: 'AED', type: 'monthly', visible: false}, shift: 'Rotational', benefits: ['Transport'], postedAt: '2024-06-12T15:00:00Z', urgency: 'closing_soon', url: '#', description: 'Skilled construction painter needed for large-scale projects in Abu Dhabi.'},
+];
+
+
 const prompt = ai.definePrompt({
   name: 'jobRecommendationsPrompt',
   input: {schema: JobRecommendationsInputSchema},
   output: {schema: JobRecommendationsOutputSchema},
-  prompt: `You are an AI job recommendation engine for GulfHired, a platform connecting Indian workers with jobs in the Gulf region. Your goal is to generate a list of 4-6 highly relevant job recommendations based on the job seeker's profile. Make the jobs sound plausible and attractive for the Gulf market.
+  prompt: `You are an AI job recommendation engine for GulfHired, a platform connecting Indian workers with jobs in the Gulf region. Your goal is to analyze the job seeker's profile and match it against the provided list of available jobs.
 
 Job Seeker Profile:
 - Name: {{profile.basics.name}}
@@ -86,7 +94,12 @@ Job Seeker Profile:
 - Education: {{#each profile.education}}- {{this}} {{/each}}
 - Other Preferences: {{profile.preferences}}
 
-Based on this, generate a list of job recommendations. For each job, provide all the fields specified in the output schema. Ensure the location is within the Gulf region (e.g., Dubai, Riyadh, Doha, Abu Dhabi). Create a fake but realistic URL for each job posting. The company name should be plausible but not a real, well-known company. The company logo should be a placeholder URL from placehold.co. Set a realistic match score and provide compelling reasons for the match.`,
+Here is the list of available jobs:
+\`\`\`json
+{{{json allJobs}}}
+\`\`\`
+
+Based on the user's profile, select the 4 to 6 most relevant jobs from the list. For each selected job, create a match score (0-100) and provide 2-3 compelling reasons why it's a good fit. You must return only the jobs that are a good match for the user. Fill in all the fields for the 'recommendations' array in the output schema based on the provided job list. The 'companyLogo' should be a placeholder URL from placehold.co, and the 'url' should be a plausible but fake URL.`,
 });
 
 const jobRecommendationsFlow = ai.defineFlow(
@@ -96,7 +109,7 @@ const jobRecommendationsFlow = ai.defineFlow(
     outputSchema: JobRecommendationsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt({...input, allJobs});
     return output!;
   }
 );
