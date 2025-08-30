@@ -35,17 +35,35 @@ export default function JobSeekerApplicationsPage() {
             </CardDescription>
         </CardHeader>
         <CardContent>
-            <Tabs defaultValue="interested">
+            <Tabs defaultValue="applied">
                 <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="applied" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                        Jobs Applied ({appliedApps.length})
+                    </TabsTrigger>
                     <TabsTrigger value="interested" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                         <ThumbsUp className="mr-2 h-4 w-4" />
                         Interested Recruiters ({interestedApps.length})
                     </TabsTrigger>
-                    <TabsTrigger value="applied" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                        Jobs Applied ({appliedApps.length})
-                    </TabsTrigger>
                 </TabsList>
-                <TabsContent value="interested" className="mt-6">
+                <TabsContent value="applied" className="mt-6">
+                     <div className="space-y-4">
+                        {appliedApps.map((app) => (
+                        <Card key={app.id} className="p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <h3 className="font-semibold">{app.jobTitle}</h3>
+                                <p className="text-sm text-muted-foreground">{app.company} - {app.location}</p>
+                            </div>
+                            <Badge variant="secondary">{app.status}</Badge>
+                        </Card>
+                        ))}
+                        {appliedApps.length === 0 && (
+                            <div className="text-center py-12 text-muted-foreground">
+                                <p>You haven't applied for any jobs yet.</p>
+                            </div>
+                        )}
+                    </div>
+                </TabsContent>
+                 <TabsContent value="interested" className="mt-6">
                     <div className="space-y-4">
                         {interestedApps.map((app) => (
                         <Card key={app.id} className="p-4 flex flex-col sm:flex-row items-start justify-between gap-4 border-l-4 border-green-500">
@@ -74,24 +92,6 @@ export default function JobSeekerApplicationsPage() {
                         {interestedApps.length === 0 && (
                             <div className="text-center py-12 text-muted-foreground">
                                 <p>No recruiters have shown interest yet. Keep applying!</p>
-                            </div>
-                        )}
-                    </div>
-                </TabsContent>
-                <TabsContent value="applied" className="mt-6">
-                     <div className="space-y-4">
-                        {appliedApps.map((app) => (
-                        <Card key={app.id} className="p-4 flex items-center justify-between gap-4">
-                            <div>
-                                <h3 className="font-semibold">{app.jobTitle}</h3>
-                                <p className="text-sm text-muted-foreground">{app.company} - {app.location}</p>
-                            </div>
-                            <Badge variant="secondary">{app.status}</Badge>
-                        </Card>
-                        ))}
-                        {appliedApps.length === 0 && (
-                            <div className="text-center py-12 text-muted-foreground">
-                                <p>You haven't applied for any jobs yet.</p>
                             </div>
                         )}
                     </div>
