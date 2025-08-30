@@ -60,14 +60,14 @@ export default function AgentDashboardPage() {
         {kpiData.map((kpi, i) => <KpiCard key={i} {...kpi} router={router} />)}
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 gap-6">
+        <div className="space-y-6">
             <Card>
                 <CardHeader>
                     <CardTitle>Recruiter Requirements Feed</CardTitle>
                     <CardDescription>Live job openings from recruiters ready for your candidates.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {mockRequirements.map(job => (
                         <Card key={job.id}>
                             <CardHeader>
@@ -89,9 +89,6 @@ export default function AgentDashboardPage() {
             </Card>
 
             <AgentSubmissionsPipeline />
-        </div>
-        
-        <div className="space-y-6">
         </div>
       </div>
 

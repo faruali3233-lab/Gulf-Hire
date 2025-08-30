@@ -20,7 +20,7 @@ export function AgentSubmissionsPipeline() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Submissions Pipeline Snapshot</CardTitle>
+                <CardTitle>Submissions Snapshot</CardTitle>
                 <CardDescription>A quick overview of your candidate submission stages.</CardDescription>
             </CardHeader>
             <CardContent>
