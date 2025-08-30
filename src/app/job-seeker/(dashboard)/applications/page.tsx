@@ -37,11 +37,11 @@ export default function JobSeekerApplicationsPage() {
         <CardContent>
             <Tabs defaultValue="interested">
                 <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="interested">
+                    <TabsTrigger value="interested" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                         <ThumbsUp className="mr-2 h-4 w-4" />
                         Interested Recruiters ({interestedApps.length})
                     </TabsTrigger>
-                    <TabsTrigger value="applied">
+                    <TabsTrigger value="applied" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                         Jobs Applied ({appliedApps.length})
                     </TabsTrigger>
                 </TabsList>
