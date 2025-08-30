@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const mockAgents = [
-    { id: 'USR-003', name: 'Sanjay Patel', phone: '+91 9876543211', kyc: 'Pending', verified: 'No', subAgents: 2, candidates: 15, created: '2024-08-14' },
+    { id: 'AG-482913', name: 'Sanjay Patel', phone: '+91 9876543211', kyc: 'Verified', verified: 'Yes', subAgents: 1, candidates: 5, created: '2024-08-14' },
 ];
 
 export default function AdminAgentsPage() {

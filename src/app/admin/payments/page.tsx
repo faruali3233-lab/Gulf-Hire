@@ -11,10 +11,10 @@ import { Badge } from "@/components/ui/badge";
 
 const mockPayments = [
     { candidate: 'Ravi Kumar', job: 'Heavy Duty Driver', stage: 'Selected', payments: [
-        { from: 'Ravi Kumar', to: 'SA-001', amount: '₹5,000', purpose: 'Medical', status: 'Verified' }
+        { from: 'Ravi Kumar', to: 'SA-63849275', amount: '₹50,000', purpose: 'Phase-1 Payment', status: 'Verified' }
     ]},
-    { candidate: 'Aisha Begum', job: 'Household Cook', stage: 'Selected', payments: [
-         { from: 'Aisha Begum', to: 'SA-002', amount: '₹10,000', purpose: 'Service Fee', status: 'Pending' }
+    { candidate: 'Aisha Begum', job: 'Household Cook', stage: 'Interested', payments: [
+         { from: 'Aisha Begum', to: 'AG-482913', amount: '₹200', purpose: 'Interest Fee', status: 'Pending' }
     ]}
 ];
 

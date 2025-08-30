@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const mockSubAgents = [
-    { id: 'USR-005', name: 'Manoj Verma', phone: '+91 9876543212', kyc: 'Verified', parentAgent: 'Sanjay Patel', candidates: 5, receiptsPending: 1, created: '2024-08-13' },
+    { id: 'SA-63849275', name: 'Manoj Verma', phone: '+91 9876543212', kyc: 'Verified', parentAgent: 'Sanjay Patel', candidates: 5, receiptsPending: 1, created: '2024-08-13' },
 ];
 
 export default function AdminSubAgentsPage() {

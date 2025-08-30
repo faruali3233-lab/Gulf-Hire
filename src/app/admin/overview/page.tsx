@@ -8,13 +8,13 @@ import { Users, UserPlus, Briefcase, ShieldCheck, AlertTriangle, ArrowRight, Bar
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 const kpiData = [
-    { title: "Active Users Now", value: 128, icon: <Users className="text-green-500" />, href: "/admin/users?active=now" },
-    { title: "Registrations Today", value: 62, icon: <UserPlus className="text-blue-500" />, href: "/admin/users?created=today" },
-    { title: "Total Users", value: "18,423", icon: <Users className="text-indigo-500" />, href: "/admin/users" },
-    { title: "Jobs Posted Today", value: 14, icon: <Briefcase className="text-amber-500" />, href: "/admin/jobs?created=today" },
-    { title: "Live Jobs", value: 302, icon: <Briefcase className="text-green-500" />, href: "/admin/jobs?status=live" },
-    { title: "Pending KYC", value: 23, icon: <ShieldCheck className="text-yellow-500" />, href: "/admin/kyc?status=pending" },
-    { title: "Flagged Payments", value: 6, icon: <AlertTriangle className="text-red-500" />, href: "/admin/payments?status=flagged" },
+    { title: "Registrations Today", value: 5, icon: <UserPlus className="text-blue-500" />, href: "/admin/users?created=today" },
+    { title: "Total Users", value: "6", icon: <Users className="text-indigo-500" />, href: "/admin/users" },
+    { title: "Jobs Posted Today", value: 0, icon: <Briefcase className="text-amber-500" />, href: "/admin/jobs?created=today" },
+    { title: "Live Jobs", value: 2, icon: <Briefcase className="text-green-500" />, href: "/admin/jobs?status=live" },
+    { title: "Pending KYC", value: 3, icon: <ShieldCheck className="text-yellow-500" />, href: "/admin/kyc?status=pending" },
+    { title: "Flagged Payments", value: 0, icon: <AlertTriangle className="text-red-500" />, href: "/admin/payments?status=flagged" },
+    { title: "Submissions Today", value: 1, icon: <UserCheck className="text-purple-500" />, href: "/admin/pipelines?created=today" },
 ];
 
 const liveUserData = [
@@ -27,11 +27,11 @@ const liveUserData = [
 ];
 
 const activityFeed = [
-    { type: 'user_registered', details: 'New Agent from India', time: '2m ago' },
-    { type: 'job_posted', details: 'New job for "Driver" in UAE', time: '5m ago' },
-    { type: 'worker_selected', details: 'Candidate C-123 selected for J-456', time: '10m ago' },
-    { type: 'kyc_submitted', details: 'Job Seeker S-789 submitted KYC', time: '12m ago' },
-    { type: 'payment_uploaded', details: 'Receipt from Sub-Agent SA-007', time: '15m ago' },
+    { type: 'user_registered', details: 'New Agent "Sanjay Patel" from India', time: '2m ago' },
+    { type: 'job_posted', details: 'New job for "Driver" in UAE by Al-Futtaim', time: '5m ago' },
+    { type: 'worker_selected', details: 'Ravi Kumar selected for "HD Driver"', time: '10m ago' },
+    { type: 'kyc_submitted', details: 'Job Seeker "Aisha Begum" submitted KYC', time: '12m ago' },
+    { type: 'payment_uploaded', details: 'Receipt from Sub-Agent "Manoj Verma" for medicals', time: '15m ago' },
 ];
 
 export default function AdminOverviewPage() {

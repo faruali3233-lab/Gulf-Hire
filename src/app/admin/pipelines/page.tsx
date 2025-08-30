@@ -10,11 +10,11 @@ import { useState } from "react";
 
 const mockSubmissions = [
     { id: 'SUB-001', candidate: 'Ravi Kumar', job: 'Heavy Duty Driver', recruiter: 'Al-Futtaim', agent: 'Sanjay Patel', stage: 'Shortlisted', updated: '2h ago' },
-    { id: 'SUB-002', candidate: 'Aisha Begum', job: 'Household Cook', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Submitted', updated: '1d ago' },
+    { id: 'SUB-002', candidate: 'Aisha Begum', job: 'Household Cook', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Applied', updated: '1d ago' },
     { id: 'SUB-003', candidate: 'Manoj Verma', job: 'Construction Painter', recruiter: 'Emaar', agent: 'Sanjay Patel', stage: 'Selected', updated: '3d ago' },
 ];
 
-const stages = ["Submitted", "Shortlisted", "Selected", "Offer", "Ticketed", "Hired"];
+const stages = ["Applied", "Shortlisted", "Selected", "Offer", "Ticketed", "Hired"];
 
 export default function AdminPipelinesPage() {
     const [view, setView] = useState<'table' | 'board'>('table');

@@ -7,8 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const mockUsers = [
-    { id: 'USR-001', name: 'Ravi Kumar', phone: '+91 9876543210', kyc: 'Verified', profilePct: '100%', created: '2024-08-15' },
-    { id: 'USR-003', name: 'Aisha Begum', phone: '+91 9876543212', kyc: 'Pending', profilePct: '75%', created: '2024-08-14' },
+    { id: 'JS-183649', name: 'Ravi Kumar', phone: '+91 9876543210', kyc: 'Verified', profilePct: '100%', created: '2024-08-15' },
+    { id: 'JS-283745', name: 'Aisha Begum', phone: '+91 9876543212', kyc: 'Pending', profilePct: '75%', created: '2024-08-14' },
+    { id: 'JS-384912', name: 'Manoj Verma', phone: '+91 9876543213', kyc: 'Verified', profilePct: '90%', created: '2024-08-13' },
 ];
 
 export default function AdminJobSeekersPage() {

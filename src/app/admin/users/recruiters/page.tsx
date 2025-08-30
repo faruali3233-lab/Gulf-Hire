@@ -7,8 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const mockRecruiters = [
-    { id: 'USR-002', name: 'Alia Hassan', company: 'Al-Futtaim Logistics', phone: '+971 501234567', jobsLive: 5, jobsToday: 1, created: '2024-08-15' },
-    { id: 'USR-004', name: 'Fatima Al Mansoori', company: 'Emaar Properties', phone: '+966 555123456', jobsLive: 2, jobsToday: 0, created: '2024-08-14' },
+    { id: 'REC-927450', name: 'Alia Hassan', company: 'Al-Futtaim Logistics', phone: '+971 501234567', jobsLive: 1, jobsToday: 0, created: '2024-08-15' },
+    { id: 'REC-927451', name: 'Fatima Al Mansoori', company: 'Emaar Properties', phone: '+966 555123456', jobsLive: 1, jobsToday: 0, created: '2024-08-14' },
+    { id: 'REC-927452', name: 'Abdullah Khan', company: 'Private Villa', phone: '+971 501234568', jobsLive: 1, jobsToday: 0, created: '2024-08-13' },
 ];
 
 export default function AdminRecruitersPage() {

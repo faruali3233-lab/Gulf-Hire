@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const mockJobs = [
     { id: 'JOB-001', title: 'Heavy Duty Driver', recruiter: 'Al-Futtaim Logistics', location: 'Dubai, UAE', status: 'Live' },
-    { id: 'JOB-002', title: 'Household Cook', recruiter: 'Private Villa', location: 'Riyadh, KSA', status: 'Pending Approval' },
+    { id: 'JOB-002', title: 'Household Cook', recruiter: 'Private Villa', location: 'Riyadh, KSA', status: 'Live' },
     { id: 'JOB-003', title: 'Construction Painter', recruiter: 'Emaar Properties', location: 'Abu Dhabi, UAE', status: 'Paused' },
 ];
 
