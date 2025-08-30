@@ -50,7 +50,7 @@ import { cn } from '@/lib/utils';
 const NavItem = ({ href, icon, children, currentPath }: { href: string; icon: React.ReactNode; children: React.ReactNode; currentPath: string; }) => (
     <SidebarMenuItem>
         <Link href={href}>
-            <SidebarMenuButton isActive={currentPath === href} icon={icon}>
+            <SidebarMenuButton isActive={currentPath.startsWith(href)} icon={icon}>
                 {children}
             </SidebarMenuButton>
         </Link>
@@ -67,49 +67,6 @@ const getPageTitle = (pathname: string) => {
         return `${parent.charAt(0).toUpperCase() + parent.slice(1)} - ${routeName.charAt(0).toUpperCase() + routeName.slice(1)}`;
     }
     return routeName.charAt(0).toUpperCase() + routeName.slice(1);
-}
-
-const UserNav = ({ currentPath }: { currentPath: string }) => {
-    const [isOpen, setIsOpen] = useState(currentPath.startsWith('/admin/users'));
-
-    return (
-        <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-            <CollapsibleTrigger asChild>
-                <SidebarMenuButton 
-                    className="w-full"
-                    isActive={currentPath.startsWith('/admin/users')} 
-                    icon={<Users />}
-                >
-                    <span>Users</span>
-                    <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
-                </SidebarMenuButton>
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-                <SidebarMenuSub>
-                    <SidebarMenuSubItem>
-                        <Link href="/admin/users/job-seekers" className="w-full" passHref>
-                            <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/job-seekers'}>Job Seekers</SidebarMenuSubButton>
-                        </Link>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                        <Link href="/admin/users/agents" className="w-full" passHref>
-                           <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/agents'}>Agents</SidebarMenuSubButton>
-                        </Link>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                         <Link href="/admin/users/sub-agents" className="w-full" passHref>
-                            <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/sub-agents'}>Sub-Agents</SidebarMenuSubButton>
-                        </Link>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                         <Link href="/admin/users/recruiters" className="w-full" passHref>
-                           <SidebarMenuSubButton asChild isActive={currentPath === '/admin/users/recruiters'}>Recruiters</SidebarMenuSubButton>
-                        </Link>
-                    </SidebarMenuSubItem>
-                </SidebarMenuSub>
-            </CollapsibleContent>
-        </Collapsible>
-    )
 }
 
 const MaintenanceNav = ({ currentPath }: { currentPath: string }) => {
@@ -196,9 +153,7 @@ export default function AdminDashboardLayout({ children }: { children: ReactNode
             <SidebarContent>
                 <SidebarMenu>
                     <NavItem href="/admin/overview" icon={<LayoutDashboard />} currentPath={pathname}>Overview</NavItem>
-                    <SidebarMenuItem>
-                        <UserNav currentPath={pathname} />
-                    </SidebarMenuItem>
+                    <NavItem href="/admin/users" icon={<Users />} currentPath={pathname}>Users</NavItem>
                     <NavItem href="/admin/kyc" icon={<ShieldCheck />} currentPath={pathname}>KYC</NavItem>
                     <NavItem href="/admin/jobs" icon={<Briefcase />} currentPath={pathname}>Jobs</NavItem>
                     <NavItem href="/admin/pipelines" icon={<Workflow />} currentPath={pathname}>Pipelines</NavItem>
