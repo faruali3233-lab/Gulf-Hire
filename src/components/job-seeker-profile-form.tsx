@@ -301,7 +301,7 @@ export function JobSeekerProfileForm() {
             </div>
             
             <div className="flex gap-4">
-                <Button type="submit" size="lg" className="rounded-xl">Register & Go to Dashboard</Button>
+                <Button type="submit" size="lg" className="rounded-xl">Register</Button>
             </div>
           </form>
         </Form>
