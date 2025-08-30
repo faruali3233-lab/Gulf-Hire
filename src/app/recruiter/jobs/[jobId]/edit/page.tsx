@@ -1,8 +1,5 @@
-
-import PostNewJobPage from "@/app/recruiter/jobs/new/page";
+import { RecruiterJobForm } from "@/components/recruiter-job-form";
 
 export default function EditJobPage({ params }: { params: { jobId: string } }) {
-    return <PostNewJobPage params={params} />;
+    return <RecruiterJobForm mode="edit" jobId={params.jobId} />;
 }
-
-    
