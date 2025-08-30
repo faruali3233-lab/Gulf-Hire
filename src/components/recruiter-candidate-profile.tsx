@@ -1,14 +1,17 @@
 
 "use client";
 
+import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle, Download, FileText, Briefcase, User, Star, ThumbsDown, ThumbsUp, UserCheck, UserX, MessageSquare, ShieldCheck, Languages, Building, Cake, UserRound, MapPin, BadgePercent, Calendar, Wallet } from "lucide-react";
+import { ArrowLeft, CheckCircle, Download, FileText, Briefcase, User, Star, ThumbsDown, ThumbsUp, UserCheck, UserX, MessageSquare, ShieldCheck, Languages, Building, Cake, UserRound, MapPin, BadgePercent, Calendar, Wallet, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "./ui/card";
 import { formatDistanceToNow } from "date-fns";
 import { Separator } from "./ui/separator";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
+import { cn } from "@/lib/utils";
 
 const mockCandidate = {
   id: 3,
@@ -17,6 +20,7 @@ const mockCandidate = {
   status: 'Shortlisted',
   lastUpdated: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
   match: 92,
+  bio: "Highly skilled and safety-conscious Heavy Duty Driver with over 10 years of experience, including 5 years in the Gulf region. Proven ability to operate various heavy vehicles and maintain excellent driving records.",
   
   // Personal Details
   age: 32,
@@ -38,8 +42,9 @@ const mockCandidate = {
   passportStatus: "Verified",
   passportExpiry: "2028-10-15",
   aadhaarStatus: "Verified",
-  fullPhotoStatus: "Available",
-  workVideoStatus: "Not Available",
+  fullPhotoUrl: "https://placehold.co/400x600.png",
+  workVideoUrl: null, // No video available
+  resumeUrl: "https://example.com/resume.pdf",
   
   // Recruiter specific
   expectedSalary: "AED 3,500/mo",
@@ -55,25 +60,12 @@ const DetailRow = ({ label, value, children }: { label: string, value?: React.Re
     </div>
 );
 
-const DocumentRow = ({ label, status, expiry }: { label: string, status: string, expiry?: string}) => {
-    const isVerified = status === 'Verified' || status === 'Available';
-    return (
-        <div className="flex items-center justify-between p-3 border rounded-md">
-            <p className="font-medium text-sm">{label}</p>
-            <div className="flex items-center gap-2">
-                {expiry && <p className="text-xs text-muted-foreground">Exp: {expiry}</p>}
-                <Badge variant={isVerified ? 'default' : 'secondary'} className={`gap-1 ${isVerified ? 'bg-green-100 text-green-800' : ''}`}>
-                    {isVerified && <CheckCircle className="h-3 w-3" />}
-                    {status}
-                </Badge>
-            </div>
-        </div>
-    );
-};
-
 
 export function RecruiterCandidateProfileContent() {
     const router = useRouter();
+    const [isMoreOpen, setIsMoreOpen] = useState(false);
+
+    const hasExtraDocs = mockCandidate.resumeUrl || mockCandidate.fullPhotoUrl || mockCandidate.workVideoUrl;
 
     return (
         <div className="min-h-screen bg-muted/40">
@@ -84,24 +76,7 @@ export function RecruiterCandidateProfileContent() {
                         <Button variant="outline" size="icon" onClick={() => router.back()}>
                             <ArrowLeft className="h-4 w-4" />
                         </Button>
-                        <Avatar className="h-10 w-10">
-                            <AvatarImage src={mockCandidate.profilePhotoUrl} />
-                            <AvatarFallback>{mockCandidate.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold">{mockCandidate.name}</h1>
-                                <Badge variant={mockCandidate.status === 'Shortlisted' ? "default" : "secondary"}>{mockCandidate.status}</Badge>
-                            </div>
-                            <p className="text-sm text-muted-foreground">Applied for {mockCandidate.profession}</p>
-                        </div>
-                    </div>
-                    <div className="hidden md:flex items-center gap-2">
-                        <Button variant="outline" size="sm"><ThumbsDown className="mr-2 h-4 w-4" /> Reject</Button>
-                        <Button variant="outline" size="sm"><UserX className="mr-2 h-4 w-4" /> Un-shortlist</Button>
-                        <Button size="sm"><UserCheck className="mr-2 h-4 w-4" /> Select for Job</Button>
-                        <Button variant="outline" size="icon"><MessageSquare className="h-4 w-4" /></Button>
-                        <Button variant="outline" size="icon"><Download className="h-4 w-4" /></Button>
+                        <h1 className="text-xl font-bold">Candidate Profile</h1>
                     </div>
                 </div>
             </div>
@@ -109,83 +84,91 @@ export function RecruiterCandidateProfileContent() {
             <main className="container mx-auto px-6 py-8">
                  <Card>
                     <CardContent className="p-6">
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                            {/* Left Column */}
-                            <div className="lg:col-span-2 space-y-6">
-                                <div>
-                                    <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Briefcase className="h-5 w-5 text-primary" /> Professional Details</h3>
-                                    <div className="space-y-2">
-                                        <DetailRow label="Profession" value={mockCandidate.profession} />
-                                        <DetailRow label="Gulf Experience">
-                                            <Badge variant={mockCandidate.gulfExperience === 'experienced' ? 'secondary' : 'outline'}>
-                                                {mockCandidate.gulfExperience === 'experienced' ? `Experienced (${mockCandidate.yearsInGulf} years)` : 'Fresher'}
-                                            </Badge>
-                                        </DetailRow>
-                                        {mockCandidate.gulfExperience === 'experienced' && (
-                                            <DetailRow label="Countries Worked">
-                                                <div className="flex flex-wrap gap-1 justify-end">
-                                                    {mockCandidate.countriesWorked.map(c => <Badge key={c} variant="outline">{c}</Badge>)}
-                                                </div>
-                                            </DetailRow>
-                                        )}
-                                        <DetailRow label="Education & Experience" value={mockCandidate.educationExperience} />
-                                    </div>
+                        {/* Profile Header */}
+                        <div className="flex flex-col md:flex-row items-start gap-6">
+                             <Avatar className="h-24 w-24">
+                                <AvatarImage src={mockCandidate.profilePhotoUrl} />
+                                <AvatarFallback>{mockCandidate.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <h2 className="text-2xl font-bold">{mockCandidate.name}</h2>
+                                    <Badge variant={mockCandidate.status === 'Shortlisted' ? "default" : "secondary"}>{mockCandidate.status}</Badge>
                                 </div>
-                                <Separator />
-                                <div>
-                                     <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Star className="h-5 w-5 text-primary" /> Skills</h3>
-                                     <div className="flex flex-wrap gap-2">
-                                        {mockCandidate.skills.map(skill => <Badge key={skill}>{skill}</Badge>)}
-                                    </div>
-                                </div>
-                                 <Separator />
-                                <div>
-                                     <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Languages className="h-5 w-5 text-primary" /> Languages</h3>
-                                      <div className="space-y-2">
-                                        {mockCandidate.languages.map(lang => (
-                                            <DetailRow key={lang.lang} label={lang.lang} value={lang.level} />
-                                        ))}
-                                    </div>
-                                </div>
+                                <p className="text-muted-foreground">{mockCandidate.profession}</p>
+                                <p className="mt-2 text-sm max-w-prose">{mockCandidate.bio}</p>
                             </div>
-                            {/* Right Column */}
-                            <div className="space-y-6 border-0 lg:border-l lg:pl-8">
-                                <div>
-                                    <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><User className="h-5 w-5 text-primary" /> Personal Details</h3>
-                                    <div className="space-y-2">
-                                        <DetailRow label="Age" value={mockCandidate.age} />
-                                        <DetailRow label="Religion" value={mockCandidate.religion} />
-                                        <DetailRow label="Marital Status" value={mockCandidate.maritalStatus} />
-                                        <DetailRow label="Nationality" value="Indian" />
-                                        <DetailRow label="Current City" value={mockCandidate.currentCity} />
-                                    </div>
-                                </div>
-                                <Separator />
-                                <div>
-                                    <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Building className="h-5 w-5 text-primary" /> Recruiter Info</h3>
-                                    <div className="space-y-2">
-                                        <DetailRow label="Match Score" value={<span className="font-bold text-green-600">{mockCandidate.match}%</span>} />
-                                        <DetailRow label="Expected Salary" value={mockCandidate.expectedSalary} />
-                                        <DetailRow label="Availability" value={mockCandidate.availability} />
-                                        <DetailRow label="Last Updated" value={formatDistanceToNow(mockCandidate.lastUpdated, { addSuffix: true })} />
-                                    </div>
-                                </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <Button variant="outline" size="sm"><ThumbsDown className="mr-2 h-4 w-4" /> Reject</Button>
+                                <Button size="sm"><UserCheck className="mr-2 h-4 w-4" /> Select for Job</Button>
+                                <Button variant="outline" size="icon"><MessageSquare className="h-4 w-4" /></Button>
                             </div>
                         </div>
 
                         <Separator className="my-6" />
 
-                        <div>
-                            <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><FileText className="h-5 w-5 text-primary" /> Identity Documents</h3>
-                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <DocumentRow label="Passport" status={mockCandidate.passportStatus} expiry={mockCandidate.passportExpiry} />
-                                <DocumentRow label="Aadhaar" status={mockCandidate.aadhaarStatus} />
-                                <DocumentRow label="Full-length Photo" status={mockCandidate.fullPhotoStatus} />
-                                <DocumentRow label="Work Video" status={mockCandidate.workVideoStatus} />
+                        {/* Details Grid */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-6">
+                             {/* Left Column */}
+                            <div className="space-y-4">
+                                <h3 className="text-lg font-semibold flex items-center gap-2"><User className="h-5 w-5 text-primary" /> Personal Details</h3>
+                                <div className="space-y-1">
+                                    <DetailRow label="Age" value={mockCandidate.age} />
+                                    <DetailRow label="Religion" value={mockCandidate.religion} />
+                                    <DetailRow label="Marital Status" value={mockCandidate.maritalStatus} />
+                                    <DetailRow label="Nationality" value="Indian" />
+                                    <DetailRow label="Current City" value={mockCandidate.currentCity} />
+                                </div>
+                            </div>
+                             {/* Right Column */}
+                            <div className="space-y-4">
+                                 <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Briefcase className="h-5 w-5 text-primary" /> Professional Details</h3>
+                                 <div className="space-y-1">
+                                    <DetailRow label="Profession" value={mockCandidate.profession} />
+                                    <DetailRow label="Gulf Experience">
+                                        <Badge variant={mockCandidate.gulfExperience === 'experienced' ? 'secondary' : 'outline'}>
+                                            {mockCandidate.gulfExperience === 'experienced' ? `Experienced (${mockCandidate.yearsInGulf} years)` : 'Fresher'}
+                                        </Badge>
+                                    </DetailRow>
+                                    <DetailRow label="Education & Experience" value={mockCandidate.educationExperience} />
+                                </div>
                             </div>
                         </div>
+                        
+                        <Separator className="my-6" />
 
+                        {/* Languages */}
+                        <div>
+                             <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Languages className="h-5 w-5 text-primary" /> Languages</h3>
+                              <div className="space-y-1">
+                                {mockCandidate.languages.map(lang => (
+                                    <DetailRow key={lang.lang} label={lang.lang} value={lang.level} />
+                                ))}
+                            </div>
+                        </div>
                     </CardContent>
+                    
+                    {hasExtraDocs && (
+                         <Collapsible open={isMoreOpen} onOpenChange={setIsMoreOpen}>
+                            <CollapsibleContent className="p-6 pt-0 space-y-4">
+                                <Separator className="mb-6" />
+                                <h3 className="text-lg font-semibold flex items-center gap-2"><FileText className="h-5 w-5 text-primary" /> Additional Documents</h3>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    {mockCandidate.resumeUrl && <Button variant="outline" asChild><a href={mockCandidate.resumeUrl} target="_blank" rel="noopener noreferrer"><Download className="mr-2"/> View CV</a></Button>}
+                                    {mockCandidate.fullPhotoUrl && <Button variant="outline" asChild><a href={mockCandidate.fullPhotoUrl} target="_blank" rel="noopener noreferrer"><Download className="mr-2"/> View Full Photo</a></Button>}
+                                    {mockCandidate.workVideoUrl && <Button variant="outline" asChild><a href={mockCandidate.workVideoUrl} target="_blank" rel="noopener noreferrer"><Download className="mr-2"/> View Work Video</a></Button>}
+                                </div>
+                            </CollapsibleContent>
+                            <CardFooter className="p-6 pt-0 border-t">
+                                <CollapsibleTrigger asChild>
+                                    <Button variant="link" className="mx-auto p-0 h-auto">
+                                        Show {isMoreOpen ? 'Less' : 'More'}
+                                        <ChevronDown className={cn("ml-2 h-4 w-4 transition-transform", isMoreOpen && "rotate-180")} />
+                                    </Button>
+                                </CollapsibleTrigger>
+                            </CardFooter>
+                        </Collapsible>
+                    )}
                  </Card>
             </main>
         </div>
