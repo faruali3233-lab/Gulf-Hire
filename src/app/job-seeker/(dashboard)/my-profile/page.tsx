@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useAuth, type SeekerProfile } from "@/hooks/use-auth";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, CheckCircle, AlertCircle, User, ShieldCheck, FileText, UploadCloud } from "lucide-react";
+import { Clock, CheckCircle, AlertCircle, User, ShieldCheck, FileText, UploadCloud, Video, UserSquare } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -14,13 +15,19 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const verificationSchema = z.object({
+  bio: z.string().optional(),
   passport: z.any().refine(files => files?.length > 0, "Passport copy is required."),
-  aadhaar: z.any().refine(files => files?.length > 0, "Aadhaar copy is required."),
+  aadhaarFront: z.any().refine(files => files?.length > 0, "Aadhaar front copy is required."),
+  aadhaarBack: z.any().refine(files => files?.length > 0, "Aadhaar back copy is required."),
+  aadhaarNumber: z.string().length(12, "Aadhaar number must be 12 digits."),
+  resume: z.any().optional(),
+  workVideo: z.any().optional(),
 });
 
 
@@ -59,7 +66,12 @@ export default function JobSeekerMyProfilePage() {
         resolver: zodResolver(verificationSchema),
         defaultValues: {
             passport: undefined,
-            aadhaar: undefined,
+            aadhaarFront: undefined,
+            aadhaarBack: undefined,
+            aadhaarNumber: "",
+            bio: "",
+            resume: undefined,
+            workVideo: undefined,
         },
     });
 
@@ -89,43 +101,83 @@ export default function JobSeekerMyProfilePage() {
         });
     };
 
+    const handleSaveDraft = () => {
+        toast({
+          title: "Draft Saved",
+          description: "Your changes have been saved. You can complete your profile later.",
+        });
+    }
+
     const VerificationForm = () => (
-         <Card>
-            <CardHeader>
-                <CardTitle>Identity Verification</CardTitle>
-                <CardDescription>Upload your documents to complete verification. This is required to apply for jobs.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Form {...form}>
-                <form onSubmit={form.handleSubmit(onVerificationSubmit)} className="space-y-8">
-                    <Alert>
-                        <ShieldCheck className="h-4 w-4" />
-                        <AlertTitle>Secure & Confidential</AlertTitle>
-                        <AlertDescription>
-                            Your documents are encrypted and only shared with verified recruiters after you apply for a job.
-                        </AlertDescription>
-                    </Alert>
+         <Form {...form}>
+            <form onSubmit={form.handleSubmit(onVerificationSubmit)} className="space-y-8">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><UserSquare /> Profile Details</CardTitle>
+                        <CardDescription>Add more details to make your profile stand out to recruiters.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div className="flex items-center gap-4">
+                            <Avatar className="h-20 w-20">
+                                <AvatarFallback>{basics.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <h3 className="text-lg font-bold">{basics.name}</h3>
+                                <p className="text-muted-foreground">{basics.desiredJobTitle}</p>
+                            </div>
+                        </div>
+                        <FormField control={form.control} name="bio" render={({ field }) => (
+                            <FormItem><FormLabel>Your Bio / Summary</FormLabel><FormControl><Textarea rows={4} placeholder="Tell recruiters about your experience, skills, and career goals." {...field} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                    </CardContent>
+                </Card>
 
-                    <FormField control={form.control} name="passport" render={({ field }) => (
-                        <FormItem><FormLabel>Passport Copy *</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormDescription>Upload a clear copy of your passport (first and last page).</FormDescription><FormMessage /></FormItem>
-                    )} />
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><ShieldCheck /> Identity Verification</CardTitle>
+                        <CardDescription>This is required to apply for jobs. Documents are secure and only shared with verified recruiters.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <FormField control={form.control} name="passport" render={({ field }) => (
+                            <FormItem><FormLabel>Passport Copy *</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField control={form.control} name="aadhaarFront" render={({ field }) => (
+                                <FormItem><FormLabel>Aadhaar Card (Front) *</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField control={form.control} name="aadhaarBack" render={({ field }) => (
+                                <FormItem><FormLabel>Aadhaar Card (Back) *</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                        </div>
 
-                    <FormField control={form.control} name="aadhaar" render={({ field }) => (
-                        <FormItem><FormLabel>Aadhaar Card Copy *</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormDescription>Upload a clear copy of your Aadhaar card (front and back).</FormDescription><FormMessage /></FormItem>
-                    )} />
+                        <FormField control={form.control} name="aadhaarNumber" render={({ field }) => (
+                            <FormItem><FormLabel>Aadhaar Number *</FormLabel><FormControl><Input placeholder="Enter your 12-digit Aadhaar number" {...field} maxLength={12} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                    </CardContent>
+                </Card>
 
-                    <p className="text-xs text-muted-foreground">
-                        By submitting, you confirm you have read and agree to our{' '}
-                        <Link href="/terms" className="underline">Terms of Service</Link>.
-                    </p>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><FileText /> Professional Documents</CardTitle>
+                        <CardDescription>Upload your resume and an optional work video to showcase your skills.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <FormField control={form.control} name="resume" render={({ field }) => (
+                            <FormItem><FormLabel>Resume/CV</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                        <FormField control={form.control} name="workVideo" render={({ field }) => (
+                            <FormItem><FormLabel>Work Video (Optional)</FormLabel><FormControl><Input type="file" accept="video/*" onChange={(e) => field.onChange(e.target.files)} /></FormControl><FormDescription>A short video (max 1 min) showing your skills.</FormDescription><FormMessage /></FormItem>
+                        )} />
+                    </CardContent>
+                </Card>
 
-                    <div className="flex gap-4">
-                        <Button type="submit" size="lg">Submit for Verification</Button>
-                    </div>
-                </form>
-                </Form>
-            </CardContent>
-        </Card>
+                <div className="flex justify-end gap-4">
+                    <Button type="button" variant="outline" size="lg" onClick={handleSaveDraft}>Save as Draft</Button>
+                    <Button type="submit" size="lg">Submit for Verification</Button>
+                </div>
+            </form>
+        </Form>
     );
 
     const VerificationStatus = () => (
@@ -144,7 +196,7 @@ export default function JobSeekerMyProfilePage() {
                 <Badge variant={kycVariant(kycStatus)} className="text-lg px-4 py-1">{kycStatus?.toUpperCase()}</Badge>
             </CardContent>
             {kycStatus === 'rejected' && (
-                <CardFooter>
+                <CardFooter className="justify-center">
                     <Button onClick={() => updateSeekerProfile({...seekerProfile, kycStatus: 'not_started'})}>Fix & Resubmit</Button>
                 </CardFooter>
             )}
