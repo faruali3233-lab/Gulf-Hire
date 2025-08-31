@@ -45,29 +45,10 @@ export interface RecruiterProfile {
   profilePhotoUrl: string;
 }
 
-export interface SubAgentProfile {
-  fullName: string;
-  profilePhotoUrl: string;
-  phone: string;
-  countryCode: string;
-  email?: string;
-  dob?: Date;
-  governmentIdUrl: string; // URL after upload
-  agentReferralLink: string;
-  agentLoginId: string;
-  parentAgentName: string;
-  signedAgreementUrl?: string; // URL after upload
-  complianceCheckbox: boolean;
-  digitalSignature: string;
-  name: string; // For dashboard display
-}
-
-
 export interface AuthState {
   user: User | null;
   seekerProfile: SeekerProfile | null;
   recruiterProfile: RecruiterProfile | null;
-  subAgentProfile: SubAgentProfile | null;
   isProfileComplete: boolean;
   language: Language;
   setLanguage: Dispatch<SetStateAction<Language>>;
@@ -76,7 +57,6 @@ export interface AuthState {
   logout: () => void;
   updateSeekerProfile: (profile: SeekerProfile) => void;
   updateRecruiterProfile: (profile: RecruiterProfile) => void;
-  updateSubAgentProfile: (profile: SubAgentProfile) => void;
 }
 
 export const AuthContext = createContext<AuthState | null>(null);
