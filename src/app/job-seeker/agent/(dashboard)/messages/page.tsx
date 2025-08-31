@@ -3,12 +3,20 @@
 
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, Send, Paperclip, User, Settings, Users, ArrowLeft, Mic } from "lucide-react";
+import { Search, Send, Paperclip, User, Settings, Users, ArrowLeft, Mic, StopCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+
+type Message = {
+    from: 'agent' | 'admin' | 'sub-agent';
+    text?: string;
+    audioUrl?: string;
+    time: string;
+};
 
 const initialMockThreads = {
     'admin': { id: 'admin', type: 'admin', name: 'Admin Support', lastMessage: 'Let me check on that for you. One moment.', unread: 0, avatar: '/path/to/admin-avatar.png' },
@@ -16,7 +24,7 @@ const initialMockThreads = {
     'sa-2': { id: 'sa-2', type: 'sub-agent', name: 'Rajesh Gupta', lastMessage: 'Please review the receipt for medicals.', unread: 0, referrals: 5, avatar: '/path/to/rajesh-avatar.png' },
 };
 
-const initialMockMessages: { [key: string]: { from: 'agent' | 'admin' | 'sub-agent', text: string, time: string }[] } = {
+const initialMockMessages: { [key: string]: Message[] } = {
     'admin': [
         { from: 'agent', text: 'Hi Admin, I have a question about the hiring pipeline for Ravi Kumar.', time: '3h ago' },
         { from: 'admin', text: 'Hi Sanjay, what can I help you with?', time: '3h ago' },
@@ -36,7 +44,7 @@ type Thread = typeof initialMockThreads[keyof typeof initialMockThreads];
 
 // List View Component
 const ConversationList = ({ onSelectThread }: { onSelectThread: (thread: Thread) => void }) => {
-    const [activeTab, setActiveTab] = useState<'admin' | 'sub-agents'>('sub-agents');
+    const [activeTab, setActiveTab] = useState<'sub-agents' | 'admin'>('sub-agents');
     const subAgentThreads = Object.values(initialMockThreads).filter(t => t.type === 'sub-agent');
     const adminThread = initialMockThreads.admin;
 
@@ -103,15 +111,69 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
     setMessages: React.Dispatch<React.SetStateAction<typeof initialMockMessages>>
 }) => {
     const [newMessage, setNewMessage] = useState("");
+    const [isRecording, setIsRecording] = useState(false);
+    const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+    const { toast } = useToast();
 
-    const handleSendMessage = () => {
-        if (!newMessage.trim()) return;
-        const newMsg = { from: 'agent' as const, text: newMessage, time: 'Just now' };
+    const handleSendMessage = (text: string, audioUrl?: string) => {
+        if (!text && !audioUrl) return;
+        const newMsg: Message = { from: 'agent', time: 'Just now' };
+        if (text) newMsg.text = text;
+        if (audioUrl) newMsg.audioUrl = audioUrl;
+
         setMessages(prev => ({
             ...prev,
             [thread.id]: [...(prev[thread.id] || []), newMsg]
         }));
-        setNewMessage("");
+        if(text) setNewMessage("");
+    };
+
+    const startRecording = async () => {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mediaRecorder = new MediaRecorder(stream);
+            mediaRecorderRef.current = mediaRecorder;
+            
+            const audioChunks: Blob[] = [];
+            mediaRecorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+            
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                const audioUrl = URL.createObjectURL(audioBlob);
+                handleSendMessage("", audioUrl);
+                // Clean up stream tracks
+                stream.getTracks().forEach(track => track.stop());
+            };
+            
+            mediaRecorder.start();
+            setIsRecording(true);
+            toast({ title: "Recording started..." });
+        } catch (err) {
+            console.error("Error accessing microphone:", err);
+            toast({
+                variant: "destructive",
+                title: "Microphone Access Denied",
+                description: "Please enable microphone permissions in your browser to send voice notes.",
+            });
+        }
+    };
+
+    const stopRecording = () => {
+        if (mediaRecorderRef.current && isRecording) {
+            mediaRecorderRef.current.stop();
+            setIsRecording(false);
+            toast({ title: "Recording stopped", description: "Your voice note has been sent." });
+        }
+    };
+
+    const handleMicClick = () => {
+        if (isRecording) {
+            stopRecording();
+        } else {
+            startRecording();
+        }
     };
 
     return (
@@ -136,7 +198,8 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
                             <AvatarFallback>{msg.from === 'agent' ? 'A' : msg.from === 'admin' ? 'S' : thread.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div className={cn('p-3 rounded-lg max-w-xs lg:max-w-md', msg.from === 'agent' ? 'bg-primary text-primary-foreground' : 'bg-background border')}>
-                            <p className="text-sm">{msg.text}</p>
+                             {msg.text && <p className="text-sm">{msg.text}</p>}
+                            {msg.audioUrl && <audio src={msg.audioUrl} controls className="max-w-full" />}
                             <p className="text-xs text-right mt-1 opacity-70">{msg.time}</p>
                         </div>
                     </div>
@@ -152,7 +215,7 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
                         className="flex-1" 
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSendMessage(newMessage)}
                     />
                      <Button size="icon" variant="ghost" asChild>
                         <label htmlFor="file-upload" className="cursor-pointer">
@@ -160,8 +223,10 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
                             <input id="file-upload" type="file" className="hidden" />
                         </label>
                     </Button>
-                    <Button size="icon" variant="ghost"><Mic /></Button>
-                    <Button onClick={handleSendMessage}><Send /></Button>
+                    <Button size="icon" variant="ghost" onClick={handleMicClick} className={cn(isRecording && "text-destructive")}>
+                         {isRecording ? <StopCircle /> : <Mic />}
+                    </Button>
+                    <Button onClick={() => handleSendMessage(newMessage)}><Send /></Button>
                 </div>
             </CardFooter>
         </div>
