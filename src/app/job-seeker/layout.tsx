@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, type ReactNode } from 'react';
@@ -8,7 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Footer } from '@/components/footer';
 
 export default function JobSeekerLayout({ children }: { children: ReactNode }) {
-  const { user, isProfileComplete, seekerProfile } = useAuth();
+  const { user, seekerProfile } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -29,16 +30,14 @@ export default function JobSeekerLayout({ children }: { children: ReactNode }) {
       if (user.role === 'unselected' && pathname !== '/job-seeker/home') {
           router.replace('/job-seeker/home');
       } else if (user.role === 'jobSeeker') {
-        if (!isProfileComplete && !pathname.startsWith('/job-seeker/profile')) {
-          router.replace('/job-seeker/profile');
+        if (!seekerProfile && !pathname.startsWith('/job-seeker/dashboard/my-profile')) {
+          router.replace('/job-seeker/dashboard/my-profile');
         }
       }
     }
 
-  }, [user, isProfileComplete, seekerProfile, router, pathname]);
+  }, [user, seekerProfile, router, pathname]);
   
-  // If the user role is one handled by another layout, render a loader
-  // to prevent flicker while the correct layout takes over.
   if (!user || user.role === 'recruiter' || user.role === 'admin') {
     return (
       <div className="min-h-screen bg-background">
@@ -47,8 +46,8 @@ export default function JobSeekerLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  // If profile is not complete, just show the form
-  if (user.role === 'jobSeeker' && !isProfileComplete) {
+  // If profile is not created yet, just show the form
+  if (user.role === 'jobSeeker' && !seekerProfile) {
       return (
          <div className="min-h-screen flex flex-col bg-white">
             <Header />
@@ -60,8 +59,8 @@ export default function JobSeekerLayout({ children }: { children: ReactNode }) {
       )
   }
 
-  // If on the home page or review page, don't show the dashboard layout
-  if (pathname === '/job-seeker/home' || pathname === '/job-seeker/review' || pathname === '/job-seeker/profile/verify') {
+  // If on the home page, don't show the dashboard layout
+  if (pathname === '/job-seeker/home') {
        return (
         <div className="min-h-screen flex flex-col bg-white">
           <Header />
@@ -75,3 +74,5 @@ export default function JobSeekerLayout({ children }: { children: ReactNode }) {
 
   return <>{children}</>;
 }
+
+    

@@ -26,6 +26,8 @@ export default function LoginPage() {
       // Handle all other roles (+91 country code users)
       if (user.role === 'unselected') {
          router.replace('/job-seeker/home');
+      } else if (user.role === 'jobSeeker') {
+        router.replace('/job-seeker/dashboard');
       } else if (isProfileComplete) {
           let dashboardPath = '/job-seeker/dashboard'; // default for jobSeeker
           if (user.role === 'agent') {
@@ -35,7 +37,7 @@ export default function LoginPage() {
           }
           router.replace(dashboardPath);
       } else { // Profile is not complete
-          let profilePath = '/job-seeker/profile'; // default for jobSeeker
+          let profilePath = '/job-seeker/dashboard/my-profile'; // default for jobSeeker
           if (user.role === 'agent') {
             profilePath = '/job-seeker/agent/profile';
           } else if (user.role === 'subAgent') {
@@ -59,3 +61,5 @@ export default function LoginPage() {
     </main>
   );
 }
+
+    
