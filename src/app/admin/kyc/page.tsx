@@ -60,7 +60,7 @@ export default function AdminKycPage() {
     return (
         <Card className="h-[calc(100vh-8rem)]">
              <CardHeader>
-                <CardTitle>KYC & Compliance</CardTitle>
+                <CardTitle>KYC &amp; Compliance</CardTitle>
                 <CardDescription>Review and verify user identity documents to maintain platform security.</CardDescription>
             </CardHeader>
             <CardContent className="h-[calc(100%-6rem)]">
