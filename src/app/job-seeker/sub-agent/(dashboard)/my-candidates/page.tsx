@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const mockCandidates = [
-    { id: 'JS-582912', name: 'Sunil Sharma', role: 'Plumber', status: 'Registered', registeredDate: '2024-08-20' },
-    { id: 'JS-673821', name: 'Kavita Singh', role: 'House Maid', status: 'Submitted to Agent', registeredDate: '2024-08-18' },
-    { id: 'JS-784910', name: 'Rajesh Kumar', role: 'Electrician', status: 'Registered', registeredDate: '2024-08-15' },
+    { id: 'JS-582912', name: 'Sunil Sharma', role: 'Plumber', verified: true, registeredDate: '2024-08-20' },
+    { id: 'JS-673821', name: 'Kavita Singh', role: 'House Maid', verified: true, registeredDate: '2024-08-18' },
+    { id: 'JS-784910', name: 'Rajesh Kumar', role: 'Electrician', verified: false, registeredDate: '2024-08-15' },
 ];
 
 
@@ -29,7 +29,7 @@ export default function SubAgentCandidatesPage() {
                                 <TableHead>Name</TableHead>
                                 <TableHead>Desired Role</TableHead>
                                 <TableHead>Registered Date</TableHead>
-                                <TableHead>Status</TableHead>
+                                <TableHead>KYC Status</TableHead>
                                 <TableHead>Actions</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -41,8 +41,8 @@ export default function SubAgentCandidatesPage() {
                                     <TableCell>{candidate.role}</TableCell>
                                     <TableCell>{candidate.registeredDate}</TableCell>
                                     <TableCell>
-                                        <Badge variant={candidate.status === 'Registered' ? 'secondary' : 'default'}>
-                                            {candidate.status}
+                                        <Badge variant={candidate.verified ? 'default' : 'destructive'}>
+                                            {candidate.verified ? 'Verified' : 'Not Verified'}
                                         </Badge>
                                     </TableCell>
                                     <TableCell>
