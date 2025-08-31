@@ -33,7 +33,7 @@ const initialMockMessages: { [key: string]: Message[] } = {
         { from: 'admin', text: 'Let me check on that for you. One moment.', time: '2h ago' },
     ],
     'sa-1': [
-        { from: 'sub-agent', text: 'Hi, I have submitted 3 new candidates for the driver role.', time: '5h ago' },
+        { from: 'sub-agent', text: 'I have submitted 3 new candidates for the driver role.', time: '5h ago' },
         { from: 'agent', text: 'Great, thanks Priya. I will review them shortly.', time: '4h ago' },
     ],
     'sa-2': [
