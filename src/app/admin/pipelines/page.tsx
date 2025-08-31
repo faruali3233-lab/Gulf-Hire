@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const mockSubmissions = [
-    { id: 'SUB-004', candidate: 'Sunita Patil', job: 'Nanny', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Hired', updated: '5d ago' },
+    { id: 'SUB-004', candidate: { name: 'Sunita Patil', id: 'JS-495821' }, job: 'Nanny', recruiter: { name: 'Private Villa', id: 'REC-927452' }, agent: 'Sanjay Patel', stage: 'Hired', updated: '5d ago' },
 ];
 
 const stages = ["Hired"];
@@ -44,7 +44,7 @@ export default function AdminPipelinesPage() {
                 <CardContent>
                     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
                         <KpiCard title="Hired Candidates" value={hiredSubmissions.length} icon={<Users className="h-4 w-4 text-muted-foreground" />} />
-                        <KpiCard title="Recruiters with Hires" value={[...new Set(hiredSubmissions.map(s => s.recruiter))].length} icon={<Briefcase className="h-4 w-4 text-muted-foreground" />} />
+                        <KpiCard title="Recruiters with Hires" value={[...new Set(hiredSubmissions.map(s => s.recruiter.name))].length} icon={<Briefcase className="h-4 w-4 text-muted-foreground" />} />
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -87,9 +87,15 @@ export default function AdminPipelinesPage() {
                                 <TableBody>
                                     {hiredSubmissions.map((sub) => (
                                         <TableRow key={sub.id}>
-                                            <TableCell className="font-medium">{sub.candidate}</TableCell>
+                                            <TableCell className="font-medium">
+                                                <div>{sub.candidate.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{sub.candidate.id}</div>
+                                            </TableCell>
                                             <TableCell>{sub.job}</TableCell>
-                                            <TableCell>{sub.recruiter}</TableCell>
+                                            <TableCell>
+                                                <div>{sub.recruiter.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{sub.recruiter.id}</div>
+                                            </TableCell>
                                             <TableCell>{sub.agent}</TableCell>
                                             <TableCell>{sub.stage}</TableCell>
                                             <TableCell>{sub.updated}</TableCell>
@@ -119,7 +125,7 @@ export default function AdminPipelinesPage() {
                                         {hiredSubmissions.filter(s => s.stage === stage).map(sub => (
                                             <Card key={sub.id}>
                                                 <CardContent className="p-3 space-y-2">
-                                                    <p className="font-medium text-sm">{sub.candidate}</p>
+                                                    <p className="font-medium text-sm">{sub.candidate.name}</p>
                                                     <p className="text-xs text-muted-foreground">{sub.job}</p>
                                                 </CardContent>
                                                 {sub.stage === 'Hired' && (
