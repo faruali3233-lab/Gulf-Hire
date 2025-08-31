@@ -21,7 +21,7 @@ export default function AgentSubAgentsPage() {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                     <div>
-                        <CardTitle>Manage Sub-Agents</CardTitle>
+                        <CardTitle>My Sub-Agents</CardTitle>
                         <CardDescription>Invite, monitor, and manage your team of sub-agents.</CardDescription>
                     </div>
                     <Button><PlusCircle className="mr-2 h-4 w-4" /> Invite Sub-Agent</Button>
