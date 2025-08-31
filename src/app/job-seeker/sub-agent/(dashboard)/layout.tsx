@@ -35,6 +35,7 @@ const NavItem = ({ href, icon, children, currentPath }: { href: string; icon: Re
 const getPageTitle = (pathname: string) => {
     const routeName = pathname.split('/').pop()?.replace(/-/g, ' ') || 'dashboard';
     if (routeName === 'my-candidates') return 'My Candidates';
+    if (routeName === 'my-profile') return 'My Profile';
     return routeName.charAt(0).toUpperCase() + routeName.slice(1);
 }
 
@@ -66,6 +67,7 @@ export default function SubAgentDashboardLayout({ children }: { children: ReactN
             <SidebarContent>
                 <SidebarMenu>
                     <NavItem href="/job-seeker/sub-agent/dashboard" icon={<LayoutDashboard />} currentPath={pathname}>Dashboard</NavItem>
+                    <NavItem href="/job-seeker/sub-agent/my-profile" icon={<UserCircle />} currentPath={pathname}>My Profile</NavItem>
                     <NavItem href="/job-seeker/sub-agent/messages" icon={<MessageSquare />} currentPath={pathname}>Messages</NavItem>
                     <NavItem href="/job-seeker/sub-agent/payments" icon={<HandCoins />} currentPath={pathname}>Payments</NavItem>
                     <NavItem href="/job-seeker/sub-agent/my-candidates" icon={<Users />} currentPath={pathname}>My Candidates</NavItem>
