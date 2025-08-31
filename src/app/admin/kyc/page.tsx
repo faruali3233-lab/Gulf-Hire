@@ -13,6 +13,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 type KycStatus = 'Pending' | 'Approved' | 'Rejected';
 
@@ -58,139 +59,147 @@ export default function AdminKycPage() {
     };
 
     return (
-        <Card className="h-[calc(100vh-8rem)]">
-             <CardHeader>
-                <CardTitle>KYC &amp; Compliance</CardTitle>
-                <CardDescription>Review and verify user identity documents to maintain platform security.</CardDescription>
-            </CardHeader>
-            <CardContent className="h-[calc(100%-6rem)]">
-                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 h-full">
-                    {/* Left Panel: List View */}
-                    <div className="md:col-span-1 lg:col-span-1 border-r pr-6 flex flex-col h-full">
-                        <div className="flex flex-wrap gap-2 mb-4">
-                            {kycTabs.map(tab => (
-                                <Button 
-                                    key={tab.role} 
-                                    variant={tab.role === 'Job Seekers' ? 'secondary' : 'outline'} 
-                                    className="relative"
-                                    disabled={!tab.enabled}
-                                >
-                                    {tab.role}
-                                    {tab.count > 0 && (
-                                        <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center">
-                                            {tab.count}
-                                        </Badge>
-                                    )}
-                                </Button>
-                            ))}
-                        </div>
-                        <div className="relative mb-4">
+        <div className="flex flex-col h-full gap-4">
+            <Card>
+                <CardHeader>
+                    <CardTitle>KYC &amp; Compliance</CardTitle>
+                    <CardDescription>Review and verify user identity documents to maintain platform security.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                        {kycTabs.map(tab => (
+                            <Button 
+                                key={tab.role} 
+                                variant={tab.role === 'Job Seekers' ? 'default' : 'outline'} 
+                                className={cn(
+                                    "relative",
+                                    tab.role === 'Job Seekers' && "bg-primary text-primary-foreground hover:bg-primary/90"
+                                )}
+                                disabled={!tab.enabled}
+                            >
+                                {tab.role}
+                                {tab.count > 0 && (
+                                    <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center">
+                                        {tab.count}
+                                    </Badge>
+                                )}
+                            </Button>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 flex-1">
+                {/* Left Panel: List View */}
+                <Card className="md:col-span-1 lg:col-span-1 flex flex-col h-full">
+                    <CardHeader className="p-4">
+                        <div className="relative">
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                             <Input placeholder="Search by name or ID..." className="pl-8" />
                         </div>
-                        <div className="flex-1 overflow-y-auto space-y-2">
-                             {submissions.map(sub => (
-                                <Card key={sub.id} className={`p-3 cursor-pointer ${selectedSubmission?.id === sub.id ? 'bg-muted ring-2 ring-primary' : 'hover:bg-muted/50'}`} onClick={() => setSelectedSubmission(sub)}>
-                                    <div className="flex items-center gap-3">
-                                        <Avatar className="h-10 w-10">
-                                            <AvatarImage src={sub.avatar} />
-                                            <AvatarFallback>{sub.name.charAt(0)}</AvatarFallback>
-                                        </Avatar>
-                                        <div className="flex-1">
-                                            <p className="font-semibold text-sm">{sub.name}</p>
-                                            <p className="text-xs text-muted-foreground font-mono">{sub.id}</p>
-                                        </div>
-                                        <StatusBadge status={sub.status} />
+                    </CardHeader>
+                    <CardContent className="p-2 flex-1 overflow-y-auto space-y-2">
+                         {submissions.map(sub => (
+                            <Card key={sub.id} className={`p-3 cursor-pointer ${selectedSubmission?.id === sub.id ? 'bg-muted ring-2 ring-primary' : 'hover:bg-muted/50'}`} onClick={() => setSelectedSubmission(sub)}>
+                                <div className="flex items-center gap-3">
+                                    <Avatar className="h-10 w-10">
+                                        <AvatarImage src={sub.avatar} />
+                                        <AvatarFallback>{sub.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div className="flex-1">
+                                        <p className="font-semibold text-sm">{sub.name}</p>
+                                        <p className="text-xs text-muted-foreground font-mono">{sub.id}</p>
                                     </div>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Right Panel: Profile Review */}
-                    <div className="md:col-span-2 lg:col-span-3 h-full overflow-y-auto">
-                        {selectedSubmission ? (
-                            <Card className="h-full flex flex-col">
-                                <CardHeader>
-                                    <div className="flex items-center gap-4">
-                                        <Avatar className="h-16 w-16">
-                                            <AvatarImage src={selectedSubmission.avatar} />
-                                            <AvatarFallback>{selectedSubmission.name.charAt(0)}</AvatarFallback>
-                                        </Avatar>
-                                        <div>
-                                            <CardTitle className="text-xl">{selectedSubmission.name}</CardTitle>
-                                            <CardDescription>Submitted: {selectedSubmission.submittedAt}</CardDescription>
-                                        </div>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="flex-1 space-y-6">
-                                    <Separator />
-                                     <div>
-                                        <h3 className="font-semibold mb-2">Personal Details</h3>
-                                        <div className="text-sm space-y-2">
-                                            <p><strong>Age:</strong> {selectedSubmission.age}</p>
-                                            <p><strong>DOB:</strong> {selectedSubmission.dob}</p>
-                                            <p><strong>Phone:</strong> {selectedSubmission.phone}</p>
-                                            <p><strong>Aadhaar (last 4):</strong> {selectedSubmission.aadhaar}</p>
-                                        </div>
-                                    </div>
-                                    <Separator />
-                                    <div>
-                                        <h3 className="font-semibold mb-2">Submitted Documents</h3>
-                                        <div className="space-y-2">
-                                             {selectedSubmission.docs.map(doc => (
-                                                <div key={doc.name} className="flex items-center justify-between p-2 border rounded-md">
-                                                    <div className="flex items-center gap-2">
-                                                        <FileText className="h-4 w-4 text-muted-foreground" />
-                                                        <span className="text-sm font-medium">{doc.name}</span>
-                                                    </div>
-                                                    <Button variant="outline" size="sm" asChild>
-                                                        <a href={doc.url} target="_blank" rel="noopener noreferrer">
-                                                            <Download className="h-3 w-3 mr-2" /> View
-                                                        </a>
-                                                    </Button>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </CardContent>
-                                <CardFooter className="bg-muted/50 p-4 border-t flex justify-end gap-2">
-                                    <AlertDialog>
-                                        <AlertDialogTrigger asChild>
-                                            <Button variant="destructive">Reject</Button>
-                                        </AlertDialogTrigger>
-                                        <AlertDialogContent>
-                                            <AlertDialogHeader>
-                                                <AlertDialogTitle>Reject KYC Submission?</AlertDialogTitle>
-                                                <AlertDialogDescription>
-                                                    Please provide a reason for rejecting {selectedSubmission.name}'s submission. This will be shared with them.
-                                                </AlertDialogDescription>
-                                            </AlertDialogHeader>
-                                            <div className="space-y-2">
-                                                <Label htmlFor="rejection-reason">Rejection Reason</Label>
-                                                <Textarea id="rejection-reason" placeholder="e.g., Uploaded document is not clear." />
-                                            </div>
-                                            <AlertDialogFooter>
-                                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                <AlertDialogAction onClick={() => handleStatusChange(selectedSubmission.id, 'Rejected')}>Confirm Rejection</AlertDialogAction>
-                                            </AlertDialogFooter>
-                                        </AlertDialogContent>
-                                    </AlertDialog>
-                                    <Button onClick={() => handleStatusChange(selectedSubmission.id, 'Approved')}>Approve</Button>
-                                </CardFooter>
-                            </Card>
-                        ) : (
-                             <div className="flex items-center justify-center h-full text-center text-muted-foreground">
-                                <div>
-                                    <ShieldCheck className="h-16 w-16 mx-auto mb-4" />
-                                    <h3 className="text-lg font-semibold">Select a submission to review</h3>
-                                    <p>Choose a user from the list on the left to view their KYC details.</p>
+                                    <StatusBadge status={sub.status} />
                                 </div>
+                            </Card>
+                        ))}
+                    </CardContent>
+                </Card>
+
+                {/* Right Panel: Profile Review */}
+                <div className="md:col-span-2 lg:col-span-3 h-full overflow-y-auto">
+                    {selectedSubmission ? (
+                        <Card className="h-full flex flex-col">
+                            <CardHeader>
+                                <div className="flex items-center gap-4">
+                                    <Avatar className="h-16 w-16">
+                                        <AvatarImage src={selectedSubmission.avatar} />
+                                        <AvatarFallback>{selectedSubmission.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div>
+                                        <CardTitle className="text-xl">{selectedSubmission.name}</CardTitle>
+                                        <CardDescription>Submitted: {selectedSubmission.submittedAt}</CardDescription>
+                                    </div>
+                                </div>
+                            </CardHeader>
+                            <CardContent className="flex-1 space-y-6">
+                                <Separator />
+                                 <div>
+                                    <h3 className="font-semibold mb-2">Personal Details</h3>
+                                    <div className="text-sm space-y-2">
+                                        <p><strong>Age:</strong> {selectedSubmission.age}</p>
+                                        <p><strong>DOB:</strong> {selectedSubmission.dob}</p>
+                                        <p><strong>Phone:</strong> {selectedSubmission.phone}</p>
+                                        <p><strong>Aadhaar (last 4):</strong> {selectedSubmission.aadhaar}</p>
+                                    </div>
+                                </div>
+                                <Separator />
+                                <div>
+                                    <h3 className="font-semibold mb-2">Submitted Documents</h3>
+                                    <div className="space-y-2">
+                                         {selectedSubmission.docs.map(doc => (
+                                            <div key={doc.name} className="flex items-center justify-between p-2 border rounded-md">
+                                                <div className="flex items-center gap-2">
+                                                    <FileText className="h-4 w-4 text-muted-foreground" />
+                                                    <span className="text-sm font-medium">{doc.name}</span>
+                                                </div>
+                                                <Button variant="outline" size="sm" asChild>
+                                                    <a href={doc.url} target="_blank" rel="noopener noreferrer">
+                                                        <Download className="h-3 w-3 mr-2" /> View
+                                                    </a>
+                                                </Button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </CardContent>
+                            <CardFooter className="bg-muted/50 p-4 border-t flex justify-end gap-2">
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="destructive">Reject</Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>Reject KYC Submission?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                Please provide a reason for rejecting {selectedSubmission.name}'s submission. This will be shared with them.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="rejection-reason">Rejection Reason</Label>
+                                            <Textarea id="rejection-reason" placeholder="e.g., Uploaded document is not clear." />
+                                        </div>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleStatusChange(selectedSubmission.id, 'Rejected')}>Confirm Rejection</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                                <Button onClick={() => handleStatusChange(selectedSubmission.id, 'Approved')}>Approve</Button>
+                            </CardFooter>
+                        </Card>
+                    ) : (
+                         <Card className="h-full flex items-center justify-center text-center text-muted-foreground">
+                            <div>
+                                <ShieldCheck className="h-16 w-16 mx-auto mb-4" />
+                                <h3 className="text-lg font-semibold">Select a submission to review</h3>
+                                <p>Choose a user from the list on the left to view their KYC details.</p>
                             </div>
-                        )}
-                    </div>
+                        </Card>
+                    )}
                 </div>
-            </CardContent>
-        </Card>
+            </div>
+        </div>
     );
 }
