@@ -36,7 +36,7 @@ type Thread = typeof initialMockThreads[keyof typeof initialMockThreads];
 
 // List View Component
 const ConversationList = ({ onSelectThread }: { onSelectThread: (thread: Thread) => void }) => {
-    const [activeTab, setActiveTab] = useState<'admin' | 'sub-agents'>('admin');
+    const [activeTab, setActiveTab] = useState<'admin' | 'sub-agents'>('sub-agents');
     const subAgentThreads = Object.values(initialMockThreads).filter(t => t.type === 'sub-agent');
     const adminThread = initialMockThreads.admin;
 
@@ -168,13 +168,18 @@ export default function AgentMessagesPage() {
     const [messages, setMessages] = useState(initialMockMessages);
     
     return (
-        <Card className="h-[calc(100vh-10rem)]">
-            {!activeChat ? (
-                <ConversationList onSelectThread={setActiveChat} />
-            ) : (
-                <ChatView thread={activeChat} onBack={() => setActiveChat(null)} messages={messages} setMessages={setMessages} />
-            )}
+        <Card className="h-[calc(100vh-10rem)] flex flex-col">
+             <CardHeader>
+                <CardTitle>Chat Section</CardTitle>
+                <CardDescription>Communicate with Admin and your Sub-Agents.</CardDescription>
+            </CardHeader>
+            <div className="flex-1 overflow-hidden">
+                {!activeChat ? (
+                    <ConversationList onSelectThread={setActiveChat} />
+                ) : (
+                    <ChatView thread={activeChat} onBack={() => setActiveChat(null)} messages={messages} setMessages={setMessages} />
+                )}
+            </div>
         </Card>
     );
 }
-
