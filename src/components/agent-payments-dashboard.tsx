@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu";
-import { ChevronDown, Download, CheckCircle, Clock, AlertTriangle, FileText, User } from "lucide-react";
+import { ChevronDown, Download, CheckCircle, Clock, AlertTriangle, FileText, User, Inbox, ShieldCheck } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Input } from './ui/input';
@@ -73,124 +73,136 @@ export function AgentPaymentsDashboard() {
                 </CardContent>
             </Card>
             <Card>
-            <CardHeader>
-                <CardTitle>Payments & Compliance</CardTitle>
-                <CardDescription>Send funds, track all transactions, and verify payment receipts from your sub-agents.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Tabs defaultValue="history">
-                    <TabsList className="grid w-full grid-cols-5">
-                        <TabsTrigger value="history">Payment History</TabsTrigger>
-                        <TabsTrigger value="send">Send Money</TabsTrigger>
-                        <TabsTrigger value="request">Request from Admin</TabsTrigger>
-                        <TabsTrigger value="verify_receipts">Receipts Verification <Badge className="ml-2">1</Badge></TabsTrigger>
-                        <TabsTrigger value="subagent_requests">Sub-Agent Requests <Badge className="ml-2">1</Badge></TabsTrigger>
-                    </TabsList>
-                    
-                    <TabsContent value="history" className="mt-6">
-                        <div className="flex flex-wrap items-center gap-4 mb-6">
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild><Button variant="outline">Status <ChevronDown className="ml-2 h-4 w-4" /></Button></DropdownMenuTrigger>
-                            </DropdownMenu>
-                             <DropdownMenu>
-                                <DropdownMenuTrigger asChild><Button variant="outline">User <ChevronDown className="ml-2 h-4 w-4" /></Button></DropdownMenuTrigger>
-                            </DropdownMenu>
-                            <div className="ml-auto">
-                                <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Export CSV</Button>
+                <CardHeader>
+                    <CardTitle>Payments & Transactions</CardTitle>
+                    <CardDescription>Send funds, track all transactions, and manage your account.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Tabs defaultValue="history">
+                        <TabsList className="grid w-full grid-cols-3">
+                            <TabsTrigger value="history">Payment History</TabsTrigger>
+                            <TabsTrigger value="send">Send Money</TabsTrigger>
+                            <TabsTrigger value="request">Request from Admin</TabsTrigger>
+                        </TabsList>
+                        
+                        <TabsContent value="history" className="mt-6">
+                            <div className="flex flex-wrap items-center gap-4 mb-6">
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild><Button variant="outline">Status <ChevronDown className="ml-2 h-4 w-4" /></Button></DropdownMenuTrigger>
+                                </DropdownMenu>
+                                 <DropdownMenu>
+                                    <DropdownMenuTrigger asChild><Button variant="outline">User <ChevronDown className="ml-2 h-4 w-4" /></Button></DropdownMenuTrigger>
+                                </DropdownMenu>
+                                <div className="ml-auto">
+                                    <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Export CSV</Button>
+                                </div>
                             </div>
-                        </div>
-                        <div className="border rounded-md">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Date</TableHead>
-                                        <TableHead>Transaction ID</TableHead>
-                                        <TableHead>From → To</TableHead>
-                                        <TableHead>Amount</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead>Receipt</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {mockTransactions.map((tx) => (
-                                        <TableRow key={tx.id}>
-                                            <TableCell>{tx.date}</TableCell>
-                                            <TableCell className="font-mono text-xs">{tx.id}</TableCell>
-                                            <TableCell>
-                                                <div className="font-medium">{tx.from}</div>
-                                                <div className="text-muted-foreground">{tx.to}</div>
-                                            </TableCell>
-                                            <TableCell className="font-semibold text-primary">{tx.amount}</TableCell>
-                                            <TableCell><StatusBadge status={tx.status} /></TableCell>
-                                            <TableCell>
-                                                <Button variant="ghost" size="icon" asChild>
-                                                    <a href={tx.receipt}><FileText className="h-4 w-4" /></a>
-                                                </Button>
-                                            </TableCell>
+                            <div className="border rounded-md">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Date</TableHead>
+                                            <TableHead>Transaction ID</TableHead>
+                                            <TableHead>From → To</TableHead>
+                                            <TableHead>Amount</TableHead>
+                                            <TableHead>Status</TableHead>
+                                            <TableHead>Receipt</TableHead>
                                         </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {mockTransactions.map((tx) => (
+                                            <TableRow key={tx.id}>
+                                                <TableCell>{tx.date}</TableCell>
+                                                <TableCell className="font-mono text-xs">{tx.id}</TableCell>
+                                                <TableCell>
+                                                    <div className="font-medium">{tx.from}</div>
+                                                    <div className="text-muted-foreground">{tx.to}</div>
+                                                </TableCell>
+                                                <TableCell className="font-semibold text-primary">{tx.amount}</TableCell>
+                                                <TableCell><StatusBadge status={tx.status} /></TableCell>
+                                                <TableCell>
+                                                    <Button variant="ghost" size="icon" asChild>
+                                                        <a href={tx.receipt}><FileText className="h-4 w-4" /></a>
+                                                    </Button>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </TabsContent>
+
+                        <TabsContent value="send" className="mt-6">
+                            <Card className="max-w-2xl mx-auto">
+                                <CardHeader>
+                                    <CardTitle>Send Money to Sub-Agent</CardTitle>
+                                    <CardDescription>Transfer funds for candidate medicals, processing fees, etc. from your available balance.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="recipient">Recipient</Label>
+                                        <Select>
+                                            <SelectTrigger id="recipient">
+                                                <SelectValue placeholder="Select a sub-agent..." />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="priya">Priya Sharma (SA-638492)</SelectItem>
+                                                <SelectItem value="rajesh">Rajesh Gupta (SA-784512)</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="space-y-2">
+                                         <Label htmlFor="amount">Amount (₹)</Label>
+                                         <Input id="amount" type="number" placeholder="e.g., 5000" />
+                                    </div>
+                                     <div className="space-y-2">
+                                         <Label htmlFor="notes">Notes (Optional)</Label>
+                                         <Textarea id="notes" placeholder="e.g., For Ravi Kumar's medical exam" />
+                                    </div>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button size="lg">Send Payment</Button>
+                                </CardFooter>
+                            </Card>
+                        </TabsContent>
+
+                        <TabsContent value="request" className="mt-6">
+                            <Card className="max-w-2xl mx-auto">
+                                <CardHeader>
+                                    <CardTitle>Request Funds from Admin</CardTitle>
+                                    <CardDescription>Submit a request for funds to cover upcoming candidate expenses.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                     <div className="space-y-2">
+                                         <Label htmlFor="request-amount">Amount (₹)</Label>
+                                         <Input id="request-amount" type="number" placeholder="e.g., 100000" />
+                                    </div>
+                                     <div className="space-y-2">
+                                         <Label htmlFor="request-notes">Notes / Justification</Label>
+                                         <Textarea id="request-notes" placeholder="e.g., Advance for 10 new candidates for Emaar project." />
+                                    </div>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button size="lg">Submit Request</Button>
+                                </CardFooter>
+                            </Card>
+                        </TabsContent>
+                    </Tabs>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Sub-Agent Compliance Center</CardTitle>
+                    <CardDescription>Manage incoming requests and receipts from your sub-agents.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-8">
+                     <div>
+                        <div className="flex items-center gap-2 mb-4">
+                           <ShieldCheck className="h-5 w-5 text-muted-foreground" />
+                           <h3 className="text-lg font-semibold">Receipts Verification</h3>
+                           <Badge variant="destructive">{mockReceipts.filter(r => r.status === 'Pending').length}</Badge>
                         </div>
-                    </TabsContent>
-
-                    <TabsContent value="send" className="mt-6">
-                        <Card className="max-w-2xl mx-auto">
-                            <CardHeader>
-                                <CardTitle>Send Money to Sub-Agent</CardTitle>
-                                <CardDescription>Transfer funds for candidate medicals, processing fees, etc. from your available balance.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label htmlFor="recipient">Recipient</Label>
-                                    <Select>
-                                        <SelectTrigger id="recipient">
-                                            <SelectValue placeholder="Select a sub-agent..." />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="priya">Priya Sharma (SA-638492)</SelectItem>
-                                            <SelectItem value="rajesh">Rajesh Gupta (SA-784512)</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                                <div className="space-y-2">
-                                     <Label htmlFor="amount">Amount (₹)</Label>
-                                     <Input id="amount" type="number" placeholder="e.g., 5000" />
-                                </div>
-                                 <div className="space-y-2">
-                                     <Label htmlFor="notes">Notes (Optional)</Label>
-                                     <Textarea id="notes" placeholder="e.g., For Ravi Kumar's medical exam" />
-                                </div>
-                            </CardContent>
-                            <CardFooter>
-                                <Button size="lg">Send Payment</Button>
-                            </CardFooter>
-                        </Card>
-                    </TabsContent>
-
-                    <TabsContent value="request" className="mt-6">
-                        <Card className="max-w-2xl mx-auto">
-                            <CardHeader>
-                                <CardTitle>Request Funds from Admin</CardTitle>
-                                <CardDescription>Submit a request for funds to cover upcoming candidate expenses.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                 <div className="space-y-2">
-                                     <Label htmlFor="request-amount">Amount (₹)</Label>
-                                     <Input id="request-amount" type="number" placeholder="e.g., 100000" />
-                                </div>
-                                 <div className="space-y-2">
-                                     <Label htmlFor="request-notes">Notes / Justification</Label>
-                                     <Textarea id="request-notes" placeholder="e.g., Advance for 10 new candidates for Emaar project." />
-                                </div>
-                            </CardContent>
-                            <CardFooter>
-                                <Button size="lg">Submit Request</Button>
-                            </CardFooter>
-                        </Card>
-                    </TabsContent>
-                    
-                    <TabsContent value="verify_receipts" className="mt-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {mockReceipts.map(receipt => (
                                 <Card key={receipt.id}>
@@ -213,11 +225,20 @@ export function AgentPaymentsDashboard() {
                                     )}
                                 </Card>
                             ))}
+                             {mockReceipts.length === 0 && (
+                                <div className="col-span-full text-center text-muted-foreground py-12">
+                                    <p>No receipts pending verification.</p>
+                                </div>
+                            )}
                         </div>
-                    </TabsContent>
-
-                     <TabsContent value="subagent_requests" className="mt-6">
-                        <div className="border rounded-md">
+                    </div>
+                    <div>
+                        <div className="flex items-center gap-2 mb-4">
+                           <Inbox className="h-5 w-5 text-muted-foreground" />
+                           <h3 className="text-lg font-semibold">Sub-Agent Requests</h3>
+                            <Badge variant="destructive">{mockRequests.length}</Badge>
+                        </div>
+                         <div className="border rounded-md">
                             <Table>
                                 <TableHeader>
                                     <TableRow>
@@ -239,9 +260,9 @@ export function AgentPaymentsDashboard() {
                                             <TableCell className="font-semibold">{req.amount}</TableCell>
                                             <TableCell className="text-muted-foreground">{req.purpose}</TableCell>
                                             <TableCell className="text-right">
-                                                <div className="flex flex-col gap-2 items-end">
-                                                    <Button size="sm" onClick={() => handleRequestAction('Approved', req.id)}>Approve</Button>
+                                                <div className="flex flex-col sm:flex-row justify-end gap-2">
                                                     <Button size="sm" variant="destructive" onClick={() => handleRequestAction('Rejected', req.id)}>Reject</Button>
+                                                    <Button size="sm" onClick={() => handleRequestAction('Approved', req.id)}>Approve</Button>
                                                 </div>
                                             </TableCell>
                                         </TableRow>
@@ -256,11 +277,9 @@ export function AgentPaymentsDashboard() {
                                 </TableBody>
                             </Table>
                         </div>
-                    </TabsContent>
-
-                </Tabs>
-            </CardContent>
-        </Card>
+                    </div>
+                </CardContent>
+            </Card>
         </div>
     );
 }
