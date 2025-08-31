@@ -1,3 +1,4 @@
+
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -5,6 +6,7 @@ import { Search } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const mockUsers = [
     { id: 'JS-183649', name: 'Ravi Kumar', phone: '+91 9876543210', kyc: 'Verified', profilePct: '100%', created: '2024-08-15' },
@@ -74,7 +76,9 @@ export default function AdminUsersRoot() {
                                             <TableCell>{user.profilePct}</TableCell>
                                             <TableCell>{user.created}</TableCell>
                                             <TableCell>
-                                                <Button variant="ghost" size="sm">View</Button>
+                                                <Button variant="ghost" size="sm" asChild>
+                                                    <Link href={`/admin/users/job-seeker/${user.id}`}>View</Link>
+                                                </Button>
                                             </TableCell>
                                         </TableRow>
                                     ))}
@@ -118,7 +122,9 @@ export default function AdminUsersRoot() {
                                             <TableCell>{user.candidates}</TableCell>
                                             <TableCell>{user.created}</TableCell>
                                             <TableCell>
-                                                <Button variant="ghost" size="sm">View</Button>
+                                                 <Button variant="ghost" size="sm" asChild>
+                                                    <Link href={`/admin/users/agent/${user.id}`}>View</Link>
+                                                </Button>
                                             </TableCell>
                                         </TableRow>
                                     ))}
@@ -162,7 +168,9 @@ export default function AdminUsersRoot() {
                                             <TableCell>{user.receiptsPending}</TableCell>
                                             <TableCell>{user.created}</TableCell>
                                             <TableCell>
-                                                <Button variant="ghost" size="sm">View</Button>
+                                                <Button variant="ghost" size="sm" asChild>
+                                                    <Link href={`/admin/users/sub-agent/${user.id}`}>View</Link>
+                                                </Button>
                                             </TableCell>
                                         </TableRow>
                                     ))}
@@ -201,7 +209,9 @@ export default function AdminUsersRoot() {
                                             <TableCell>{user.jobsToday}</TableCell>
                                             <TableCell>{user.created}</TableCell>
                                             <TableCell>
-                                                <Button variant="ghost" size="sm">View</Button>
+                                                <Button variant="ghost" size="sm" asChild>
+                                                    <Link href={`/admin/users/recruiter/${user.id}`}>View</Link>
+                                                </Button>
                                             </TableCell>
                                         </TableRow>
                                     ))}

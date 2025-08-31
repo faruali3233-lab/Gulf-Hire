@@ -1,0 +1,62 @@
+
+"use client";
+import { useParams } from 'next/navigation';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+
+const mockSubAgents: { [key: string]: any } = {
+    'SA-63849275': { id: 'SA-63849275', name: 'Manoj Verma', phone: '+91 9876543212', kyc: 'Verified', parentAgent: 'Sanjay Patel', candidates: 5, receiptsPending: 1, created: '2024-08-13' },
+};
+
+const DetailRow = ({ label, value }: { label: string, value: React.ReactNode }) => (
+    <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">{label}</span><span className="font-medium text-right">{value}</span></div>
+);
+
+export default function AdminSubAgentDetailPage() {
+    const params = useParams();
+    const userId = params.id as string;
+    const user = mockSubAgents[userId];
+
+    if (!user) {
+        return <p>Sub-Agent not found.</p>;
+    }
+
+    return (
+        <Card>
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                    <Avatar className="h-16 w-16">
+                        <AvatarImage src={`https://i.pravatar.cc/150?u=${user.id}`} />
+                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <CardTitle className="text-2xl">{user.name}</CardTitle>
+                        <CardDescription>{user.id}</CardDescription>
+                    </div>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                    <div>
+                         <h3 className="font-semibold mb-2">Details</h3>
+                         <DetailRow label="Phone" value={user.phone} />
+                         <DetailRow label="KYC Status" value={<Badge variant={user.kyc === 'Verified' ? 'default' : 'secondary'}>{user.kyc}</Badge>} />
+                         <DetailRow label="Parent Agent" value={user.parentAgent} />
+                         <DetailRow label="Member Since" value={user.created} />
+                    </div>
+                    <div>
+                        <h3 className="font-semibold mb-2">Activity</h3>
+                        <DetailRow label="Candidates" value={user.candidates} />
+                        <DetailRow label="Pending Receipts" value={user.receiptsPending} />
+                    </div>
+                </div>
+                <div className="mt-6 flex gap-2">
+                    <Button>Message</Button>
+                    <Button variant="destructive">Suspend</Button>
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
