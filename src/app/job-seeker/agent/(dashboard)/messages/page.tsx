@@ -3,7 +3,7 @@
 
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, Send, Paperclip, User, Settings, Users, ArrowLeft } from "lucide-react";
+import { Search, Send, Paperclip, User, Settings, Users, ArrowLeft, Mic } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -147,7 +147,6 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
             </CardContent>
             <CardFooter className="p-4 border-t">
                  <div className="flex items-center gap-2 w-full">
-                    <Button size="icon" variant="ghost"><Paperclip /></Button>
                     <Input 
                         placeholder="Type a message..." 
                         className="flex-1" 
@@ -155,6 +154,13 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                     />
+                     <Button size="icon" variant="ghost" asChild>
+                        <label htmlFor="file-upload" className="cursor-pointer">
+                            <Paperclip />
+                            <input id="file-upload" type="file" className="hidden" />
+                        </label>
+                    </Button>
+                    <Button size="icon" variant="ghost"><Mic /></Button>
                     <Button onClick={handleSendMessage}><Send /></Button>
                 </div>
             </CardFooter>
