@@ -82,7 +82,7 @@ export function AgentPaymentsDashboard() {
                         <TabsList className="grid w-full grid-cols-3">
                             <TabsTrigger value="history">Payment History</TabsTrigger>
                             <TabsTrigger value="send">Send Money</TabsTrigger>
-                            <TabsTrigger value="request">Request from Admin</TabsTrigger>
+                            <TabsTrigger value="request">Payment Reminder</TabsTrigger>
                         </TabsList>
                         
                         <TabsContent value="history" className="mt-6">
@@ -169,21 +169,21 @@ export function AgentPaymentsDashboard() {
                         <TabsContent value="request" className="mt-6">
                             <Card className="max-w-2xl mx-auto">
                                 <CardHeader>
-                                    <CardTitle>Request Funds from Admin</CardTitle>
-                                    <CardDescription>Submit a request for funds to cover upcoming candidate expenses.</CardDescription>
+                                    <CardTitle>Send Payment Reminder to Admin</CardTitle>
+                                    <CardDescription>If you have pending funds request, you can send a reminder to the admin.</CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                      <div className="space-y-2">
-                                         <Label htmlFor="request-amount">Amount (₹)</Label>
+                                         <Label htmlFor="request-amount">Amount to Remind (₹)</Label>
                                          <Input id="request-amount" type="number" placeholder="e.g., 100000" />
                                     </div>
                                      <div className="space-y-2">
                                          <Label htmlFor="request-notes">Notes / Justification</Label>
-                                         <Textarea id="request-notes" placeholder="e.g., Advance for 10 new candidates for Emaar project." />
+                                         <Textarea id="request-notes" placeholder="e.g., Reminder for advance for 10 new candidates for Emaar project." />
                                     </div>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button size="lg">Submit Request</Button>
+                                    <Button size="lg">Send Reminder</Button>
                                 </CardFooter>
                             </Card>
                         </TabsContent>
