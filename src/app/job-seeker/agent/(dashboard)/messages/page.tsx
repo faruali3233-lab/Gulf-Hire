@@ -1,9 +1,9 @@
 
 "use client";
 
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, Send, Paperclip, User, Settings, UserSquare, Users } from "lucide-react";
+import { Search, Send, Paperclip, User, Settings, Users, ArrowLeft } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -32,166 +32,149 @@ const initialMockMessages: { [key: string]: { from: 'agent' | 'admin' | 'sub-age
     ]
 };
 
-export default function AgentMessagesPage() {
+type Thread = typeof initialMockThreads[keyof typeof initialMockThreads];
+
+// List View Component
+const ConversationList = ({ onSelectThread }: { onSelectThread: (thread: Thread) => void }) => {
     const [activeTab, setActiveTab] = useState<'admin' | 'sub-agents'>('admin');
-    const [selectedThreadId, setSelectedThreadId] = useState('admin');
-    const [messages, setMessages] = useState(initialMockMessages);
-    const [newMessage, setNewMessage] = useState("");
-    
-    const selectedThread = initialMockThreads[selectedThreadId as keyof typeof initialMockThreads];
-    
     const subAgentThreads = Object.values(initialMockThreads).filter(t => t.type === 'sub-agent');
     const adminThread = initialMockThreads.admin;
 
+    return (
+        <div className="flex flex-col h-full">
+            <div className="p-4 border-b">
+                 <div className="flex bg-muted p-1 rounded-md">
+                    <Button
+                        onClick={() => setActiveTab('admin')}
+                        variant={activeTab === 'admin' ? 'default' : 'ghost'}
+                        className="flex-1 justify-center data-[variant=default]:bg-primary"
+                    >
+                        <Settings className="mr-2 h-4 w-4" />
+                        Admin
+                    </Button>
+                    <Button
+                        onClick={() => setActiveTab('sub-agents')}
+                        variant={activeTab === 'sub-agents' ? 'default' : 'ghost'}
+                        className="flex-1 justify-center data-[variant=default]:bg-primary"
+                    >
+                        <Users className="mr-2 h-4 w-4" />
+                        Sub-Agents
+                    </Button>
+                </div>
+            </div>
+             <div className="p-4 border-b">
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input placeholder="Search conversations..." className="pl-8" />
+                </div>
+            </div>
+            <CardContent className="p-2 flex-1 overflow-y-auto space-y-1">
+                {activeTab === 'admin' && (
+                    <div onClick={() => onSelectThread(adminThread)} className="p-3 rounded-md cursor-pointer flex items-center gap-3 hover:bg-muted/50">
+                        <Avatar className="h-10 w-10"><AvatarFallback><Settings /></AvatarFallback></Avatar>
+                        <div className="flex-1">
+                            <p className="font-semibold text-sm">{adminThread.name}</p>
+                            <p className="text-xs text-muted-foreground truncate">{adminThread.lastMessage}</p>
+                        </div>
+                    </div>
+                )}
+                {activeTab === 'sub-agents' && subAgentThreads.map(thread => (
+                    <div key={thread.id} onClick={() => onSelectThread(thread)} className="p-3 rounded-md cursor-pointer flex items-center gap-3 hover:bg-muted/50">
+                        <Avatar className="h-10 w-10"><AvatarFallback><User /></AvatarFallback></Avatar>
+                        <div className="flex-1">
+                            <p className="font-semibold text-sm">{thread.name}</p>
+                            <p className="text-xs text-muted-foreground truncate">{thread.lastMessage}</p>
+                        </div>
+                         {/* @ts-ignore */}
+                        <Badge variant="outline">{thread.referrals} referrals</Badge>
+                        {thread.unread > 0 && <Badge className="h-5 w-5 p-0 flex items-center justify-center">{thread.unread}</Badge>}
+                    </div>
+                ))}
+            </CardContent>
+        </div>
+    );
+};
+
+// Chat View Component
+const ChatView = ({ thread, onBack, messages, setMessages }: { 
+    thread: Thread, 
+    onBack: () => void,
+    messages: typeof initialMockMessages,
+    setMessages: React.Dispatch<React.SetStateAction<typeof initialMockMessages>>
+}) => {
+    const [newMessage, setNewMessage] = useState("");
+
     const handleSendMessage = () => {
         if (!newMessage.trim()) return;
-
-        const newMsg = {
-            from: 'agent' as const,
-            text: newMessage,
-            time: 'Just now',
-        };
-
+        const newMsg = { from: 'agent' as const, text: newMessage, time: 'Just now' };
         setMessages(prev => ({
             ...prev,
-            [selectedThreadId]: [...(prev[selectedThreadId] || []), newMsg]
+            [thread.id]: [...(prev[thread.id] || []), newMsg]
         }));
         setNewMessage("");
     };
 
-    const handleSelectThread = (threadId: string) => {
-        setSelectedThreadId(threadId);
-        // Find the thread to determine its type and set the active tab accordingly
-        const thread = initialMockThreads[threadId as keyof typeof initialMockThreads];
-        if (thread) {
-            setActiveTab(thread.type === 'admin' ? 'admin' : 'sub-agents');
-        }
-    };
-    
     return (
-        <div className="flex flex-col gap-6 h-full">
-             <div className="flex bg-muted p-1 rounded-md max-w-sm">
-                <Button
-                    onClick={() => { setActiveTab('admin'); handleSelectThread('admin'); }}
-                    variant={activeTab === 'admin' ? 'default' : 'ghost'}
-                    className="flex-1 justify-center data-[variant=default]:bg-primary"
-                >
-                    <Settings className="mr-2 h-4 w-4" />
-                    Admin
-                </Button>
-                <Button
-                    onClick={() => setActiveTab('sub-agents')}
-                    variant={activeTab === 'sub-agents' ? 'default' : 'ghost'}
-                    className="flex-1 justify-center data-[variant=default]:bg-primary"
-                >
-                    <Users className="mr-2 h-4 w-4" />
-                    Sub-Agents
-                </Button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 h-[calc(100vh-14rem)] flex-1">
-                {/* Inbox Column */}
-                <Card className="md:col-span-1 lg:col-span-1 flex flex-col">
-                    <CardHeader className="p-4 border-b">
-                         <div className="relative">
-                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input placeholder="Search conversations..." className="pl-8" />
-                        </div>
-                    </CardHeader>
-                     <CardContent className="p-0 flex-1 overflow-y-auto">
-                        <div className="flex flex-col p-2 gap-1">
-                            {activeTab === 'admin' && (
-                                <div 
-                                     className={cn(
-                                         "p-3 rounded-md cursor-pointer flex items-center gap-3",
-                                         selectedThreadId === 'admin' ? 'bg-muted' : 'hover:bg-muted/50'
-                                     )}
-                                     onClick={() => handleSelectThread('admin')}>
-                                    <Avatar className="h-10 w-10">
-                                        <AvatarFallback><Settings /></AvatarFallback>
-                                    </Avatar>
-                                    <div className="flex-1">
-                                        <p className="font-semibold text-sm">{adminThread.name}</p>
-                                        <p className="text-xs text-muted-foreground truncate">{adminThread.lastMessage}</p>
-                                    </div>
-                                </div>
-                            )}
-                            {activeTab === 'sub-agents' && subAgentThreads.map(thread => (
-                                <div key={thread.id} 
-                                     className={cn(
-                                         "p-3 rounded-md cursor-pointer flex items-center gap-3",
-                                         selectedThreadId === thread.id ? 'bg-muted' : 'hover:bg-muted/50'
-                                     )}
-                                     onClick={() => handleSelectThread(thread.id)}>
-                                    <Avatar className="h-10 w-10">
-                                        <AvatarFallback><User /></AvatarFallback>
-                                    </Avatar>
-                                    <div className="flex-1">
-                                        <p className="font-semibold text-sm">{thread.name}</p>
-                                        <p className="text-xs text-muted-foreground truncate">{thread.lastMessage}</p>
-                                    </div>
-                                    {thread.unread > 0 && <Badge variant="default" className="h-5 w-5 p-0 flex items-center justify-center">{thread.unread}</Badge>}
-                                </div>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-                
-                {/* Chat Column */}
-                <Card className="md:col-span-2 lg:col-span-3 flex flex-col">
-                     <CardHeader className="p-4 border-b flex-row items-center justify-between">
-                        <div className="flex items-center gap-4">
-                            <Avatar>
-                                <AvatarFallback>
-                                    {selectedThread.type === 'admin' ? <Settings /> : <User />}
-                                </AvatarFallback>
-                            </Avatar>
-                            <div>
-                                <CardTitle className="text-base">{selectedThread.name}</CardTitle>
-                                {selectedThread.type === 'sub-agent' && (
-                                    // @ts-ignore
-                                    <CardDescription>{selectedThread.referrals} referrals</CardDescription>
-                                )}
-                            </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="flex-1 p-6 overflow-y-auto space-y-6 bg-gray-50/50">
-                        {messages[selectedThreadId]?.map((msg, index) => (
-                            <div key={index} className={`flex gap-3 ${msg.from === 'agent' ? 'flex-row-reverse' : 'flex-row'}`}>
-                                <Avatar className="h-8 w-8">
-                                    <AvatarFallback>
-                                         {msg.from === 'agent' ? 'A' : msg.from === 'admin' ? 'S' : selectedThread.name.charAt(0)}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <div className={cn(
-                                    'p-3 rounded-lg max-w-xs lg:max-w-md',
-                                    msg.from === 'agent' ? 'bg-primary text-primary-foreground' : 'bg-background border'
-                                )}>
-                                    <p className="text-sm">{msg.text}</p>
-                                    <p className="text-xs text-right mt-1 opacity-70">{msg.time}</p>
-                                </div>
-                            </div>
-                        ))}
-                        {(!messages[selectedThreadId] || messages[selectedThreadId].length === 0) && (
-                             <div className="text-center text-muted-foreground py-12">
-                                <p>No messages yet. Start the conversation!</p>
-                            </div>
+        <div className="flex flex-col h-full">
+            <CardHeader className="p-4 border-b flex-row items-center justify-between">
+                <div className="flex items-center gap-4">
+                    <Button variant="ghost" size="icon" onClick={onBack}><ArrowLeft className="h-4 w-4" /></Button>
+                    <Avatar><AvatarFallback>{thread.type === 'admin' ? <Settings /> : <User />}</AvatarFallback></Avatar>
+                    <div>
+                        <CardTitle className="text-base">{thread.name}</CardTitle>
+                        {thread.type === 'sub-agent' && (
+                            // @ts-ignore
+                            <CardDescription>{thread.referrals} referrals</CardDescription>
                         )}
-                    </CardContent>
-                    <CardHeader className="p-4 border-t">
-                         <div className="flex items-center gap-2">
-                            <Button size="icon" variant="ghost"><Paperclip /></Button>
-                            <Input 
-                                placeholder="Type a message..." 
-                                className="flex-1" 
-                                value={newMessage}
-                                onChange={(e) => setNewMessage(e.target.value)}
-                                onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                            />
-                            <Button onClick={handleSendMessage}><Send /></Button>
+                    </div>
+                </div>
+            </CardHeader>
+            <CardContent className="flex-1 p-6 overflow-y-auto space-y-6 bg-gray-50/50">
+                {messages[thread.id]?.map((msg, index) => (
+                    <div key={index} className={`flex gap-3 ${msg.from === 'agent' ? 'flex-row-reverse' : 'flex-row'}`}>
+                        <Avatar className="h-8 w-8">
+                            <AvatarFallback>{msg.from === 'agent' ? 'A' : msg.from === 'admin' ? 'S' : thread.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className={cn('p-3 rounded-lg max-w-xs lg:max-w-md', msg.from === 'agent' ? 'bg-primary text-primary-foreground' : 'bg-background border')}>
+                            <p className="text-sm">{msg.text}</p>
+                            <p className="text-xs text-right mt-1 opacity-70">{msg.time}</p>
                         </div>
-                    </CardHeader>
-                </Card>
-            </div>
+                    </div>
+                ))}
+                {(!messages[thread.id] || messages[thread.id].length === 0) && (
+                     <div className="text-center text-muted-foreground py-12"><p>No messages yet. Start the conversation!</p></div>
+                )}
+            </CardContent>
+            <CardFooter className="p-4 border-t">
+                 <div className="flex items-center gap-2 w-full">
+                    <Button size="icon" variant="ghost"><Paperclip /></Button>
+                    <Input 
+                        placeholder="Type a message..." 
+                        className="flex-1" 
+                        value={newMessage}
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                    />
+                    <Button onClick={handleSendMessage}><Send /></Button>
+                </div>
+            </CardFooter>
         </div>
     );
+};
+
+
+export default function AgentMessagesPage() {
+    const [activeChat, setActiveChat] = useState<Thread | null>(null);
+    const [messages, setMessages] = useState(initialMockMessages);
+    
+    return (
+        <Card className="h-[calc(100vh-10rem)]">
+            {!activeChat ? (
+                <ConversationList onSelectThread={setActiveChat} />
+            ) : (
+                <ChatView thread={activeChat} onBack={() => setActiveChat(null)} messages={messages} setMessages={setMessages} />
+            )}
+        </Card>
+    );
 }
+
