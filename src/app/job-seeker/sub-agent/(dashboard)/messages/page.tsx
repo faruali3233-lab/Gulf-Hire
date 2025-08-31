@@ -37,48 +37,9 @@ const initialMockMessages: { [key: string]: Message[] } = {
 
 type Thread = typeof initialMockThreads[keyof typeof initialMockThreads];
 
-// List View Component
-const ConversationList = ({ onSelectThread, activeThreadId }: { onSelectThread: (thread: Thread) => void, activeThreadId: string | null }) => {
-    const { subAgentProfile } = useAuth();
-    // @ts-ignore
-    initialMockThreads['parent-agent'].name = `${subAgentProfile?.referringAgentId || 'Sanjay Patel'} (Your Agent)`;
-
-    return (
-        <div className="flex flex-col h-full">
-            <CardHeader>
-                <CardTitle>Messages</CardTitle>
-                <CardDescription>Chat with Admin or your Parent Agent.</CardDescription>
-            </CardHeader>
-             <div className="p-4 border-b border-t">
-                <div className="relative">
-                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder="Search conversations..." className="pl-8" />
-                </div>
-            </div>
-            <CardContent className="p-2 flex-1 overflow-y-auto space-y-1">
-                {Object.values(initialMockThreads).map(thread => (
-                    <div key={thread.id} 
-                         onClick={() => onSelectThread(thread)} 
-                         className={cn("p-3 rounded-md cursor-pointer flex items-center gap-3 hover:bg-muted/50", activeThreadId === thread.id && "bg-muted")}>
-                        <Avatar className="h-10 w-10">
-                           <AvatarFallback>{thread.type === 'admin' ? <Settings /> : <UserCircle />}</AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1">
-                            <p className="font-semibold text-sm">{thread.name}</p>
-                            <p className="text-xs text-muted-foreground truncate">{thread.lastMessage}</p>
-                        </div>
-                        {thread.unread > 0 && <Badge className="h-5 w-5 p-0 flex items-center justify-center">{thread.unread}</Badge>}
-                    </div>
-                ))}
-            </CardContent>
-        </div>
-    );
-};
-
 // Chat View Component
-const ChatView = ({ thread, onBack, messages, setMessages }: { 
+const ChatView = ({ thread, messages, setMessages }: { 
     thread: Thread, 
-    onBack: () => void,
     messages: typeof initialMockMessages,
     setMessages: React.Dispatch<React.SetStateAction<typeof initialMockMessages>>
 }) => {
@@ -157,7 +118,6 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
         <div className="flex flex-col h-full">
             <CardHeader className="p-4 border-b flex-row items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Button variant="ghost" size="icon" onClick={onBack} className="md:hidden"><ArrowLeft className="h-4 w-4" /></Button>
                     <Avatar><AvatarFallback>{getAvatarFallback(thread.type as any)}</AvatarFallback></Avatar>
                     <div>
                         <CardTitle className="text-base">{thread.name}</CardTitle>
@@ -210,27 +170,52 @@ const ChatView = ({ thread, onBack, messages, setMessages }: {
 export default function SubAgentMessagesPage() {
     const [activeChat, setActiveChat] = useState<Thread | null>(null);
     const [messages, setMessages] = useState(initialMockMessages);
+    const { subAgentProfile } = useAuth();
+    
+    // @ts-ignore
+    initialMockThreads['parent-agent'].name = `${subAgentProfile?.referringAgentId || 'Sanjay Patel'} (Your Agent)`;
+
+    const handleSelectThread = (type: 'admin' | 'agent') => {
+        const threadId = type === 'agent' ? 'parent-agent' : 'admin';
+        setActiveChat(initialMockThreads[threadId]);
+    };
     
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 h-[calc(100vh-10rem)] gap-0">
-             <Card className={cn(
-                "md:col-span-1 lg:col-span-1 flex flex-col",
-                activeChat && "hidden md:flex"
-             )}>
-                <ConversationList onSelectThread={setActiveChat} activeThreadId={activeChat?.id || null} />
-             </Card>
-             <Card className={cn(
-                "md:col-span-2 lg:col-span-3 flex flex-col",
-                !activeChat && "hidden md:flex"
-             )}>
-                {activeChat ? (
-                    <ChatView thread={activeChat} onBack={() => setActiveChat(null)} messages={messages} setMessages={setMessages} />
-                ) : (
-                    <div className="flex items-center justify-center h-full text-muted-foreground">
-                        <p>Select a conversation to view messages.</p>
-                    </div>
-                )}
-            </Card>
-        </div>
+        <Card className="flex flex-col h-[calc(100vh-10rem)]">
+            <CardHeader>
+                <CardTitle>Chat Section</CardTitle>
+                <CardDescription>Communicate with Admin or your Parent Agent.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1 p-4 flex flex-col gap-4">
+                 <div className="flex bg-muted p-1 rounded-md">
+                    <Button
+                        onClick={() => handleSelectThread('admin')}
+                        variant={activeChat?.type === 'admin' ? 'default' : 'ghost'}
+                        className="flex-1 justify-center data-[variant=default]:bg-primary"
+                    >
+                        <Settings className="mr-2 h-4 w-4" />
+                        Admin
+                    </Button>
+                    <Button
+                        onClick={() => handleSelectThread('agent')}
+                        variant={activeChat?.type === 'agent' ? 'default' : 'ghost'}
+                        className="flex-1 justify-center data-[variant=default]:bg-primary"
+                    >
+                        <UserCircle className="mr-2 h-4 w-4" />
+                        Agent
+                    </Button>
+                </div>
+                
+                <div className="flex-1 border rounded-lg overflow-hidden">
+                    {activeChat ? (
+                        <ChatView thread={activeChat} messages={messages} setMessages={setMessages} />
+                    ) : (
+                        <div className="flex items-center justify-center h-full text-muted-foreground">
+                            <p>Select a conversation to start chatting.</p>
+                        </div>
+                    )}
+                </div>
+            </CardContent>
+        </Card>
     );
 }
