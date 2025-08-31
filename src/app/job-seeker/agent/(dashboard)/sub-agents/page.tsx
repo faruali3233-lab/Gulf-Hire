@@ -7,12 +7,13 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, PlusCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const mockSubAgents = [
-    { id: 'SA-001', name: 'Priya Sharma', candidates: 15, submissions: 8, selectRate: '25%', flaggedReceipts: '0%', status: 'Active' },
-    { id: 'SA-002', name: 'Rajesh Gupta', candidates: 5, submissions: 1, selectRate: '0%', flaggedReceipts: '50%', status: 'Active' },
-    { id: 'SA-003', name: 'Amit Singh', candidates: 22, submissions: 18, selectRate: '33%', flaggedReceipts: '5%', status: 'Active' },
-    { id: 'SA-004', name: 'Sunil Kumar', candidates: 0, submissions: 0, selectRate: 'N/A', flaggedReceipts: 'N/A', status: 'Suspended' },
+    { id: 'SA-638492', name: 'Priya Sharma', candidates: 15, status: 'Active', avatar: 'https://i.pravatar.cc/150?u=priya' },
+    { id: 'SA-784512', name: 'Rajesh Gupta', candidates: 5, status: 'Active', avatar: 'https://i.pravatar.cc/150?u=rajesh' },
+    { id: 'SA-985214', name: 'Amit Singh', candidates: 22, status: 'Active', avatar: 'https://i.pravatar.cc/150?u=amit' },
+    { id: 'SA-321458', name: 'Sunil Kumar', candidates: 0, status: 'Suspended', avatar: 'https://i.pravatar.cc/150?u=sunil' },
 ];
 
 export default function AgentSubAgentsPage() {
@@ -31,11 +32,8 @@ export default function AgentSubAgentsPage() {
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Name</TableHead>
+                                    <TableHead>Sub-Agent</TableHead>
                                     <TableHead>Candidates</TableHead>
-                                    <TableHead>Submissions</TableHead>
-                                    <TableHead>Select %</TableHead>
-                                    <TableHead>Flagged Receipts %</TableHead>
                                     <TableHead>Status</TableHead>
                                     <TableHead>Actions</TableHead>
                                 </TableRow>
@@ -43,11 +41,19 @@ export default function AgentSubAgentsPage() {
                             <TableBody>
                                 {mockSubAgents.map((sa) => (
                                     <TableRow key={sa.id}>
-                                        <TableCell className="font-medium">{sa.name}</TableCell>
+                                        <TableCell className="font-medium">
+                                            <div className="flex items-center gap-3">
+                                                <Avatar>
+                                                    <AvatarImage src={sa.avatar} />
+                                                    <AvatarFallback>{sa.name.charAt(0)}</AvatarFallback>
+                                                </Avatar>
+                                                <div>
+                                                    <div>{sa.name}</div>
+                                                    <div className="text-xs text-muted-foreground font-mono">{sa.id}</div>
+                                                </div>
+                                            </div>
+                                        </TableCell>
                                         <TableCell>{sa.candidates}</TableCell>
-                                        <TableCell>{sa.submissions}</TableCell>
-                                        <TableCell>{sa.selectRate}</TableCell>
-                                        <TableCell>{sa.flaggedReceipts}</TableCell>
                                         <TableCell>
                                             <Badge variant={sa.status === 'Active' ? 'default' : 'destructive'}>{sa.status}</Badge>
                                         </TableCell>
