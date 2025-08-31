@@ -5,22 +5,24 @@ import { useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CheckCircle, XCircle, FileText, Download } from 'lucide-react';
+import { ArrowLeft, CheckCircle, XCircle, FileText, Download, ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { useToast } from '@/hooks/use-toast';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import Image from 'next/image';
 
 type KycStatus = 'Pending' | 'Approved' | 'Rejected';
 
 const mockKycSubmissions: { [id: string]: any } = {
-    'JS-283745': { id: 'JS-283745', name: 'Aisha Begum', avatar: 'https://i.pravatar.cc/150?u=aisha', submittedAt: '2024-09-05', status: 'Pending' as KycStatus, age: 28, dob: '1996-05-15', phone: '+91 9876543212', aadhaar: 'xxxx-xxxx-4321', docs: [{ name: 'Aadhaar Card', url: '#' }, { name: 'Passport', url: '#' }] },
-    'JS-495821': { id: 'JS-495821', name: 'Sunita Patil', avatar: 'https://i.pravatar.cc/150?u=sunita', submittedAt: '2024-09-04', status: 'Pending' as KycStatus, age: 35, dob: '1989-11-20', phone: '+91 9876543213', aadhaar: 'xxxx-xxxx-5678', docs: [{ name: 'Aadhaar Card', url: '#' }] },
-    'JS-183649': { id: 'JS-183649', name: 'Ravi Kumar', avatar: 'https://i.pravatar.cc/150?u=ravi', submittedAt: '2024-09-03', status: 'Approved' as KycStatus, age: 35, dob: '1989-11-20', phone: '+91 9876543210', aadhaar: 'xxxx-xxxx-1234', docs: [{ name: 'Aadhaar Card', url: '#' }, { name: 'Passport', url: '#' }] },
-    'JS-384912': { id: 'JS-384912', name: 'Manoj Verma', avatar: 'https://i.pravatar.cc/150?u=manoj', submittedAt: '2024-09-02', status: 'Rejected' as KycStatus, age: 42, dob: '1982-02-10', phone: '+91 9876543214', aadhaar: 'xxxx-xxxx-9876', docs: [{ name: 'Aadhaar Card', url: '#' }] },
+    'JS-283745': { id: 'JS-283745', name: 'Aisha Begum', avatar: 'https://i.pravatar.cc/150?u=aisha', submittedAt: '2024-09-05', status: 'Pending' as KycStatus, age: 28, dob: '1996-05-15', phone: '+91 9876543212', aadhaar: 'xxxx-xxxx-4321', docs: [{ name: 'Aadhaar Card', url: 'https://placehold.co/600x400.png?text=Aadhaar' }, { name: 'Passport', url: 'https://placehold.co/600x400.png?text=Passport' }] },
+    'JS-495821': { id: 'JS-495821', name: 'Sunita Patil', avatar: 'https://i.pravatar.cc/150?u=sunita', submittedAt: '2024-09-04', status: 'Pending' as KycStatus, age: 35, dob: '1989-11-20', phone: '+91 9876543213', aadhaar: 'xxxx-xxxx-5678', docs: [{ name: 'Aadhaar Card', url: 'https://placehold.co/600x400.png?text=Aadhaar' }] },
+    'JS-183649': { id: 'JS-183649', name: 'Ravi Kumar', avatar: 'https://i.pravatar.cc/150?u=ravi', submittedAt: '2024-09-03', status: 'Approved' as KycStatus, age: 35, dob: '1989-11-20', phone: '+91 9876543210', aadhaar: 'xxxx-xxxx-1234', docs: [{ name: 'Aadhaar Card', url: 'https://placehold.co/600x400.png?text=Aadhaar' }, { name: 'Passport', url: 'https://placehold.co/600x400.png?text=Passport' }] },
+    'JS-384912': { id: 'JS-384912', name: 'Manoj Verma', avatar: 'https://i.pravatar.cc/150?u=manoj', submittedAt: '2024-09-02', status: 'Rejected' as KycStatus, age: 42, dob: '1982-02-10', phone: '+91 9876543214', aadhaar: 'xxxx-xxxx-9876', docs: [{ name: 'Aadhaar Card', url: 'https://placehold.co/600x400.png?text=Aadhaar' }] },
 };
 
 
@@ -37,8 +39,6 @@ export default function AdminKycDetailPage() {
             title: `KYC ${newStatus}`,
             description: `The KYC for ${submission?.name} has been marked as ${newStatus.toLowerCase()}.`
         });
-        // In a real app, this would also update the main list state.
-        // For now, we just go back to the list.
         router.push('/admin/kyc');
     };
 
@@ -95,17 +95,30 @@ export default function AdminKycDetailPage() {
                         <h3 className="font-semibold mb-2">Submitted Documents</h3>
                         <div className="space-y-2">
                              {submission.docs.map((doc: {name: string, url: string}) => (
-                                <div key={doc.name} className="flex items-center justify-between p-2 border rounded-md">
-                                    <div className="flex items-center gap-2">
-                                        <FileText className="h-4 w-4 text-muted-foreground" />
-                                        <span className="text-sm font-medium">{doc.name}</span>
-                                    </div>
-                                    <Button variant="outline" size="sm" asChild>
-                                        <a href={doc.url} target="_blank" rel="noopener noreferrer">
-                                            <Download className="h-3 w-3 mr-2" /> View
-                                        </a>
-                                    </Button>
-                                </div>
+                                <Collapsible key={doc.name} className="border rounded-md">
+                                    <CollapsibleTrigger className="p-3 flex justify-between items-center w-full">
+                                        <div className="flex items-center gap-2">
+                                            <FileText className="h-4 w-4 text-muted-foreground" />
+                                            <span className="text-sm font-medium">{doc.name}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-sm text-muted-foreground">View Document</span>
+                                            <ChevronDown className="h-4 w-4 transition-transform [&[data-state=open]]:rotate-180" />
+                                        </div>
+                                    </CollapsibleTrigger>
+                                    <CollapsibleContent>
+                                        <div className="p-4 border-t">
+                                            <Image 
+                                                src={doc.url} 
+                                                alt={`Preview of ${doc.name}`} 
+                                                width={600} 
+                                                height={400} 
+                                                className="rounded-md"
+                                                data-ai-hint="document preview"
+                                            />
+                                        </div>
+                                    </CollapsibleContent>
+                                </Collapsible>
                             ))}
                         </div>
                     </div>
@@ -143,3 +156,5 @@ export default function AdminKycDetailPage() {
     );
 }
 
+
+    
