@@ -65,9 +65,10 @@ export function AgentPaymentsDashboard() {
             </CardHeader>
             <CardContent>
                 <Tabs defaultValue="history">
-                    <TabsList className="grid w-full grid-cols-3">
+                    <TabsList className="grid w-full grid-cols-4">
                         <TabsTrigger value="history">Payment History</TabsTrigger>
                         <TabsTrigger value="send">Send Money</TabsTrigger>
+                        <TabsTrigger value="request">Request from Admin</TabsTrigger>
                         <TabsTrigger value="verify">Receipts Verification <Badge className="ml-2">1</Badge></TabsTrigger>
                     </TabsList>
                     
@@ -148,6 +149,28 @@ export function AgentPaymentsDashboard() {
                             </CardContent>
                             <CardFooter>
                                 <Button size="lg">Send Payment</Button>
+                            </CardFooter>
+                        </Card>
+                    </TabsContent>
+
+                    <TabsContent value="request" className="mt-6">
+                        <Card className="max-w-2xl mx-auto">
+                            <CardHeader>
+                                <CardTitle>Request Funds from Admin</CardTitle>
+                                <CardDescription>Submit a request for funds to cover upcoming candidate expenses.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                 <div className="space-y-2">
+                                     <Label htmlFor="request-amount">Amount (₹)</Label>
+                                     <Input id="request-amount" type="number" placeholder="e.g., 100000" />
+                                </div>
+                                 <div className="space-y-2">
+                                     <Label htmlFor="request-notes">Notes / Justification</Label>
+                                     <Textarea id="request-notes" placeholder="e.g., Advance for 10 new candidates for Emaar project." />
+                                </div>
+                            </CardContent>
+                            <CardFooter>
+                                <Button size="lg">Submit Request</Button>
                             </CardFooter>
                         </Card>
                     </TabsContent>
