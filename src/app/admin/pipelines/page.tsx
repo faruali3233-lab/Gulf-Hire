@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ChevronDown, Kanban, List } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const mockSubmissions = [
     { id: 'SUB-001', candidate: 'Ravi Kumar', job: 'Heavy Duty Driver', recruiter: 'Al-Futtaim', agent: 'Sanjay Patel', stage: 'Shortlisted', updated: '2h ago' },
@@ -85,7 +86,9 @@ export default function AdminPipelinesPage() {
                                             <TableCell>{sub.stage}</TableCell>
                                             <TableCell>{sub.updated}</TableCell>
                                             <TableCell>
-                                                <Button variant="ghost" size="sm">View</Button>
+                                                <Button variant="ghost" size="sm" asChild>
+                                                    <Link href={`/admin/pipelines/${sub.id}`}>View</Link>
+                                                </Button>
                                             </TableCell>
                                         </TableRow>
                                     ))}
