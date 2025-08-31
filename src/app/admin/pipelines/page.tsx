@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const mockSubmissions = [
-    { id: 'SUB-004', candidate: { name: 'Sunita Patil', id: 'JS-495821' }, job: 'Nanny', recruiter: { name: 'Private Villa', id: 'REC-927452' }, agent: 'Sanjay Patel', stage: 'Hired', updated: '5d ago' },
+    { id: 'SUB-004', candidate: { name: 'Sunita Patil', id: 'JS-495821' }, job: 'Nanny', recruiter: { name: 'Private Villa', id: 'REC-927452' }, agent: { name: 'Sanjay Patel', id: 'AG-482913' }, stage: 'Hired', updated: '5d ago' },
 ];
 
 const stages = ["Hired"];
@@ -96,7 +96,10 @@ export default function AdminPipelinesPage() {
                                                 <div>{sub.recruiter.name}</div>
                                                 <div className="text-xs text-muted-foreground font-mono">{sub.recruiter.id}</div>
                                             </TableCell>
-                                            <TableCell>{sub.agent}</TableCell>
+                                            <TableCell>
+                                                <div>{sub.agent.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{sub.agent.id}</div>
+                                            </TableCell>
                                             <TableCell>{sub.stage}</TableCell>
                                             <TableCell>{sub.updated}</TableCell>
                                             <TableCell>
