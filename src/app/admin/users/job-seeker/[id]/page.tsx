@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 
 const mockUsers: { [key: string]: any } = {
     'JS-183649': { id: 'JS-183649', name: 'Ravi Kumar', phone: '+91 9876543210', kyc: 'Verified', profilePct: '100%', created: '2024-08-15', desiredJob: 'Heavy Duty Driver', experience: '5 years' },
@@ -66,8 +67,24 @@ export default function AdminJobSeekerDetailPage() {
                         </div>
                     </div>
                     <div className="mt-6 flex gap-2">
-                        <Button>Message</Button>
-                        <Button variant="destructive">Suspend</Button>
+                        <Button onClick={() => router.push('/admin/messaging')}>Message</Button>
+                        <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                                <Button variant="destructive">Suspend</Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        This action will temporarily suspend {user.name}'s account and prevent them from applying to jobs.
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction>Confirm Suspension</AlertDialogAction>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
                     </div>
                 </CardContent>
             </Card>

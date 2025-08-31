@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 
 const mockSubAgents: { [key: string]: any } = {
     'SA-63849275': { id: 'SA-63849275', name: 'Manoj Verma', phone: '+91 9876543212', kyc: 'Verified', parentAgent: 'Sanjay Patel', candidates: 5, receiptsPending: 1, created: '2024-08-13' },
@@ -64,8 +65,24 @@ export default function AdminSubAgentDetailPage() {
                         </div>
                     </div>
                     <div className="mt-6 flex gap-2">
-                        <Button>Message</Button>
-                        <Button variant="destructive">Suspend</Button>
+                        <Button onClick={() => router.push('/admin/messaging')}>Message</Button>
+                         <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                                <Button variant="destructive">Suspend</Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        This action will temporarily suspend {user.name}'s account and prevent them from accessing the platform.
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction>Confirm Suspension</AlertDialogAction>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
                     </div>
                 </CardContent>
             </Card>
