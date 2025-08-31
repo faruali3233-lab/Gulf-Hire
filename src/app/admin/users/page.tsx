@@ -53,7 +53,6 @@ export default function AdminUsersRoot() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>ID</TableHead>
                                         <TableHead>Name</TableHead>
                                         <TableHead>Phone</TableHead>
                                         <TableHead>KYC</TableHead>
@@ -65,8 +64,10 @@ export default function AdminUsersRoot() {
                                 <TableBody>
                                     {mockUsers.map((user) => (
                                         <TableRow key={user.id}>
-                                            <TableCell className="font-mono text-xs">{user.id}</TableCell>
-                                            <TableCell className="font-medium">{user.name}</TableCell>
+                                            <TableCell className="font-medium">
+                                                <div>{user.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{user.id}</div>
+                                            </TableCell>
                                             <TableCell>{user.phone}</TableCell>
                                             <TableCell>
                                                 <Badge variant={user.kyc === 'Verified' ? 'default' : user.kyc === 'Pending' ? 'secondary' : 'outline'}>
@@ -95,7 +96,6 @@ export default function AdminUsersRoot() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>ID</TableHead>
                                         <TableHead>Name/Agency</TableHead>
                                         <TableHead>Phone</TableHead>
                                         <TableHead>KYC</TableHead>
@@ -109,8 +109,10 @@ export default function AdminUsersRoot() {
                                 <TableBody>
                                     {mockAgents.map((user) => (
                                         <TableRow key={user.id}>
-                                            <TableCell className="font-mono text-xs">{user.id}</TableCell>
-                                            <TableCell className="font-medium">{user.name}</TableCell>
+                                            <TableCell className="font-medium">
+                                                <div>{user.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{user.id}</div>
+                                            </TableCell>
                                             <TableCell>{user.phone}</TableCell>
                                              <TableCell>
                                                 <Badge variant={user.kyc === 'Verified' ? 'default' : user.kyc === 'Pending' ? 'secondary' : 'outline'}>
@@ -141,7 +143,6 @@ export default function AdminUsersRoot() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>ID</TableHead>
                                         <TableHead>Name</TableHead>
                                         <TableHead>Phone</TableHead>
                                         <TableHead>Parent Agent</TableHead>
@@ -155,8 +156,10 @@ export default function AdminUsersRoot() {
                                 <TableBody>
                                     {mockSubAgents.map((user) => (
                                         <TableRow key={user.id}>
-                                            <TableCell className="font-mono text-xs">{user.id}</TableCell>
-                                            <TableCell className="font-medium">{user.name}</TableCell>
+                                            <TableCell className="font-medium">
+                                                <div>{user.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{user.id}</div>
+                                            </TableCell>
                                             <TableCell>{user.phone}</TableCell>
                                             <TableCell>{user.parentAgent}</TableCell>
                                             <TableCell>
@@ -187,7 +190,6 @@ export default function AdminUsersRoot() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>ID</TableHead>
                                         <TableHead>Company/Contact</TableHead>
                                         <TableHead>Phone</TableHead>
                                         <TableHead>Jobs Live</TableHead>
@@ -199,10 +201,10 @@ export default function AdminUsersRoot() {
                                 <TableBody>
                                     {mockRecruiters.map((user) => (
                                         <TableRow key={user.id}>
-                                            <TableCell className="font-mono text-xs">{user.id}</TableCell>
                                             <TableCell className="font-medium">
                                                 <div>{user.company}</div>
                                                 <div className="text-xs text-muted-foreground">{user.name}</div>
+                                                <div className="text-xs text-muted-foreground font-mono">{user.id}</div>
                                             </TableCell>
                                             <TableCell>{user.phone}</TableCell>
                                             <TableCell>{user.jobsLive}</TableCell>
