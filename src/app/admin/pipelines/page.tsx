@@ -11,36 +11,27 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const mockSubmissions = [
-    { id: 'SUB-001', candidate: 'Ravi Kumar', job: 'Heavy Duty Driver', recruiter: 'Al-Futtaim', agent: 'Sanjay Patel', stage: 'Shortlisted', updated: '2h ago' },
-    { id: 'SUB-002', candidate: 'Aisha Begum', job: 'Household Cook', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Applied', updated: '1d ago' },
-    { id: 'SUB-003', candidate: 'Manoj Verma', job: 'Construction Painter', recruiter: 'Emaar', agent: 'Sanjay Patel', stage: 'Selected', updated: '3d ago' },
     { id: 'SUB-004', candidate: 'Sunita Patil', job: 'Nanny', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Hired', updated: '5d ago' },
 ];
 
-const stages = ["Applied", "Shortlisted", "Selected", "Offer", "Ticketed", "Hired"];
+const stages = ["Hired"];
 
 export default function AdminPipelinesPage() {
     const [view, setView] = useState<'table' | 'board'>('table');
     const router = useRouter();
+
+    const hiredSubmissions = mockSubmissions.filter(s => s.stage === 'Hired');
 
     return (
         <div className="space-y-6">
             <Card>
                 <CardHeader>
                     <CardTitle>Global Hiring Pipelines</CardTitle>
-                    <CardDescription>A comprehensive view of all candidates in the hiring pipeline across all jobs.</CardDescription>
+                    <CardDescription>A comprehensive view of all candidates who have been hired through the platform.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="flex flex-wrap items-center gap-4 mb-6">
                         <div className="flex items-center gap-2">
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button variant="outline">Stage <ChevronDown className="ml-2 h-4 w-4" /></Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent>
-                                    {stages.map(s => <DropdownMenuCheckboxItem key={s}>{s}</DropdownMenuCheckboxItem>)}
-                                </DropdownMenuContent>
-                            </DropdownMenu>
                              <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button variant="outline">Recruiter <ChevronDown className="ml-2 h-4 w-4" /></Button>
@@ -77,7 +68,7 @@ export default function AdminPipelinesPage() {
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {mockSubmissions.map((sub) => (
+                                    {hiredSubmissions.map((sub) => (
                                         <TableRow key={sub.id}>
                                             <TableCell className="font-medium">{sub.candidate}</TableCell>
                                             <TableCell>{sub.job}</TableCell>
@@ -92,6 +83,13 @@ export default function AdminPipelinesPage() {
                                             </TableCell>
                                         </TableRow>
                                     ))}
+                                    {hiredSubmissions.length === 0 && (
+                                        <TableRow>
+                                            <TableCell colSpan={7} className="h-24 text-center">
+                                                No candidates have been hired yet.
+                                            </TableCell>
+                                        </TableRow>
+                                    )}
                                 </TableBody>
                             </Table>
                         </div>
@@ -101,7 +99,7 @@ export default function AdminPipelinesPage() {
                                 <div key={stage} className="bg-muted/50 rounded-lg p-3">
                                     <h3 className="font-semibold mb-4">{stage}</h3>
                                     <div className="space-y-3">
-                                        {mockSubmissions.filter(s => s.stage === stage).map(sub => (
+                                        {hiredSubmissions.filter(s => s.stage === stage).map(sub => (
                                             <Card key={sub.id}>
                                                 <CardContent className="p-3 space-y-2">
                                                     <p className="font-medium text-sm">{sub.candidate}</p>
@@ -109,11 +107,18 @@ export default function AdminPipelinesPage() {
                                                 </CardContent>
                                                 {sub.stage === 'Hired' && (
                                                     <CardFooter className="p-3 pt-0">
-                                                        <Button variant="outline" size="sm" className="w-full">View Profile</Button>
+                                                        <Button variant="outline" size="sm" className="w-full" asChild>
+                                                            <Link href={`/admin/pipelines/${sub.id}`}>View Workflow</Link>
+                                                        </Button>
                                                     </CardFooter>
                                                 )}
                                             </Card>
                                         ))}
+                                         {hiredSubmissions.length === 0 && (
+                                            <div className="text-center text-muted-foreground text-xs py-10">
+                                                No hired candidates.
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             ))}
