@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, type ReactNode, type Dispatch, type SetStateAction } from "react";
-import { AuthContext, type AuthState, type User, type SeekerProfile, type RecruiterProfile, type AgentProfile, type Language, type UserRole } from "@/hooks/use-auth";
+import { AuthContext, type AuthState, type User, type SeekerProfile, type RecruiterProfile, type AgentProfile, type SubAgentProfile, type Language, type UserRole } from "@/hooks/use-auth";
 import { I18nProvider } from "./i18n-provider";
 import { useToast } from "@/hooks/use-toast";
 
@@ -26,6 +26,7 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
     const [seekerProfile, setSeekerProfile] = useState<SeekerProfile | null>(null);
     const [recruiterProfile, setRecruiterProfile] = useState<RecruiterProfile | null>(null);
     const [agentProfile, setAgentProfile] = useState<AgentProfile | null>(null);
+    const [subAgentProfile, setSubAgentProfile] = useState<SubAgentProfile | null>(null);
     const [isProfileComplete, setProfileComplete] = useState(false);
     
     const [language, setLanguage] = useState<Language>('en');
@@ -97,6 +98,20 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
             setUser(mockUser);
             setAgentProfile(mockProfile);
             setProfileComplete(true);
+        } else if (userData.id === 'subagent' && userData.password === 'password') {
+            const mockUser: User = { ...userData, role: 'subAgent' };
+            const mockProfile: SubAgentProfile = {
+                name: 'Manoj Verma',
+                email: 'manoj.verma@subagent.com',
+                phone: '9876543212',
+                countryCode: '+91',
+                profilePhotoUrl: 'https://placehold.co/100x100.png',
+                aadhaarUrl: 'verified',
+                referringAgentId: 'AG-482913',
+            };
+            setUser(mockUser);
+            setSubAgentProfile(mockProfile);
+            setProfileComplete(true);
         } else {
             setUser({ ...userData, role });
             setProfileComplete(false); // Reset on login
@@ -112,6 +127,7 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
         setSeekerProfile(null);
         setRecruiterProfile(null);
         setAgentProfile(null);
+        setSubAgentProfile(null);
         setProfileComplete(false);
     };
 
@@ -129,12 +145,18 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
         setAgentProfile(profile);
         setProfileComplete(true);
     };
+
+    const updateSubAgentProfile = (profile: SubAgentProfile) => {
+        setSubAgentProfile(profile);
+        setProfileComplete(true);
+    };
     
     const value: AuthState = {
         user,
         seekerProfile,
         recruiterProfile,
         agentProfile,
+        subAgentProfile,
         isProfileComplete,
         language,
         setLanguage: handleSetLanguage as Dispatch<SetStateAction<Language>>,
@@ -144,6 +166,7 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
         updateSeekerProfile,
         updateRecruiterProfile,
         updateAgentProfile,
+        updateSubAgentProfile,
     };
 
     if (!isClient) {

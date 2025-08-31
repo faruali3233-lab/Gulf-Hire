@@ -3,7 +3,7 @@
 
 import { createContext, useContext, type Dispatch, type SetStateAction, type Omit } from 'react';
 
-export type UserRole = "jobSeeker" | "recruiter" | "unselected" | "admin" | "agent";
+export type UserRole = "jobSeeker" | "recruiter" | "unselected" | "admin" | "agent" | "subAgent";
 
 export type Language = 'en' | 'ar' | 'hi';
 
@@ -63,11 +63,22 @@ export interface AgentProfile {
   name: string;
 }
 
+export interface SubAgentProfile {
+  name: string;
+  email: string;
+  phone: string;
+  countryCode: string;
+  profilePhotoUrl: string;
+  aadhaarUrl: string;
+  referringAgentId: string;
+}
+
 export interface AuthState {
   user: User | null;
   seekerProfile: SeekerProfile | null;
   recruiterProfile: RecruiterProfile | null;
   agentProfile: AgentProfile | null;
+  subAgentProfile: SubAgentProfile | null;
   isProfileComplete: boolean;
   language: Language;
   setLanguage: Dispatch<SetStateAction<Language>>;
@@ -77,6 +88,7 @@ export interface AuthState {
   updateSeekerProfile: (profile: SeekerProfile) => void;
   updateRecruiterProfile: (profile: RecruiterProfile) => void;
   updateAgentProfile: (profile: AgentProfile) => void;
+  updateSubAgentProfile: (profile: SubAgentProfile) => void;
 }
 
 export const AuthContext = createContext<AuthState | null>(null);
