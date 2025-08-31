@@ -3,16 +3,18 @@
 
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlusCircle, Search, Send, Paperclip, Briefcase, Users, UserCheck, Smile, ArrowLeft } from "lucide-react";
+import { PlusCircle, Search, Send, Paperclip, Briefcase, Users, UserCheck, Smile, ArrowLeft, Mic, StopCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 type Message = {
     from: 'admin' | 'user';
-    text: string;
+    text?: string;
+    audioUrl?: string;
     time: string;
 };
 
@@ -84,6 +86,62 @@ export default function AdminMessagingPage() {
     const [conversations, setConversations] = useState(initialConversations);
     const [messages, setMessages] = useState(initialMessages);
     const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
+    const [newMessage, setNewMessage] = useState("");
+    const [isRecording, setIsRecording] = useState(false);
+    const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+    const { toast } = useToast();
+
+    const handleSendMessage = (text: string, audioUrl?: string) => {
+        if ((!text && !audioUrl) || !selectedConversation) return;
+
+        const newMsg: Message = { from: 'admin', time: 'Just now' };
+        if (text) newMsg.text = text;
+        if (audioUrl) newMsg.audioUrl = audioUrl;
+
+        setMessages(prev => ({
+            ...prev,
+            [selectedConversation.id]: [...(prev[selectedConversation.id] || []), newMsg]
+        }));
+        if (text) setNewMessage("");
+    };
+
+    const startRecording = async () => {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mediaRecorder = new MediaRecorder(stream);
+            mediaRecorderRef.current = mediaRecorder;
+            const audioChunks: Blob[] = [];
+            mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                const audioUrl = URL.createObjectURL(audioBlob);
+                handleSendMessage("", audioUrl);
+                stream.getTracks().forEach(track => track.stop());
+            };
+            mediaRecorder.start();
+            setIsRecording(true);
+            toast({ title: "Recording started..." });
+        } catch (err) {
+            console.error("Error accessing microphone:", err);
+            toast({
+                variant: "destructive",
+                title: "Microphone Access Denied",
+                description: "Please enable microphone permissions in your browser.",
+            });
+        }
+    };
+
+    const stopRecording = () => {
+        if (mediaRecorderRef.current && isRecording) {
+            mediaRecorderRef.current.stop();
+            setIsRecording(false);
+            toast({ title: "Recording stopped", description: "Your voice note has been sent." });
+        }
+    };
+
+    const handleMicClick = () => {
+        isRecording ? stopRecording() : startRecording();
+    };
 
     const handleRoleSelect = (role: Role) => {
         setSelectedRole(role);
@@ -242,7 +300,8 @@ export default function AdminMessagingPage() {
                                     <AvatarFallback>{msg.from === 'admin' ? 'A' : selectedConversation.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
                                 <div className={`p-3 rounded-lg max-w-xs lg:max-w-md ${msg.from === 'admin' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                                    <p className="text-sm">{msg.text}</p>
+                                    {msg.text && <p className="text-sm">{msg.text}</p>}
+                                    {msg.audioUrl && <audio src={msg.audioUrl} controls className="max-w-full" />}
                                     <p className="text-xs text-right mt-1 opacity-70">{msg.time}</p>
                                 </div>
                             </div>
@@ -250,10 +309,24 @@ export default function AdminMessagingPage() {
                     </CardContent>
                     <CardFooter className="p-4 border-t">
                          <div className="flex items-center gap-2 w-full">
-                            <Button size="icon" variant="ghost"><Paperclip /></Button>
+                            <Button size="icon" variant="ghost" asChild>
+                                <label htmlFor="file-upload" className="cursor-pointer">
+                                    <Paperclip />
+                                    <input id="file-upload" type="file" className="hidden" />
+                                </label>
+                            </Button>
+                            <Button size="icon" variant="ghost" onClick={handleMicClick} className={cn(isRecording && "text-destructive")}>
+                                {isRecording ? <StopCircle /> : <Mic />}
+                            </Button>
                             <Button size="icon" variant="ghost"><Smile /></Button>
-                            <Input placeholder="Type your message..." className="flex-1" />
-                            <Button><Send /></Button>
+                            <Input 
+                                placeholder="Type your message..." 
+                                className="flex-1" 
+                                value={newMessage}
+                                onChange={(e) => setNewMessage(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && handleSendMessage(newMessage)}
+                            />
+                            <Button onClick={() => handleSendMessage(newMessage)}><Send /></Button>
                         </div>
                     </CardFooter>
                 </Card>
