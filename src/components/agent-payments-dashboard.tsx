@@ -238,9 +238,11 @@ export function AgentPaymentsDashboard() {
                                             </TableCell>
                                             <TableCell className="font-semibold">{req.amount}</TableCell>
                                             <TableCell className="text-muted-foreground">{req.purpose}</TableCell>
-                                            <TableCell className="text-right space-x-2">
-                                                <Button size="sm" variant="destructive" onClick={() => handleRequestAction('Rejected', req.id)}>Reject</Button>
-                                                <Button size="sm" onClick={() => handleRequestAction('Approved', req.id)}>Approve</Button>
+                                            <TableCell className="text-right">
+                                                <div className="flex flex-col gap-2 items-end">
+                                                    <Button size="sm" onClick={() => handleRequestAction('Approved', req.id)}>Approve</Button>
+                                                    <Button size="sm" variant="destructive" onClick={() => handleRequestAction('Rejected', req.id)}>Reject</Button>
+                                                </div>
                                             </TableCell>
                                         </TableRow>
                                     ))}
