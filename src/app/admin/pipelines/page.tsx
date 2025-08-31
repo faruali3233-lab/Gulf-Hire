@@ -1,23 +1,26 @@
 
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ChevronDown, Kanban, List } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const mockSubmissions = [
     { id: 'SUB-001', candidate: 'Ravi Kumar', job: 'Heavy Duty Driver', recruiter: 'Al-Futtaim', agent: 'Sanjay Patel', stage: 'Shortlisted', updated: '2h ago' },
     { id: 'SUB-002', candidate: 'Aisha Begum', job: 'Household Cook', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Applied', updated: '1d ago' },
     { id: 'SUB-003', candidate: 'Manoj Verma', job: 'Construction Painter', recruiter: 'Emaar', agent: 'Sanjay Patel', stage: 'Selected', updated: '3d ago' },
+    { id: 'SUB-004', candidate: 'Sunita Patil', job: 'Nanny', recruiter: 'Private Villa', agent: 'Sanjay Patel', stage: 'Hired', updated: '5d ago' },
 ];
 
 const stages = ["Applied", "Shortlisted", "Selected", "Offer", "Ticketed", "Hired"];
 
 export default function AdminPipelinesPage() {
     const [view, setView] = useState<'table' | 'board'>('table');
+    const router = useRouter();
 
     return (
         <div className="space-y-6">
@@ -96,9 +99,16 @@ export default function AdminPipelinesPage() {
                                     <h3 className="font-semibold mb-4">{stage}</h3>
                                     <div className="space-y-3">
                                         {mockSubmissions.filter(s => s.stage === stage).map(sub => (
-                                            <Card key={sub.id} className="p-3">
-                                                <p className="font-medium text-sm">{sub.candidate}</p>
-                                                <p className="text-xs text-muted-foreground">{sub.job}</p>
+                                            <Card key={sub.id}>
+                                                <CardContent className="p-3 space-y-2">
+                                                    <p className="font-medium text-sm">{sub.candidate}</p>
+                                                    <p className="text-xs text-muted-foreground">{sub.job}</p>
+                                                </CardContent>
+                                                {sub.stage === 'Hired' && (
+                                                    <CardFooter className="p-3 pt-0">
+                                                        <Button variant="outline" size="sm" className="w-full">View Profile</Button>
+                                                    </CardFooter>
+                                                )}
                                             </Card>
                                         ))}
                                     </div>
