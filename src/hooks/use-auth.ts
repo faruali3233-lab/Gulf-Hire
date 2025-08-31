@@ -3,7 +3,7 @@
 
 import { createContext, useContext, type Dispatch, type SetStateAction, type Omit } from 'react';
 
-export type UserRole = "jobSeeker" | "recruiter" | "subAgent" | "unselected" | "admin" | "agent";
+export type UserRole = "jobSeeker" | "recruiter" | "unselected" | "admin" | "agent";
 
 export type Language = 'en' | 'ar' | 'hi';
 
@@ -63,29 +63,10 @@ export interface AgentProfile {
   name: string;
 }
 
-export interface SubAgentProfile {
-  fullName: string;
-  profilePhotoUrl: string;
-  phone: string;
-  countryCode: string;
-  email?: string;
-  dob?: Date;
-  governmentIdUrl: string; // URL after upload
-  agentReferralLink: string;
-  agentLoginId: string;
-  parentAgentName: string;
-  signedAgreementUrl?: string; // URL after upload
-  complianceCheckbox: boolean;
-  digitalSignature: string;
-  name: string; // For dashboard display
-}
-
-
 export interface AuthState {
   user: User | null;
   seekerProfile: SeekerProfile | null;
   recruiterProfile: RecruiterProfile | null;
-  subAgentProfile: SubAgentProfile | null;
   agentProfile: AgentProfile | null;
   isProfileComplete: boolean;
   language: Language;
@@ -95,7 +76,6 @@ export interface AuthState {
   logout: () => void;
   updateSeekerProfile: (profile: SeekerProfile) => void;
   updateRecruiterProfile: (profile: RecruiterProfile) => void;
-  updateSubAgentProfile: (profile: SubAgentProfile) => void;
   updateAgentProfile: (profile: AgentProfile) => void;
 }
 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter } from 'next/navigation';
@@ -37,9 +38,7 @@ export default function JobSeekerHomePage() {
   const handleRoleSelection = (role: UserRole) => {
     setUserRole(role);
     let profilePath = '/job-seeker/profile';
-    if (role === 'subAgent') {
-      profilePath = '/job-seeker/sub-agent/profile';
-    } else if (role === 'agent') {
+    if (role === 'agent') {
       profilePath = '/job-seeker/agent/profile';
     }
     router.push(profilePath);
@@ -66,12 +65,6 @@ export default function JobSeekerHomePage() {
           title={t('role_agent_title')}
           description={t('role_agent_desc')}
           onClick={() => handleRoleSelection('agent')}
-        />
-        <RoleCard
-          icon={<UserCheck className="h-6 w-6" />}
-          title={t('role_sub_agent_title')}
-          description={t('role_sub_agent_desc')}
-          onClick={() => handleRoleSelection('subAgent')}
         />
       </div>
     </div>
