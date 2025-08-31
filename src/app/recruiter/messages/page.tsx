@@ -29,16 +29,14 @@ export default function RecruiterMessagesPage() {
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const { toast } = useToast();
 
-    const handleSendMessage = () => {
-        if (!newMessage.trim()) return;
-        const newMsg = { from: 'recruiter' as const, text: newMessage, time: 'Just now' };
+    const handleSendMessage = (text: string, audioUrl?: string) => {
+        if (!text && !audioUrl) return;
+        const newMsg: Message = { from: 'recruiter', time: 'Just now' };
+        if (text) newMsg.text = text;
+        if (audioUrl) newMsg.audioUrl = audioUrl;
+
         setMessages(prev => [...prev, newMsg]);
-        setNewMessage("");
-    };
-    
-    const handleAudioMessage = (audioUrl: string) => {
-        const newMsg = { from: 'recruiter' as const, audioUrl, time: 'Just now' };
-        setMessages(prev => [...prev, newMsg]);
+        if(text) setNewMessage("");
     };
 
     const startRecording = async () => {
@@ -55,7 +53,7 @@ export default function RecruiterMessagesPage() {
             mediaRecorder.onstop = () => {
                 const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
                 const audioUrl = URL.createObjectURL(audioBlob);
-                handleAudioMessage(audioUrl);
+                handleSendMessage("", audioUrl);
                 // Clean up stream tracks
                 stream.getTracks().forEach(track => track.stop());
             };
@@ -130,9 +128,9 @@ export default function RecruiterMessagesPage() {
                         className="flex-1" 
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSendMessage(newMessage)}
                     />
-                    <Button onClick={handleSendMessage}><Send /></Button>
+                    <Button onClick={() => handleSendMessage(newMessage)}><Send /></Button>
                 </div>
             </CardFooter>
         </Card>
