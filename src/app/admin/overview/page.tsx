@@ -17,15 +17,6 @@ const kpiData = [
     { title: "Submissions Today", value: 1, icon: <UserCheck className="text-purple-500" />, href: "/admin/pipelines?created=today" },
 ];
 
-const liveUserData = [
-  { name: '14:50', users: 82 },
-  { name: '14:51', users: 95 },
-  { name: '14:52', users: 101 },
-  { name: '14:53', users: 117 },
-  { name: '14:54', users: 113 },
-  { name: '14:55', users: 128 },
-];
-
 const activityFeed = [
     { type: 'user_registered', details: 'New Agent "Sanjay Patel" from India', time: '2m ago' },
     { type: 'job_posted', details: 'New job for "Driver" in UAE by Al-Futtaim', time: '5m ago' },
@@ -54,30 +45,7 @@ export default function AdminOverviewPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="lg:col-span-2">
-                    <CardHeader>
-                        <CardTitle>Real-time Online Users</CardTitle>
-                        <CardDescription>Last 15 minutes</CardDescription>
-                    </CardHeader>
-                    <CardContent className="h-[300px]">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={liveUserData}>
-                                <defs>
-                                    <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                                    </linearGradient>
-                                </defs>
-                                <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }}/>
-                                <Area type="monotone" dataKey="users" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorUsers)" />
-                            </AreaChart>
-                        </ResponsiveContainer>
-                    </CardContent>
-                </Card>
-
-                <Card>
+                <Card className="lg:col-span-3">
                     <CardHeader>
                         <CardTitle>Today's Activity Feed</CardTitle>
                     </CardHeader>
