@@ -1,4 +1,3 @@
-
 "use client";
 
 import { type ReactNode, useEffect, useState } from 'react';
@@ -38,6 +37,7 @@ import {
     PlusCircle,
     ChevronDown,
     Wrench,
+    LifeBuoy,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -75,7 +75,7 @@ const MaintenanceNav = ({ currentPath }: { currentPath: string }) => {
     return (
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
             <CollapsibleTrigger asChild>
-                <SidebarMenuButton 
+                 <SidebarMenuButton 
                     className="w-full"
                     isActive={currentPath.startsWith('/admin/maintenance')} 
                     icon={<Wrench />}
@@ -160,12 +160,11 @@ export default function AdminDashboardLayout({ children }: { children: ReactNode
                     <NavItem href="/admin/payments" icon={<HandCoins />} currentPath={pathname}>Payments</NavItem>
                     <NavItem href="/admin/messaging" icon={<MessageSquare />} currentPath={pathname}>Messaging</NavItem>
                     <NavItem href="/admin/reports" icon={<BarChart3 />} currentPath={pathname}>Reports</NavItem>
-                    <SidebarMenuItem>
-                        <MaintenanceNav currentPath={pathname} />
-                    </SidebarMenuItem>
+                    <NavItem href="/admin/maintenance" icon={<Wrench />} currentPath={pathname}>Maintenance</NavItem>
                     <NavItem href="/admin/system-health" icon={<HeartPulse />} currentPath={pathname}>System Health</NavItem>
                     <NavItem href="/admin/audit-security" icon={<DatabaseZap />} currentPath={pathname}>Audit/Security</NavItem>
                     <NavItem href="/admin/settings" icon={<Settings />} currentPath={pathname}>Settings</NavItem>
+                    <NavItem href="/job-seeker/agent/help" icon={<LifeBuoy />} currentPath={pathname}>Help/Support</NavItem>
                 </SidebarMenu>
             </SidebarContent>
             <SidebarFooter>
