@@ -1,15 +1,65 @@
 
+"use client";
+
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+const mockCandidates = [
+    { id: 'JS-582912', name: 'Sunil Sharma', role: 'Plumber', status: 'Registered', registeredDate: '2024-08-20' },
+    { id: 'JS-673821', name: 'Kavita Singh', role: 'House Maid', status: 'Submitted to Agent', registeredDate: '2024-08-18' },
+    { id: 'JS-784910', name: 'Rajesh Kumar', role: 'Electrician', status: 'Registered', registeredDate: '2024-08-15' },
+];
+
 
 export default function SubAgentCandidatesPage() {
     return (
         <Card>
             <CardHeader>
                 <CardTitle>My Candidates</CardTitle>
-                <CardDescription>Manage all candidates you have registered.</CardDescription>
+                <CardDescription>Manage all candidates you have registered with your referral link.</CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-center text-muted-foreground py-12">Candidate management feature coming soon.</p>
+                <div className="border rounded-md">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Candidate ID</TableHead>
+                                <TableHead>Name</TableHead>
+                                <TableHead>Desired Role</TableHead>
+                                <TableHead>Registered Date</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead>Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {mockCandidates.map((candidate) => (
+                                <TableRow key={candidate.id}>
+                                    <TableCell className="font-mono text-xs">{candidate.id}</TableCell>
+                                    <TableCell className="font-medium">{candidate.name}</TableCell>
+                                    <TableCell>{candidate.role}</TableCell>
+                                    <TableCell>{candidate.registeredDate}</TableCell>
+                                    <TableCell>
+                                        <Badge variant={candidate.status === 'Registered' ? 'secondary' : 'default'}>
+                                            {candidate.status}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Button variant="outline" size="sm">
+                                            View Profile
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
+                {mockCandidates.length === 0 && (
+                    <div className="text-center text-muted-foreground py-12">
+                        <p>No candidates have registered with your link yet.</p>
+                    </div>
+                )}
             </CardContent>
         </Card>
     );
