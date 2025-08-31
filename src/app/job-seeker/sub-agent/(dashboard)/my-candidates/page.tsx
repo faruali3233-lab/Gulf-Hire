@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const mockCandidates = [
     { id: 'JS-582912', name: 'Sunil Sharma', role: 'Plumber', verified: true, registeredDate: '2024-08-20' },
@@ -46,8 +47,10 @@ export default function SubAgentCandidatesPage() {
                                         </Badge>
                                     </TableCell>
                                     <TableCell>
-                                        <Button variant="outline" size="sm">
-                                            View Profile
+                                        <Button variant="outline" size="sm" asChild>
+                                            <Link href={`/job-seeker/sub-agent/my-candidates/${candidate.id}`}>
+                                                View Profile
+                                            </Link>
                                         </Button>
                                     </TableCell>
                                 </TableRow>
