@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ChevronDown, Kanban, List } from "lucide-react";
+import { ChevronDown, Kanban, List, Users, Briefcase } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -15,6 +15,18 @@ const mockSubmissions = [
 ];
 
 const stages = ["Hired"];
+
+const KpiCard = ({ title, value, icon }: { title: string, value: string | number, icon: React.ReactNode }) => (
+    <Card>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">{title}</CardTitle>
+            {icon}
+        </CardHeader>
+        <CardContent>
+            <div className="text-2xl font-bold">{value}</div>
+        </CardContent>
+    </Card>
+);
 
 export default function AdminPipelinesPage() {
     const [view, setView] = useState<'table' | 'board'>('table');
@@ -30,6 +42,11 @@ export default function AdminPipelinesPage() {
                     <CardDescription>A comprehensive view of all candidates who have been hired through the platform.</CardDescription>
                 </CardHeader>
                 <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
+                        <KpiCard title="Hired Candidates" value={hiredSubmissions.length} icon={<Users className="h-4 w-4 text-muted-foreground" />} />
+                        <KpiCard title="Recruiters with Hires" value={[...new Set(hiredSubmissions.map(s => s.recruiter))].length} icon={<Briefcase className="h-4 w-4 text-muted-foreground" />} />
+                    </div>
+
                     <div className="flex flex-wrap items-center gap-4 mb-6">
                         <div className="flex items-center gap-2">
                              <DropdownMenu>
