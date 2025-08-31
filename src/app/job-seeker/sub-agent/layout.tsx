@@ -31,7 +31,7 @@ export default function SubAgentRootLayout({ children }: { children: ReactNode }
     }
   }, [user, isProfileComplete, router, pathname]);
 
-  if (!user || user.role !== 'subAgent' || (pathname !== '/job-seeker/sub-agent/profile' && !isProfileComplete)) {
+  if (!user || user.role !== 'subAgent') {
     return (
         <div className="flex items-center justify-center min-h-screen">
           <Skeleton className="h-screen w-screen" />
@@ -39,6 +39,7 @@ export default function SubAgentRootLayout({ children }: { children: ReactNode }
     );
   }
 
+  // If profile is not complete and we are on the profile page, show just the form with a header/footer
   if (!isProfileComplete && pathname === '/job-seeker/sub-agent/profile') {
       return (
          <div className="min-h-screen flex flex-col bg-white">
@@ -50,6 +51,16 @@ export default function SubAgentRootLayout({ children }: { children: ReactNode }
          </div>
       )
   }
-  
-  return <>{children}</>;
+
+  // If profile is complete, or we're not on the profile page but auth is still resolving, show the dashboard layout
+  if (isProfileComplete) {
+      return <>{children}</>;
+  }
+
+  // Fallback loading state
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+        <Skeleton className="h-screen w-screen" />
+    </div>
+    );
 }
