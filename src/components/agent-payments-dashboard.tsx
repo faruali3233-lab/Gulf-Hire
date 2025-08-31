@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu";
-import { ChevronDown, Download, CheckCircle, Clock, AlertTriangle, FileText } from "lucide-react";
+import { ChevronDown, Download, CheckCircle, Clock, AlertTriangle, FileText, User } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Input } from './ui/input';
@@ -14,6 +14,7 @@ import { Label } from './ui/label';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './ui/select';
 import { Textarea } from './ui/textarea';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 const mockTransactions = [
     { id: 'TXN74839', date: '2024-08-20', from: 'Admin', to: 'You', amount: '₹80,000', status: 'Paid', receipt: '#' },
@@ -26,6 +27,10 @@ const mockReceipts = [
     { id: 'REC-002', subAgent: 'Rajesh Gupta', amount: '₹20,000', purpose: "Aisha Begum's Phase-1", date: '2024-08-21', status: 'Verified', receiptUrl: 'https://placehold.co/300x400.png' },
 ];
 
+const mockRequests = [
+    { id: 'REQ-001', subAgent: 'Manoj Verma (SA-63849275)', amount: '₹5,000', purpose: 'For Ravi Kumar travel docs', date: '2024-09-01' },
+];
+
 
 const StatusBadge = ({ status }: { status: string }) => {
     if (status === 'Paid' || status === 'Verified') return <Badge className="bg-green-100 text-green-800 border-green-200 gap-1"><CheckCircle className="h-3 w-3" /> {status}</Badge>;
@@ -35,6 +40,15 @@ const StatusBadge = ({ status }: { status: string }) => {
 
 export function AgentPaymentsDashboard() {
     const availableBalance = 40000;
+    const { toast } = useToast();
+
+    const handleRequestAction = (action: 'Approved' | 'Rejected', requestId: string) => {
+        toast({
+            title: `Request ${action}`,
+            description: `Request ID ${requestId} has been ${action.toLowerCase()}.`,
+        });
+        // Here you would typically remove the request from the list
+    };
 
     return (
         <div className="space-y-6">
@@ -65,11 +79,12 @@ export function AgentPaymentsDashboard() {
             </CardHeader>
             <CardContent>
                 <Tabs defaultValue="history">
-                    <TabsList className="grid w-full grid-cols-4">
+                    <TabsList className="grid w-full grid-cols-5">
                         <TabsTrigger value="history">Payment History</TabsTrigger>
                         <TabsTrigger value="send">Send Money</TabsTrigger>
                         <TabsTrigger value="request">Request from Admin</TabsTrigger>
-                        <TabsTrigger value="verify">Receipts Verification <Badge className="ml-2">1</Badge></TabsTrigger>
+                        <TabsTrigger value="verify_receipts">Receipts Verification <Badge className="ml-2">1</Badge></TabsTrigger>
+                        <TabsTrigger value="subagent_requests">Sub-Agent Requests <Badge className="ml-2">1</Badge></TabsTrigger>
                     </TabsList>
                     
                     <TabsContent value="history" className="mt-6">
@@ -175,7 +190,7 @@ export function AgentPaymentsDashboard() {
                         </Card>
                     </TabsContent>
                     
-                    <TabsContent value="verify" className="mt-6">
+                    <TabsContent value="verify_receipts" className="mt-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {mockReceipts.map(receipt => (
                                 <Card key={receipt.id}>
@@ -198,6 +213,46 @@ export function AgentPaymentsDashboard() {
                                     )}
                                 </Card>
                             ))}
+                        </div>
+                    </TabsContent>
+
+                     <TabsContent value="subagent_requests" className="mt-6">
+                        <div className="border rounded-md">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Date</TableHead>
+                                        <TableHead>Sub-Agent</TableHead>
+                                        <TableHead>Amount</TableHead>
+                                        <TableHead>Purpose</TableHead>
+                                        <TableHead className="text-right">Actions</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {mockRequests.map((req) => (
+                                        <TableRow key={req.id}>
+                                            <TableCell>{req.date}</TableCell>
+                                            <TableCell className="font-medium flex items-center gap-2">
+                                                <User className="h-4 w-4 text-muted-foreground" />
+                                                {req.subAgent}
+                                            </TableCell>
+                                            <TableCell className="font-semibold">{req.amount}</TableCell>
+                                            <TableCell className="text-muted-foreground">{req.purpose}</TableCell>
+                                            <TableCell className="text-right space-x-2">
+                                                <Button size="sm" variant="destructive" onClick={() => handleRequestAction('Rejected', req.id)}>Reject</Button>
+                                                <Button size="sm" onClick={() => handleRequestAction('Approved', req.id)}>Approve</Button>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                    {mockRequests.length === 0 && (
+                                        <TableRow>
+                                            <TableCell colSpan={5} className="h-24 text-center">
+                                                No pending requests from sub-agents.
+                                            </TableCell>
+                                        </TableRow>
+                                    )}
+                                </TableBody>
+                            </Table>
                         </div>
                     </TabsContent>
 

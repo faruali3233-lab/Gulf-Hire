@@ -10,6 +10,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
 import { CheckCircle, Clock } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const mockTransactions = [
     { id: 'TXN93845', date: '2024-08-25', from: 'Sanjay Patel (Agent)', amount: '₹10,000', status: 'Paid', notes: 'Advance for medicals' },
@@ -25,6 +26,15 @@ const StatusBadge = ({ status }: { status: string }) => {
 export function SubAgentPaymentsDashboard() {
     const availableBalance = 15000;
     const pendingRequests = 5000;
+    const { toast } = useToast();
+
+    const handleSubmitRequest = () => {
+        toast({
+            title: "Request Submitted!",
+            description: "Your agent has been notified of your funding request.",
+        });
+        // In a real app, you would clear the form here.
+    };
 
     return (
         <div className="space-y-6">
@@ -100,7 +110,7 @@ export function SubAgentPaymentsDashboard() {
                                     </div>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button size="lg">Submit Request</Button>
+                                    <Button size="lg" onClick={handleSubmitRequest}>Submit Request</Button>
                                 </CardFooter>
                             </Card>
                         </TabsContent>
