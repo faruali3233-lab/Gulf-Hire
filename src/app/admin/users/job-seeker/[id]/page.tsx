@@ -1,12 +1,12 @@
 
 "use client";
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
 
-// Mock data, in a real app this would be fetched from a database
 const mockUsers: { [key: string]: any } = {
     'JS-183649': { id: 'JS-183649', name: 'Ravi Kumar', phone: '+91 9876543210', kyc: 'Verified', profilePct: '100%', created: '2024-08-15', desiredJob: 'Heavy Duty Driver', experience: '5 years' },
     'JS-283745': { id: 'JS-283745', name: 'Aisha Begum', phone: '+91 9876543212', kyc: 'Pending', profilePct: '75%', created: '2024-08-14', desiredJob: 'Household Cook', experience: '2 years' },
@@ -19,6 +19,7 @@ const DetailRow = ({ label, value }: { label: string, value: React.ReactNode }) 
 
 export default function AdminJobSeekerDetailPage() {
     const params = useParams();
+    const router = useRouter();
     const userId = params.id as string;
     const user = mockUsers[userId];
 
@@ -27,39 +28,49 @@ export default function AdminJobSeekerDetailPage() {
     }
 
     return (
-        <Card>
-            <CardHeader>
-                <div className="flex items-center gap-4">
-                    <Avatar className="h-16 w-16">
-                        <AvatarImage src={`https://i.pravatar.cc/150?u=${user.id}`} />
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <CardTitle className="text-2xl">{user.name}</CardTitle>
-                        <CardDescription>{user.id}</CardDescription>
+        <div className="space-y-4">
+            <Button variant="outline" onClick={() => router.back()} className="gap-2">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Users
+            </Button>
+            <Card>
+                <CardHeader>
+                    <div className="flex items-center gap-4">
+                        <Avatar className="h-16 w-16">
+                            <AvatarImage src={`https://i.pravatar.cc/150?u=${user.id}`} />
+                            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <CardTitle className="text-2xl">{user.name}</CardTitle>
+                            <CardDescription>
+                                <Badge variant="secondary">Job Seeker</Badge>
+                                <span className="mx-2 text-muted-foreground">|</span>
+                                {user.id}
+                            </CardDescription>
+                        </div>
                     </div>
-                </div>
-            </CardHeader>
-            <CardContent>
-                <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
-                    <div>
-                         <h3 className="font-semibold mb-2">Details</h3>
-                         <DetailRow label="Phone" value={user.phone} />
-                         <DetailRow label="KYC Status" value={<Badge variant={user.kyc === 'Verified' ? 'default' : 'secondary'}>{user.kyc}</Badge>} />
-                         <DetailRow label="Profile Completion" value={`${user.profilePct}`} />
-                         <DetailRow label="Member Since" value={user.created} />
+                </CardHeader>
+                <CardContent>
+                    <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div>
+                            <h3 className="font-semibold mb-2">Details</h3>
+                            <DetailRow label="Phone" value={user.phone} />
+                            <DetailRow label="KYC Status" value={<Badge variant={user.kyc === 'Verified' ? 'default' : 'secondary'}>{user.kyc}</Badge>} />
+                            <DetailRow label="Profile Completion" value={`${user.profilePct}`} />
+                            <DetailRow label="Member Since" value={user.created} />
+                        </div>
+                        <div>
+                            <h3 className="font-semibold mb-2">Professional</h3>
+                            <DetailRow label="Desired Job" value={user.desiredJob} />
+                            <DetailRow label="Experience" value={user.experience} />
+                        </div>
                     </div>
-                    <div>
-                        <h3 className="font-semibold mb-2">Professional</h3>
-                        <DetailRow label="Desired Job" value={user.desiredJob} />
-                        <DetailRow label="Experience" value={user.experience} />
+                    <div className="mt-6 flex gap-2">
+                        <Button>Message</Button>
+                        <Button variant="destructive">Suspend</Button>
                     </div>
-                </div>
-                <div className="mt-6 flex gap-2">
-                    <Button>Message</Button>
-                    <Button variant="destructive">Suspend</Button>
-                </div>
-            </CardContent>
-        </Card>
+                </CardContent>
+            </Card>
+        </div>
     );
 }
