@@ -12,6 +12,7 @@ const mockConversations = [
     { id: 1, type: 'agent', name: 'Sanjay Patel', lastMessage: 'Okay, I will check on the status of Ravi Kumar and get back to you.', timestamp: '2h ago', unread: 2 },
     { id: 2, type: 'recruiter', name: 'Alia Hassan (Al-Futtaim)', lastMessage: 'Request: Please provide an alternative candidate for the painter role.', timestamp: '5h ago', unread: 0 },
     { id: 3, type: 'seeker', name: 'Aisha Begum (via Admin)', lastMessage: 'Question: What is the next step after medicals?', timestamp: '1d ago', unread: 0 },
+    { id: 4, type: 'sub-agent', name: 'Manoj Verma (via Sanjay Patel)', lastMessage: 'Hi Admin, please review the uploaded receipt for Sunil Sharma medicals.', timestamp: '1d ago', unread: 1 },
 ];
 
 const mockMessages = {
@@ -28,6 +29,9 @@ const mockMessages = {
     3: [
          { from: 'seeker', text: 'Question: What is the next step after medicals?', time: '1d ago' },
          { from: 'admin', text: 'The next step is for the recruiter to issue the Wakala. You will be notified.', time: '23h ago' },
+    ],
+    4: [
+        { from: 'sub-agent', text: 'Hi Admin, please review the uploaded receipt for Sunil Sharma medicals.', time: '1d ago' },
     ]
 }
 

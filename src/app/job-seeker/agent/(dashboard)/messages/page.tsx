@@ -22,6 +22,7 @@ const initialMockThreads = {
     'admin': { id: 'admin', type: 'admin', name: 'Admin Support', lastMessage: 'Let me check on that for you. One moment.', unread: 0, avatar: '/path/to/admin-avatar.png' },
     'sa-1': { id: 'sa-1', type: 'sub-agent', name: 'Priya Sharma', lastMessage: 'I have submitted 3 new candidates for the driver role.', unread: 1, referrals: 15, avatar: '/path/to/priya-avatar.png' },
     'sa-2': { id: 'sa-2', type: 'sub-agent', name: 'Rajesh Gupta', lastMessage: 'Please review the receipt for medicals.', unread: 0, referrals: 5, avatar: '/path/to/rajesh-avatar.png' },
+    'sa-3': { id: 'sa-3', type: 'sub-agent', name: 'Manoj Verma', lastMessage: 'Hi Sanjay, I need to request funds for two medicals.', unread: 1, referrals: 5, avatar: '/path/to/manoj-avatar.png' },
 };
 
 const initialMockMessages: { [key: string]: Message[] } = {
@@ -37,6 +38,10 @@ const initialMockMessages: { [key: string]: Message[] } = {
     ],
     'sa-2': [
         { from: 'sub-agent', text: 'Please review the receipt for medicals.', time: '1d ago' },
+    ],
+    'sa-3': [
+        { from: 'sub-agent', text: 'Hi Sanjay, I need to request funds for two medicals.', time: '6h ago' },
+        { from: 'agent', text: 'Okay, I have approved your request.', time: '5h ago' },
     ]
 };
 
