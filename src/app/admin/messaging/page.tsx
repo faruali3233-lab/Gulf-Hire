@@ -33,7 +33,7 @@ type ConversationsByRole = {
     jobSeekers: Conversation[];
 }
 
-const mockConversations: ConversationsByRole = {
+const initialConversations: ConversationsByRole = {
     recruiters: [
         { id: 'rec1', name: 'Alia Hassan', subtext: 'Al-Futtaim Logistics', lastMessage: 'Request: Please provide an alternative candidate for the painter role.', timestamp: '5h ago', unread: 0, avatar: '/recruiter1.png' },
     ],
@@ -48,7 +48,7 @@ const mockConversations: ConversationsByRole = {
     ]
 };
 
-const mockMessages: { [key: string]: Message[] } = {
+const initialMessages: { [key: string]: Message[] } = {
     rec1: [
         { from: 'user', text: 'Request: Please provide an alternative candidate for the painter role.', time: '5h ago' },
         { from: 'admin', text: 'Understood. We have notified the assigned agent to source more profiles.', time: '4h ago' },
@@ -81,7 +81,8 @@ const roleFilters: { role: Role, label: string, icon: React.ReactNode }[] = [
 export default function AdminMessagingPage() {
     const [view, setView] = useState<View>('role_selection');
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
-    const [conversations, setConversations] = useState(mockConversations);
+    const [conversations, setConversations] = useState(initialConversations);
+    const [messages, setMessages] = useState(initialMessages);
     const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
 
     const handleRoleSelect = (role: Role) => {
@@ -91,14 +92,14 @@ export default function AdminMessagingPage() {
 
     const handleConversationSelect = (convo: Conversation) => {
         setSelectedConversation(convo);
-        // Mark as read
+        
         if (selectedRole) {
-            const updatedConversations = { ...conversations };
-            const conversationInState = updatedConversations[selectedRole].find(c => c.id === convo.id);
-            if (conversationInState) {
-                conversationInState.unread = 0;
-            }
-            setConversations(updatedConversations);
+            setConversations(prev => {
+                const updatedConvosForRole = prev[selectedRole].map(c => 
+                    c.id === convo.id ? { ...c, unread: 0 } : c
+                );
+                return { ...prev, [selectedRole]: updatedConvosForRole };
+            });
         }
         setView('chat_view');
     };
@@ -111,6 +112,44 @@ export default function AdminMessagingPage() {
     const handleBackToRoles = () => {
         setSelectedRole(null);
         setView('role_selection');
+    };
+
+    const handleSimulateNewMessage = () => {
+        if (!selectedConversation || !selectedRole) return;
+        
+        const newMessageText = "This is a new simulated message from the user.";
+        const newTimestamp = "Just now";
+
+        // Update the messages for the chat view
+        setMessages(prev => ({
+            ...prev,
+            [selectedConversation.id]: [
+                ...(prev[selectedConversation.id] || []),
+                { from: 'user', text: newMessageText, time: newTimestamp }
+            ]
+        }));
+        
+        // Update the conversation list
+        setConversations(prev => {
+            const roleConvos = [...prev[selectedRole]];
+            const convoIndex = roleConvos.findIndex(c => c.id === selectedConversation.id);
+
+            if (convoIndex > -1) {
+                const updatedConvo = {
+                    ...roleConvos[convoIndex],
+                    lastMessage: newMessageText,
+                    timestamp: newTimestamp,
+                    unread: (roleConvos[convoIndex].unread || 0) + 1
+                };
+
+                // Remove from current position and add to the top
+                roleConvos.splice(convoIndex, 1);
+                roleConvos.unshift(updatedConvo);
+
+                return { ...prev, [selectedRole as Role]: roleConvos };
+            }
+            return prev;
+        });
     };
     
     return (
@@ -169,7 +208,7 @@ export default function AdminMessagingPage() {
                                         </div>
                                         {convo.unread > 0 && <Badge className="h-5 w-5 p-0 flex items-center justify-center">{convo.unread}</Badge>}
                                     </div>
-                                    <p className="text-sm text-muted-foreground truncate mt-2 pl-11">{convo.lastMessage}</p>
+                                    <p className="text-sm text-muted-foreground truncate mt-2 pl-11 font-medium">{convo.lastMessage}</p>
                                 </div>
                             ))}
                         </div>
@@ -192,9 +231,12 @@ export default function AdminMessagingPage() {
                                 </CardDescription>
                             </div>
                         </div>
+                         <Button onClick={handleSimulateNewMessage} variant="outline" size="sm">
+                            Simulate New Message
+                        </Button>
                     </CardHeader>
                     <CardContent className="flex-1 p-6 overflow-y-auto space-y-6">
-                        {mockMessages[selectedConversation.id] && mockMessages[selectedConversation.id].map((msg, index) => (
+                        {messages[selectedConversation.id] && messages[selectedConversation.id].map((msg, index) => (
                             <div key={index} className={`flex gap-3 ${msg.from === 'admin' ? 'flex-row-reverse' : 'flex-row'}`}>
                                 <Avatar className="h-8 w-8">
                                     <AvatarFallback>{msg.from === 'admin' ? 'A' : selectedConversation.name.charAt(0)}</AvatarFallback>
