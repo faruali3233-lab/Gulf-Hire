@@ -3,7 +3,7 @@
 
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlusCircle, Search, Send, Paperclip, Briefcase, Users, UserCheck } from "lucide-react";
+import { PlusCircle, Search, Send, Paperclip, Briefcase, Users, UserCheck, Smile } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -35,7 +35,7 @@ type ConversationsByRole = {
 
 const mockConversations: ConversationsByRole = {
     recruiters: [
-        { id: 'rec1', name: 'Alia Hassan', subtext: 'Al-Futtaim', lastMessage: 'Request: Please provide an alternative candidate for the painter role.', timestamp: '5h ago', unread: 0, avatar: '/recruiter1.png' },
+        { id: 'rec1', name: 'Alia Hassan', subtext: 'Al-Futtaim Logistics', lastMessage: 'Request: Please provide an alternative candidate for the painter role.', timestamp: '5h ago', unread: 0, avatar: '/recruiter1.png' },
     ],
     agents: [
         { id: 'agent1', name: 'Sanjay Patel', subtext: 'AG-482913', lastMessage: 'Okay, I will check on the status of Ravi Kumar and get back to you.', timestamp: '2h ago', unread: 2, avatar: '/agent1.png' },
@@ -44,7 +44,7 @@ const mockConversations: ConversationsByRole = {
         { id: 'sa1', name: 'Manoj Verma', subtext: 'via Sanjay Patel', lastMessage: 'Hi Admin, please review the uploaded receipt for Sunil Sharma medicals.', timestamp: '1d ago', unread: 1, avatar: '/subagent1.png' },
     ],
     jobSeekers: [
-         { id: 'js1', name: 'Aisha Begum', subtext: 'via Admin', lastMessage: 'Question: What is the next step after medicals?', timestamp: '1d ago', unread: 0, avatar: '/seeker1.png' },
+         { id: 'js1', name: 'Aisha Begum', subtext: 'JS-283745', lastMessage: 'Question: What is the next step after medicals?', timestamp: '1d ago', unread: 0, avatar: '/seeker1.png' },
     ]
 };
 
@@ -99,7 +99,7 @@ export default function AdminMessagingPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 h-[calc(100vh-8rem)]">
             {/* Inbox Column */}
             <Card className="md:col-span-1 lg:col-span-1 flex flex-col">
-                <CardHeader className="p-4 border-b">
+                <CardHeader className="p-4 border-b space-y-4">
                      <div className="flex gap-1 bg-muted p-1 rounded-lg">
                         {roleFilters.map(({ role, label, icon }) => {
                             const unreadCount = conversations[role].reduce((acc, c) => acc + c.unread, 0);
@@ -107,18 +107,22 @@ export default function AdminMessagingPage() {
                                 <Button 
                                     key={role} 
                                     variant={selectedRole === role ? "default" : "ghost"}
-                                    className="flex-1 justify-center"
+                                    className="flex-1 justify-center text-xs h-9"
                                     onClick={() => {
                                         setSelectedRole(role);
                                         setSelectedConversation(null);
                                     }}
                                 >
                                     {icon}
-                                    <span className="capitalize text-xs md:text-sm">{label}</span>
-                                    {unreadCount > 0 && <Badge className="ml-2 bg-green-500 text-white">{unreadCount}</Badge>}
+                                    <span className="capitalize">{label}</span>
+                                    {unreadCount > 0 && <Badge className="ml-2 bg-white text-primary hover:bg-white">{unreadCount}</Badge>}
                                 </Button>
                             )
                         })}
+                    </div>
+                     <div className="relative">
+                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <Input placeholder="Search conversations..." className="pl-8" />
                     </div>
                 </CardHeader>
                 <CardContent className="p-0 flex-1 overflow-y-auto">
@@ -127,13 +131,20 @@ export default function AdminMessagingPage() {
                             <div key={convo.id} 
                                  className={`p-4 border-b cursor-pointer hover:bg-muted/50 ${selectedConversation?.id === convo.id ? 'bg-muted' : ''}`}
                                  onClick={() => handleSelectConversation(convo)}>
-                                <p className="font-semibold">{convo.name}</p>
-                                <p className="text-xs text-muted-foreground">{convo.subtext}</p>
-                                <p className="text-sm text-muted-foreground truncate mt-1">{convo.lastMessage}</p>
-                                <div className="text-xs text-muted-foreground mt-1 flex justify-between">
-                                    <span>{convo.timestamp}</span>
-                                    {convo.unread > 0 && <span className="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-xs">{convo.unread}</span>}
+                                <div className="flex items-center gap-3">
+                                    <Avatar>
+                                        <AvatarFallback>{convo.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div className="flex-1">
+                                        <div className="flex justify-between">
+                                            <p className="font-semibold text-sm">{convo.name}</p>
+                                            <span className="text-xs text-muted-foreground">{convo.timestamp}</span>
+                                        </div>
+                                        <p className="text-xs text-muted-foreground">{convo.subtext}</p>
+                                    </div>
+                                    {convo.unread > 0 && <Badge className="h-5 w-5 p-0 flex items-center justify-center">{convo.unread}</Badge>}
                                 </div>
+                                <p className="text-sm text-muted-foreground truncate mt-2 pl-11">{convo.lastMessage}</p>
                             </div>
                         ))}
                     </div>
@@ -177,6 +188,7 @@ export default function AdminMessagingPage() {
                         <CardFooter className="p-4 border-t">
                              <div className="flex items-center gap-2 w-full">
                                 <Button size="icon" variant="ghost"><Paperclip /></Button>
+                                <Button size="icon" variant="ghost"><Smile /></Button>
                                 <Input placeholder="Type your message..." className="flex-1" />
                                 <Button><Send /></Button>
                             </div>
