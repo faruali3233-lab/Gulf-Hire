@@ -16,10 +16,9 @@ import { Textarea } from './ui/textarea';
 import Image from 'next/image';
 
 const mockTransactions = [
-    { id: 'TXN74839', date: '2024-08-20', from: 'Admin', to: 'You', amount: '₹1,00,000', status: 'Paid', receipt: '#' },
+    { id: 'TXN74839', date: '2024-08-20', from: 'Admin', to: 'You', amount: '₹80,000', status: 'Paid', receipt: '#' },
     { id: 'TXN74840', date: '2024-08-21', from: 'You', to: 'Priya Sharma (SA-638492)', amount: '₹25,000', status: 'Paid', receipt: '#' },
     { id: 'TXN74841', date: '2024-08-22', from: 'You', to: 'Rajesh Gupta (SA-784512)', amount: '₹15,000', status: 'Pending', receipt: '#' },
-    { id: 'TXN74842', date: '2024-08-23', from: 'Admin', to: 'You', amount: '₹50,000', status: 'Paid', receipt: '#' },
 ];
 
 const mockReceipts = [
@@ -29,14 +28,37 @@ const mockReceipts = [
 
 
 const StatusBadge = ({ status }: { status: string }) => {
-    if (status === 'Paid' || status === 'Verified') return <Badge className="bg-green-100 text-green-800 gap-1"><CheckCircle className="h-3 w-3" /> {status}</Badge>;
-    if (status === 'Pending') return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 gap-1"><Clock className="h-3 w-3" /> {status}</Badge>;
+    if (status === 'Paid' || status === 'Verified') return <Badge className="bg-green-100 text-green-800 border-green-200 gap-1"><CheckCircle className="h-3 w-3" /> {status}</Badge>;
+    if (status === 'Pending') return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 border-yellow-200 gap-1"><Clock className="h-3 w-3" /> {status}</Badge>;
     return <Badge variant="destructive" className="gap-1"><AlertTriangle className="h-3 w-3" /> {status}</Badge>;
 }
 
 export function AgentPaymentsDashboard() {
+    const availableBalance = 40000;
+
     return (
-        <Card>
+        <div className="space-y-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Balance Overview</CardTitle>
+                    <CardDescription>Your current account balance and recent activity.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                     <div className="p-4 rounded-lg border">
+                        <p className="text-sm text-muted-foreground">Available Balance</p>
+                        <p className="text-2xl font-bold">₹{availableBalance.toLocaleString()}</p>
+                     </div>
+                     <div className="p-4 rounded-lg border bg-muted/30">
+                        <p className="text-sm text-muted-foreground">Total Received from Admin (30d)</p>
+                        <p className="text-2xl font-bold">₹80,000</p>
+                     </div>
+                     <div className="p-4 rounded-lg border bg-muted/30">
+                        <p className="text-sm text-muted-foreground">Total Sent to Sub-Agents (30d)</p>
+                        <p className="text-2xl font-bold">₹40,000</p>
+                     </div>
+                </CardContent>
+            </Card>
+            <Card>
             <CardHeader>
                 <CardTitle>Payments & Compliance</CardTitle>
                 <CardDescription>Send funds, track all transactions, and verify payment receipts from your sub-agents.</CardDescription>
@@ -100,7 +122,7 @@ export function AgentPaymentsDashboard() {
                         <Card className="max-w-2xl mx-auto">
                             <CardHeader>
                                 <CardTitle>Send Money to Sub-Agent</CardTitle>
-                                <CardDescription>Transfer funds for candidate medicals, processing fees, etc.</CardDescription>
+                                <CardDescription>Transfer funds for candidate medicals, processing fees, etc. from your available balance.</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <div className="space-y-2">
@@ -159,5 +181,6 @@ export function AgentPaymentsDashboard() {
                 </Tabs>
             </CardContent>
         </Card>
+        </div>
     );
 }
