@@ -12,18 +12,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth, type UserRole } from "@/hooks/use-auth";
-import { ALL_COUNTRY_CODES } from "@/lib/constants";
 import { useTranslation } from "./i18n-provider";
 
 const formSchema = z.object({
   userId: z.string().min(3, "User ID must be at least 3 characters."),
   password: z.string().min(6, "Password must be at least 6 characters."),
-  countryCode: z.string().nonempty("Country code is required."),
-  phone: z.string().min(5, "Phone number is too short.").max(15, "Phone number is too long."),
-  otp: z.string().length(6, "OTP must be 6 digits."),
 });
 
 export function RegistrationForm() {
@@ -31,50 +26,32 @@ export function RegistrationForm() {
   const { login } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
-  const [otpSent, setOtpSent] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       userId: "",
       password: "",
-      countryCode: "+91",
-      phone: "",
-      otp: "",
     },
   });
 
-  const handleRequestOtp = async () => {
-    const phoneValid = await form.trigger(["countryCode", "phone"]);
-    if (!phoneValid) return;
-
-    setOtpSent(true);
-    toast({
-      title: t('login_toast_otpSent_title'),
-      description: t('login_toast_otpSent_description'),
-    });
-  };
-
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    const selectedCountry = ALL_COUNTRY_CODES.find(c => c.value === values.countryCode);
-    if (!selectedCountry) return;
-
-    const initialRole: UserRole = selectedCountry.role === 'recruiter' ? 'recruiter' : 'unselected';
+    // This is a mock registration. In a real app, you would have a registration endpoint.
+    const role: UserRole = values.userId.toLowerCase().includes('recruiter') ? 'recruiter' : 'jobSeeker';
 
     login({
         id: values.userId,
-        password: 'password', // Using a mock password
-        phone: values.phone,
-        countryCode: values.countryCode,
-    }, initialRole);
+        password: values.password,
+        phone: '1234567890', // mock phone
+        countryCode: '+91', // mock country code
+    }, role);
     
     toast({
       title: t('register_toast_success_title'),
       description: t('register_toast_success_description'),
     });
     
-    // Redirect to the appropriate starting page
-    const homePath = selectedCountry.role === "jobSeeker" ? "/job-seeker/home" : "/recruiter/welcome";
+    const homePath = role === "jobSeeker" ? "/job-seeker/home" : "/recruiter/welcome";
     router.push(homePath);
   };
 
@@ -102,56 +79,9 @@ export function RegistrationForm() {
                 )}
             />
             
-            <div className="flex gap-2">
-              <FormField
-                control={form.control}
-                name="countryCode"
-                render={({ field }) => (
-                  <FormItem className="w-1/3">
-                    <FormLabel>{t('login_countryCode')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl><SelectTrigger><SelectValue placeholder={t('login_countryCode')} /></SelectTrigger></FormControl>
-                      <SelectContent>{ALL_COUNTRY_CODES.map(country => (<SelectItem key={country.value} value={country.value}>{country.label}</SelectItem>))}</SelectContent>
-                    </Select>
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="phone"
-                render={({ field }) => (
-                  <FormItem className="flex-1">
-                    <FormLabel>{t('login_phone')}</FormLabel>
-                    <FormControl><Input placeholder="9876543210" {...field} /></FormControl>
-                  </FormItem>
-                )}
-              />
-            </div>
-             <CardDescription className="text-xs px-1">{t('login_role_route_info')}</CardDescription>
-
-            {otpSent && (
-              <FormField
-                control={form.control}
-                name="otp"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('login_otp')}</FormLabel>
-                    <FormControl><Input placeholder="_ _ _ _ _ _" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-            
-            {!otpSent ? (
-                <Button type="button" onClick={handleRequestOtp} className="w-full">
-                    {t('login_requestOtp')}
-                </Button>
-            ) : (
-                <Button type="submit" className="w-full">
-                    {t('register_button')}
-                </Button>
-            )}
+            <Button type="submit" className="w-full">
+                {t('register_button')}
+            </Button>
           </form>
         </Form>
       </CardContent>

@@ -112,6 +112,9 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
             setUser(mockUser);
             setSubAgentProfile(mockProfile);
             setProfileComplete(true);
+        } else if (userData.id === 'admin' && userData.password === 'password') {
+            setUser({ ...userData, role: 'admin' });
+            setProfileComplete(true);
         } else {
             setUser({ ...userData, role });
             setProfileComplete(false); // Reset on login
@@ -120,7 +123,7 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
     
     const setUserRole = (role: UserRole) => {
         setUser(currentUser => currentUser ? { ...currentUser, role } : null);
-    }
+    };
 
     const logout = () => {
         setUser(null);
