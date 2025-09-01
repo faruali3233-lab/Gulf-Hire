@@ -66,6 +66,7 @@ export function RegistrationForm() {
         password: values.password,
         phone: values.phone,
         countryCode: values.countryCode,
+        role: role
       }, role);
       
       toast({
@@ -81,8 +82,8 @@ export function RegistrationForm() {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl">{t('register_title')}</CardTitle>
-        <CardDescription>{step === 'register' ? t('register_subtitle') : 'Enter the 6-digit code to continue.'}</CardDescription>
+        <CardTitle className="text-2xl">{step === 'register' ? t('register_title') : 'OTP Verification'}</CardTitle>
+        <CardDescription>{step === 'register' ? t('register_subtitle') : 'Enter the 6-digit code we have sent to your mobile number to continue.'}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
