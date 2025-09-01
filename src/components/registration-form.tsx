@@ -15,10 +15,14 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth, type UserRole } from "@/hooks/use-auth";
 import { useTranslation } from "./i18n-provider";
+import { ALL_COUNTRY_CODES } from "@/lib/constants";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 const formSchema = z.object({
   userId: z.string().min(3, "User ID must be at least 3 characters."),
   password: z.string().min(6, "Password must be at least 6 characters."),
+  countryCode: z.string().min(1, "Country code is required."),
+  phone: z.string().min(5, "Phone number is required."),
 });
 
 export function RegistrationForm() {
@@ -32,18 +36,20 @@ export function RegistrationForm() {
     defaultValues: {
       userId: "",
       password: "",
+      countryCode: "+91",
+      phone: ""
     },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     // This is a mock registration. In a real app, you would have a registration endpoint.
-    const role: UserRole = values.userId.toLowerCase().includes('recruiter') ? 'recruiter' : 'jobSeeker';
+    const role: UserRole = values.userId.toLowerCase().includes('recruiter') ? 'recruiter' : 'unselected';
 
     login({
         id: values.userId,
         password: values.password,
-        phone: '1234567890', // mock phone
-        countryCode: '+91', // mock country code
+        phone: values.phone,
+        countryCode: values.countryCode,
     }, role);
     
     toast({
@@ -51,7 +57,7 @@ export function RegistrationForm() {
       description: t('register_toast_success_description'),
     });
     
-    const homePath = role === "jobSeeker" ? "/job-seeker/home" : "/recruiter/welcome";
+    const homePath = role === "unselected" ? "/job-seeker/home" : "/recruiter/welcome";
     router.push(homePath);
   };
 
@@ -78,6 +84,39 @@ export function RegistrationForm() {
                   <FormItem><FormLabel>{t('register_password_label')}</FormLabel><FormControl><Input type="password" placeholder="********" {...field} /></FormControl><FormMessage /></FormItem>
                 )}
             />
+             <div className="flex gap-2">
+                <FormField
+                    control={form.control}
+                    name="countryCode"
+                    render={({ field }) => (
+                        <FormItem className="w-1/3">
+                            <FormLabel>{t('login_countryCode')}</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger><SelectValue /></SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {ALL_COUNTRY_CODES.map(c => <SelectItem key={c.value} value={c.value}>{c.value}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                        <FormItem className="flex-1">
+                            <FormLabel>{t('login_phone')}</FormLabel>
+                            <FormControl>
+                                <Input type="tel" placeholder="e.g. 8055873233" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            </div>
             
             <Button type="submit" className="w-full">
                 {t('register_button')}
