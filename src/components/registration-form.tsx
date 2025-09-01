@@ -151,6 +151,10 @@ export function RegistrationForm() {
                         <FormControl>
                             <Input 
                                 {...field}
+                                type="password"
+                                inputMode="numeric"
+                                pattern="[0-9]*"
+                                autoComplete="one-time-code"
                                 placeholder="Enter 6-digit code" 
                                 maxLength={6} 
                                 onChange={(e) => handleOtpChange(e.target.value)}
